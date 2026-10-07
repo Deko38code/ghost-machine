@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { api, setToken, setUser, user } from "./api.js";
+import rmtBadge from "../assets/rmt-badge.webp";
 
 let gsiPromise = null;
 function loadGsi() {
@@ -192,14 +193,13 @@ export function AccountChip() {
         },
       });
       window.google.accounts.id.renderButton(gsiNav.current, { theme: "outline", size: "medium", text: "signin_with", shape: "pill", logo_alignment: "left" });
-      if (!dead) setGsiOn(true);
     })();
     return () => { dead = true; };
   }, [u]);
 
   if (u && Object.keys(u || {}).length) return (
     <span className="acct acct-in" onClick={() => setOpen(!open)} title="Account">
-      {u.picture ? <img className="acct-ava" src={u.picture} alt="" referrerPolicy="no-referrer" loading="lazy" /> : <span className="acct-ava" style={{ background: "var(--char2, #222)", display: "inline-flex", alignItems: "center", justifyContent: "center", color: "var(--amber)", fontSize: 12 }}>{(u.display_name || "?")[0].toUpperCase()}</span>}
+      {u.picture ? <img className="acct-ava" src={u.picture} alt="" referrerPolicy="no-referrer" loading="lazy" /> : <img className="acct-ava" src={rmtBadge} alt="" style={{ width: 26, height: 26, borderRadius: "50%", display: "block", objectFit: "cover" }} />}
       <span className="acct-txt">
         <b>{u.display_name || u.email || "Account"}</b>
         <small>{u.tier === "paid" ? "✦ paid" : "free"} · {u.role || "user"}</small>

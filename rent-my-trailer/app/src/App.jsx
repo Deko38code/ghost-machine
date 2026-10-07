@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { routes } from "./router.jsx";
 import { user } from "./lib/api.js";
-import { Logo } from "./components/Logo.jsx";
+import rmtBadge from "./assets/rmt-badge.webp";
 import AiWidget from "./components/AiWidget.jsx";
 import { AuthModal } from "./lib/Auth.jsx";
 import { AccountChip } from "./lib/Auth.jsx";
@@ -56,22 +56,24 @@ function Onboarding({ u, onDone }) {
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState((localStorage.getItem("rmt-user") && JSON.parse(localStorage.getItem("rmt-user")).picture) || "");
   const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState("");
   const save = async () => {
     setBusy(true);
-    const fd = new FormData();
-    fd.append("bio", bio);
-    if (file) fd.append("avatar", file);
-    const r = await fetch("/api/profile", { method: "POST", headers: { Authorization: `Bearer ${localStorage.getItem("rmt-token") || ""}` }, body: fd });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) { setErr(j.error || "save failed"); setBusy(false); return; }
-    try { localStorage.setItem("rmt-user", JSON.stringify({ ...JSON.parse(localStorage.getItem("rmt-user") || "{}"), bio, picture: j.user.picture || preview })); } catch {}
+    try {
+      const fd = new FormData();
+      fd.append("bio", bio);
+      if (file) fd.append("avatar", file);
+      const r = await fetch("/api/profile", { method: "POST", headers: { Authorization: `Bearer ${localStorage.getItem("rmt-token") || ""}` }, body: fd });
+      if (r.ok) {
+        const j = await r.json().catch(() => ({}));
+        try { localStorage.setItem("rmt-user", JSON.stringify({ ...JSON.parse(localStorage.getItem("rmt-user") || "{}"), bio, picture: j.user.picture || preview })); } catch {}
+      }
+    } catch {}
     localStorage.setItem("rmt-onboarded", "1");
     onDone();
   };
   return (
     <div style={{ position: "fixed", inset: 0, zIndex: 22000, background: "rgba(5,7,10,.93)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: 26, textAlign: "center" }}>
-      <img src={file ? preview : (u.picture || preview || "/hakster-badge.png")} alt="avatar preview" style={{ width: 104, height: 104, borderRadius: "50%", objectFit: "cover", boxShadow: "0 8px 30px rgba(0,0,0,.6), 0 0 40px rgba(245,179,37,.3)" }} onError={(e) => { if (u.picture) e.currentTarget.src = u.picture; }} />
+      <img src={file ? preview : (u.picture || preview || rmtBadge)} alt="avatar preview" style={{ width: 104, height: 104, borderRadius: "50%", objectFit: "cover", boxShadow: "0 8px 30px rgba(0,0,0,.6), 0 0 40px rgba(245,179,37,.3)" }} onError={(e) => { if (u.picture) e.currentTarget.src = u.picture; }} />
       <div style={{ color: "var(--amber)", fontWeight: 800, letterSpacing: ".14em", fontSize: 12, margin: "16px 0 4px" }}>WELCOME{u.promo_rank ? ` — FOUNDING MEMBER #${u.promo_rank}` : ""}</div>
       <h2 style={{ color: "#f2f6fa", fontSize: 24, fontWeight: 900, margin: "0 0 16px" }}>Let's set up your profile</h2>
       <div style={{ display: "flex", gap: 10, marginBottom: 12, flexWrap: "wrap", justifyContent: "center" }}>
@@ -82,7 +84,6 @@ function Onboarding({ u, onDone }) {
         {!u.picture && !file && <small style={{ color: "var(--muted)", alignSelf: "center" }}>optional — renters trust faces</small>}
       </div>
       <textarea rows="2" value={bio} onChange={(e) => setBio(e.target.value)} placeholder="One line about you (how you haul, what you rent...) — shows on your listings" style={{ maxWidth: 440, width: "100%", background: "var(--asphalt)", border: "1px solid var(--line)", color: "var(--paper)", padding: 10, borderRadius: 10, fontSize: 13 }} />
-    {err && <p style={{ color: "#ff5c1a", fontSize: 12 }}>{err}</p>}
       <button onClick={save} disabled={busy} style={{ marginTop: 14, padding: "12px 34px", borderRadius: 24, border: 0, background: "linear-gradient(135deg,#f5b325,#ff9d00)", color: "#16181b", fontWeight: 900, fontSize: 14, cursor: "pointer" }}>{busy ? "saving…" : "Save — let's haul →"}</button>
       <button onClick={() => { localStorage.setItem("rmt-onboarded", "1"); onDone(); }} style={{ marginTop: 10, background: "none", border: 0, color: "#8b949e", fontSize: 12, cursor: "pointer" }}>skip for now</button>
     </div>
@@ -174,6 +175,7 @@ function PlanCard() {
 
 export default function App() {
   const [authOpen, setAuthOpen] = useState(false);
+  const [onbDone, setOnbDone] = useState(false);
   useEffect(() => {
     const on = (e) => setAuthOpen(true);
     addEventListener("rmt-auth", on);
@@ -201,7 +203,7 @@ export default function App() {
       <MaintBanner />
       <header className="topbar">
         <a className="brand" href="#/home">
-          <Logo size={48} />
+          <img src={rmtBadge} alt="Rent My Trailer" style={{ width: 68, height: 68, borderRadius: "50%", display: "block" }} />
           <span className="brand-word">Rent My <em>Trailer</em></span>
         </a>
         <nav>
@@ -254,7 +256,7 @@ export default function App() {
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, padding: "0 22px 16px", fontSize: 12, color: "var(--muted)", flexWrap: "wrap" }}>
-          <img src="/logo.png" alt="HaksterAI — Hack smarter. AI stronger." style={{ width: 150, height: "auto", borderRadius: 12, display: "block" }} />
+          <img src="/logo.png" alt="HaksterAI — Hack smarter. AI stronger." style={{ width: 92, height: "auto", borderRadius: 10, display: "block", opacity: 0.9 }} />
           <div style={{ display: "flex", alignItems: "center", gap: 7 }}>
             <span>Built by</span>
             <a href="https://haksterai.com" target="_blank" rel="noreferrer" style={{ color: "var(--amber)", fontWeight: 700, letterSpacing: ".05em" }}>HaksterAI</a>
@@ -277,8 +279,8 @@ export default function App() {
       {authOpen && <AuthModal onClose={() => setAuthOpen(false)} />}
       {(() => {
         const u0 = (() => { try { return JSON.parse(localStorage.getItem("rmt-user") || "null"); } catch { return null; } })();
-        const need = u0 && u0.tier && !u0.bio && !localStorage.getItem("rmt-onboarded");
-        return need ? <Onboarding u={u0} onDone={() => localStorage.setItem("rmt-onboarded", "1")} /> : null;
+        const need = !onbDone && u0 && u0.tier && !u0.bio && !localStorage.getItem("rmt-onboarded");
+        return need ? <Onboarding u={u0} onDone={() => { setOnbDone(true); localStorage.setItem("rmt-onboarded", "1"); }} /> : null;
       })()}
     </div>
   );
