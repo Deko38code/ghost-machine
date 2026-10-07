@@ -23,7 +23,7 @@ export default function Admin() {
   const [msg, setMsg] = useState({});
 
   const load = () => api("GET", "/api/admin/bookings").then((r) => setData(r)).catch((e) => setErr(e.message));
-  useEffect(() => { if (getToken() && user()?.role === "admin") load(); }, []);
+  useEffect(() => { if (getToken() && ["admin", "owner"].includes(user()?.role)) load(); }, []);
 
   const act = async (code, kind) => {
     try {
@@ -35,7 +35,7 @@ export default function Admin() {
   };
 
   if (!getToken()) return <div className="page"><h1 className="sec-title">Admin</h1><p className="sec-sub">Log in with an admin account.</p></div>;
-  if (user()?.role !== "admin") return <div className="page"><h1 className="sec-title">Admin</h1><p className="sec-sub">Admins only.</p></div>;
+  if (!["admin", "owner"].includes(user()?.role)) return <div className="page"><h1 className="sec-title">Admin</h1><p className="sec-sub">Admins only.</p></div>;
   if (err) return <div className="page"><h1 className="sec-title">Admin</h1><p className="coupon-no">{err}</p></div>;
   if (!data) return <div className="page"><h1 className="sec-title">Admin</h1><p className="sec-sub">Loading bookings…</p></div>;
 
@@ -57,6 +57,7 @@ export default function Admin() {
     <div className="page deposit">
       <h1 className="sec-title">Admin — bookings</h1>
       <p className="sec-sub">Every booking on the platform, with renter/owner, payment state, and admin actions.</p>
+      <SecurityScore />
       <BootChecklist />
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 18 }}>
         {statBox("TOTAL", data.stats.total)}
@@ -217,6 +218,45 @@ function UsersAdmin() {
         </pre>
       )}
       {result && <p style={{ fontSize: 12, color: "var(--amber)", marginTop: 6, whiteSpace: "pre-wrap" }}>{result}</p>}
+    </div>
+  );
+}
+/* live security score — /api/admin/security-score (0-100, deterministic from server signals) */
+function SecurityScore() {
+  const [d, setD] = useState(null);
+  const [err, setErr] = useState("");
+  const load = () => api("GET", "/api/admin/security-score").then(setD).catch((e) => setErr("✗ " + e.message));
+  useEffect(() => { load(); }, []);
+  const col = (sc) => (sc >= 90 ? "#087f5b" : sc >= 75 ? "#2b8a3e" : sc >= 60 ? "#e8590c" : "#c92a2a");
+  return (
+    <div className="dphoto" style={{ marginBottom: 18, padding: "12px 16px" }}>
+      <div className="dphoto-head">
+        <h3>🛡️ Security score</h3>
+        <span>
+          {d === null ? (err ? err : "scoring…") : (
+            <>
+              <b style={{ color: col(d.score), fontSize: 18, marginRight: 8 }}>{d.score}/100 — {d.grade}</b>
+              <a href="#/" onClick={(e) => { e.preventDefault(); load(); }} style={{ color: "var(--amber)" }}>re-run</a>
+            </>
+          )}
+        </span>
+      </div>
+      {d && (
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 6, marginTop: 8 }}>
+          {d.checks.map((c) => (
+            <div key={c.name} style={{ display: "flex", alignItems: "center", gap: 8, background: "var(--asphalt)", border: `1px solid ${c.ok ? "#2f3a46" : "#c92a2a"}`, borderRadius: 8, padding: "6px 10px", fontSize: 12 }}>
+              <span style={{ padding: "2px 10px", borderRadius: 999, fontSize: 11, fontWeight: 800, background: c.ok ? "#d3f9e8" : "#ffe3e3", color: c.ok ? "#087f5b" : "#c92a2a" }}>
+                +{c.pts}
+              </span>
+              <b style={{ color: "#f2f6fa" }}>{c.name}</b>
+              <small style={{ color: "var(--muted)", flex: 1, textAlign: "right" }}>{c.note || (c.ok ? "ok" : "not ok")}</small>
+            </div>
+          ))}
+          {d.failed_logins_24h?.length > 0 && (
+            <pre className="receiptbody">failed logins (24h){d.failed_logins_24h.map((f) => `\n${f.at}  ${f.email}  ${f.ip}`).join("")}</pre>
+          )}
+        </div>
+      )}
     </div>
   );
 }
