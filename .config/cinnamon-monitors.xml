@@ -3,7 +3,7 @@
     <logicalmonitor>
       <x>0</x>
       <y>0</y>
-      <scale>1</scale>
+      <scale>2</scale>
       <primary>yes</primary>
       <monitor>
         <monitorspec>
@@ -15,7 +15,7 @@
         <mode>
           <width>1920</width>
           <height>1080</height>
-          <rate>59.996440887451172</rate>
+          <rate>47.988754272460938</rate>
         </mode>
       </monitor>
     </logicalmonitor>

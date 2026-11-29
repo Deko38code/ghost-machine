@@ -1,3 +1,5 @@
 [user]
 	email = deko38code@users.noreply.github.com
 	name = Deko38code
+[core]
+	excludesFile = /home/ghost/.gitignore_global

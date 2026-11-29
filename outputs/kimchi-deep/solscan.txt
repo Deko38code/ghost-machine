@@ -1,0 +1,524 @@
+Title: Aura Final Boss (Kimchi) Token Tracker| Address: CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump | Solscan
+
+URL Source: https://solscan.io/token/CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump
+
+Markdown Content:
+[](https://solscan.io/)
+
+![Image 2: solPriceLogo](https://solscan.io/_next/static/media/solPriceLogo.a0fb9b00.png)
+
+$71.97+2.02%
+
+Avg Fee:[0.00001934](https://solscan.io/analysis/fee-tracker)
+
+Analytics 
+
+Defi 
+
+Leaderboard 
+
+Blockchain 
+
+Resources 
+
+API 
+
+[Sign in](https://solscan.io/user/signin?returnUrl=%2Ftoken%2FCSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump)
+
+![Image 3: solLogo](https://solscan.io/_next/static/media/solscan-logo.0297f978.png)
+
+[](https://solscan.io/settings)
+
+![Image 4: solLogo](https://solscan.io/_next/static/media/solscan-logo.0297f978.png)
+
+[](https://solscan.io/settings)
+
+![Image 5: solPriceLogo](https://solscan.io/_next/static/media/solPriceLogo.a0fb9b00.png)
+
+$71.97+2.02%
+
+Avg Fee:[0.00001934](https://solscan.io/analysis/fee-tracker)
+
+![Image 6: placeholder](https://solscan.io/_next/static/media/FallbackCoin.f6322771.png)
+
+#### Token Aura Final Boss
+
+[](https://info.solscan.io/solscan-token-reputation)
+
+AI Exploration
+
+/
+
+**Sponsored:**![Image 7: Vega Logo](https://cdn.adx.ws/2b55cb61-1db0-4a5e-921d-460e0a09d892/native/assets/b8d463cd-3b5e-46fe-b476-b72094b5cc7d/358d8ded-2322-42db-883b-f7974131a8d0/f05abe43-5d04-4fac-b1ed-e024f022bddf.png)**Solscan** - Sponsored Ads Slots Available! - [**Book your slot here!**](https://us-req.adx.ws/e?data=QTdD4yW7S4il8PdtHFHelRi03taRrqsHbaIhwNNK5bNIzVDDZqHZgiG2339-F-lWWAZGQ6y6LrwFQ3rZZRh6jTPwxwERdiihVUx8_uVBDwMj3U5EHZqNdLcZRs7VyV1-UWGlguqqFzhUWCG6VOZvDRU8x_Eji1duQfOM6leVmLjI7pjYe34DTmqPOcKVRDcnTC54sdfYN6bbsquiGVVokRZwczByF8weuhpGNfgC7dqbZ2wRfB60khhDnMp55maMaWG-rsBwQZtlY1OELFDZtTtc9f6sYuYuiwRiKgKBldFFdas5AoQ2iWsBIwcZUpNlx44girGdidvRQgbzjCDcymQ4tFs7UNULq6vm5NUVE9TrY16FpoU3oxJQRsSYXuDHTzgw1G02J-nAxFAxOmcKuE7AN_wA-nN9ab_UZCftXXCvQkjq8nLpMcyWq03X_7IBjL-_QQmiNsUtCS-chHCrYdSpqzY2diBVZe7Oto_wEP42-dN4BGuI-gXh2EpLXzhsC5RZ651A86leWi1_qOyIP1rE5T93Z3rm-N4AAAAA&integrity=GAOvr7NnlqVBkR5isfuMdgWprNEwNr-sEN5I0eaETcI&s=c1240319 "Links to an External Advertiser site")
+
+Buy
+
+Prediction
+
+Play
+
+Gaming
+
+[API](https://pro-api.solscan.io/pro-api-docs/v2.0/reference/v2-token-transfer)
+
+Market Overview
+
+Price
+
+$0.0 0 1 2 7 9
+
+8.78%
+
+Market Cap
+
+$1,273,475.93
+
+Current Supply
+
+9 9 5,6 8 0,9 5 2.0 6 6 6 2 3
+
+Social Channels
+
+![Image 8: axiom](https://solscan.io/_next/static/media/axiom.7f95f2a5.png)
+
+Axiom
+
+Holders
+
+19,416
+
+Profile Summary
+
+Token Name
+
+Aura Final Boss (Kimchi)
+
+Decimals
+
+6
+
+Authority
+
+N/A
+
+Creator
+
+![Image 9: image](https://statics.solscan.io/solscan-img/token_creator_icon.svg)
+
+"hotseal68367" on Pump.fun (EFSr3)EFSr396A6Jh7bNCSujGRLMkyXspbWitEvjNVatGD56oF
+
+1mo 8d ago
+
+First Mint
+
+![Image 10: image](https://statics.solscan.io/solscan-img/defi_app_pumfun.png)
+
+Pump.fun Token Mint Authority TSLvdd1pWpHVjahSpsvCXUbgwsL3JAcvokwaKt1eokM
+
+1mo 8d ago
+
+Token Extensions
+
+True
+
+Tags
+
+[![Image 11: image](https://statics.solscan.io/solscan-img/meme_coin.png) #Memecoin](https://solscan.io/labelcloud/memecoin#tokens)
+
+[![Image 12: image](https://statics.solscan.io/solscan-img/defi_app_pumfun.png) #Pump.fun](https://solscan.io/labelcloud/pump.fun#tokens)
+
+Misc
+
+Token Address
+
+CSocnz cRpgSCr1naKcNTieWZUxb6rABe45j844 m7pump
+
+Owner Program
+
+![Image 13: image](https://statics.solscan.io/solscan-img/solana_icon.svg)
+
+[Token 2022 Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb](https://solscan.io/account/TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb)
+
+Personal Label
+
+[Sign in to add personal label](https://solscan.io/user/signin?returnUrl=%2Ftoken%2FCSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump)
+
+Ad
+
+### ![Image 14: placeholder](https://solscan.io/_next/static/media/FallbackCoin.f6322771.png)
+
+Kimchi
+
+/USD
+
+$0.001279
+
+8.78%
+
+Price and trading volume
+
+24h Vol
+
+$40,376.2
+
+Liquidity
+
+$126,656.26
+
+Transfers Transactions Activities Holders Analytics Metadata Markets Cards
+
+More than>1,000,000 transfers
+
+Hide Low Value
+
+Oldest First
+
+Insight
+
+Export CSV
+
+Insight
+
+Signature
+
+Block
+
+Time
+
+Action
+
+From
+
+To
+
+Amount
+
+Value
+
+Token
+
+Program
+
+[3KQGECeFjqeEUasJAoA4D8TD1pFuARnv8z7LKNySyfqvPxdGghXAK5v4TVS7CRbmzRyXjtt8jaFSafFKLj6bfcTB](https://solscan.io/tx/3KQGECeFjqeEUasJAoA4D8TD1pFuARnv8z7LKNySyfqvPxdGghXAK5v4TVS7CRbmzRyXjtt8jaFSafFKLj6bfcTB)
+
+[475408153](https://solscan.io/block/475408153)
+
+5m ago
+
+TRANSFER
+
+![Image 15: image](https://statics.solscan.io/solscan-img/defi_app_pumfun.png)
+
+[Pump.fun AMM (Chi-Kimchi) Market 67Jm19EQPhRbyNMRcZk3LAJcMtaK5V73uKAXqWXhEdj6](https://solscan.io/account/67Jm19EQPhRbyNMRcZk3LAJcMtaK5V73uKAXqWXhEdj6)
+
+![Image 16: image](https://statics.solscan.io/solscan-img/defi_app_pumfun.png)
+
+[Pump.fun AMM (Kimchi-WSOL) Market 6DNxwecbtdNNstpB5tdnxZsfGe3HmsNgEUZhdue4b1PH](https://solscan.io/account/6DNxwecbtdNNstpB5tdnxZsfGe3HmsNgEUZhdue4b1PH)
+
+659.519269
+
+$0.8365
+
+[![Image 17: placeholder](https://solscan.io/_next/static/media/FallbackCoin.f6322771.png)](https://solscan.io/token/CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump)
+
+[Kimchi CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump](https://solscan.io/token/CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump)
+
+[![Image 18: image](https://statics.solscan.io/solscan-img/defi_app_pumfun.png)](https://solscan.io/account/pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA)
+
+[5D](https://solscan.io/account/5eEca3FdDut2KAT2aw8ggTdYnt1vdXSfz5bhx15NaL2H)
+
+[3KQGECeFjqeEUasJAoA4D8TD1pFuARnv8z7LKNySyfqvPxdGghXAK5v4TVS7CRbmzRyXjtt8jaFSafFKLj6bfcTB](https://solscan.io/tx/3KQGECeFjqeEUasJAoA4D8TD1pFuARnv8z7LKNySyfqvPxdGghXAK5v4TVS7CRbmzRyXjtt8jaFSafFKLj6bfcTB)
+
+[475408153](https://solscan.io/block/475408153)
+
+5m ago
+
+TRANSFER
+
+[DGcyWa3G xL4F4BcqDgHPF49qNYLE3JYocfK3 yWTLaoCd](https://solscan.io/account/DGcyWa3GxL4F4BcqDgHPF49qNYLE3JYocfK3yWTLaoCd)
+
+![Image 19: image](https://statics.solscan.io/solscan-img/defi_app_pumfun.png)
+
+[Pump.fun AMM (Chi-Kimchi) Market 67Jm19EQPhRbyNMRcZk3LAJcMtaK5V73uKAXqWXhEdj6](https://solscan.io/account/67Jm19EQPhRbyNMRcZk3LAJcMtaK5V73uKAXqWXhEdj6)
+
+662.978789
+
+$0.8409
+
+[![Image 20: placeholder](https://solscan.io/_next/static/media/FallbackCoin.f6322771.png)](https://solscan.io/token/CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump)
+
+[Kimchi CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump](https://solscan.io/token/CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump)
+
+[![Image 21: image](https://statics.solscan.io/solscan-img/defi_app_pumfun.png)](https://solscan.io/account/pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA)
+
+[5D](https://solscan.io/account/5eEca3FdDut2KAT2aw8ggTdYnt1vdXSfz5bhx15NaL2H)
+
+[3KQGECeFjqeEUasJAoA4D8TD1pFuARnv8z7LKNySyfqvPxdGghXAK5v4TVS7CRbmzRyXjtt8jaFSafFKLj6bfcTB](https://solscan.io/tx/3KQGECeFjqeEUasJAoA4D8TD1pFuARnv8z7LKNySyfqvPxdGghXAK5v4TVS7CRbmzRyXjtt8jaFSafFKLj6bfcTB)
+
+[475408153](https://solscan.io/block/475408153)
+
+5m ago
+
+TRANSFER
+
+![Image 22: image](https://statics.solscan.io/ex-img/5quBtoiQqxF9Jv6KYKctB59NT3gtJD2Y65kdnB1Uev3h.png)
+
+[Raydium Vault Authority #2 GpMZbSM2GgvTKHJirzeGfMFoaZ8UR2X7F4v8vHTvxFbL](https://solscan.io/account/GpMZbSM2GgvTKHJirzeGfMFoaZ8UR2X7F4v8vHTvxFbL)
+
+[DGcyWa3G xL4F4BcqDgHPF49qNYLE3JYocfK3 yWTLaoCd](https://solscan.io/account/DGcyWa3GxL4F4BcqDgHPF49qNYLE3JYocfK3yWTLaoCd)
+
+663.144079
+
+$0.8411
+
+[![Image 23: placeholder](https://solscan.io/_next/static/media/FallbackCoin.f6322771.png)](https://solscan.io/token/CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump)
+
+[Kimchi CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump](https://solscan.io/token/CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump)
+
+[![Image 24: image](https://statics.solscan.io/ex-img/CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK.png)](https://solscan.io/account/CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C)
+
+[5D](https://solscan.io/account/5eEca3FdDut2KAT2aw8ggTdYnt1vdXSfz5bhx15NaL2H)
+
+[uNXtLy2c6w9jvLs3RP11vCHjbjWXfR7STM4guFiRdEs43oY7pLLpGQBWBcaxyaGAZNH7Cwz4uJYM57eYp1s4SH7](https://solscan.io/tx/uNXtLy2c6w9jvLs3RP11vCHjbjWXfR7STM4guFiRdEs43oY7pLLpGQBWBcaxyaGAZNH7Cwz4uJYM57eYp1s4SH7)
+
+[475408149](https://solscan.io/block/475408149)
+
+5m ago
+
+TRANSFER
+
+![Image 25: image](https://statics.solscan.io/solscan-img/defi_app_pumfun.png)
+
+[Pump.fun AMM (Kimchi-WSOL) Market 6DNxwecbtdNNstpB5tdnxZsfGe3HmsNgEUZhdue4b1PH](https://solscan.io/account/6DNxwecbtdNNstpB5tdnxZsfGe3HmsNgEUZhdue4b1PH)
+
+![Image 26: image](https://statics.solscan.io/solscan-img/token_creator_icon.svg)
+
+[4NeYXg4d WfN7iN15t4WZPkeLa63uVMYYgGyA BWVDeJzD](https://solscan.io/account/4NeYXg4dWfN7iN15t4WZPkeLa63uVMYYgGyABWVDeJzD)
+
+24,570.39555
+
+$31.48
+
+[![Image 27: placeholder](https://solscan.io/_next/static/media/FallbackCoin.f6322771.png)](https://solscan.io/token/CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump)
+
+[Kimchi CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump](https://solscan.io/token/CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump)
+
+[![Image 28: image](https://statics.solscan.io/solscan-img/defi_app_pumfun.png)](https://solscan.io/account/pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA)
+
+[PA](https://solscan.io/account/6Vo3245eszAb5wuqEMw8mGdbfRUdKbHhDHP5LcaGuTAB)
+
+[gfSWHKidMp5hBvc9FsExk98FD3AWJdtJoj7yBX9TKCggKhp1f72wgk7vS9aUDDwXx4jYA8gkvw92r2maPnfTJ5o](https://solscan.io/tx/gfSWHKidMp5hBvc9FsExk98FD3AWJdtJoj7yBX9TKCggKhp1f72wgk7vS9aUDDwXx4jYA8gkvw92r2maPnfTJ5o)
+
+[475408133](https://solscan.io/block/475408133)
+
+5m ago
+
+TRANSFER
+
+![Image 29: image](https://statics.solscan.io/solscan-img/defi_app_pumfun.png)
+
+[Pump.fun AMM (Chi-Kimchi) Market 67Jm19EQPhRbyNMRcZk3LAJcMtaK5V73uKAXqWXhEdj6](https://solscan.io/account/67Jm19EQPhRbyNMRcZk3LAJcMtaK5V73uKAXqWXhEdj6)
+
+![Image 30: image](https://statics.solscan.io/solscan-img/defi_app_pumfun.png)
+
+[Pump.fun AMM (Kimchi-WSOL) Market 6DNxwecbtdNNstpB5tdnxZsfGe3HmsNgEUZhdue4b1PH](https://solscan.io/account/6DNxwecbtdNNstpB5tdnxZsfGe3HmsNgEUZhdue4b1PH)
+
+717.259735
+
+$0.9097
+
+[![Image 31: placeholder](https://solscan.io/_next/static/media/FallbackCoin.f6322771.png)](https://solscan.io/token/CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump)
+
+[Kimchi CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump](https://solscan.io/token/CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump)
+
+[![Image 32: image](https://statics.solscan.io/solscan-img/defi_app_pumfun.png)](https://solscan.io/account/pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA)
+
+[5D](https://solscan.io/account/5eEca3FdDut2KAT2aw8ggTdYnt1vdXSfz5bhx15NaL2H)
+
+[gfSWHKidMp5hBvc9FsExk98FD3AWJdtJoj7yBX9TKCggKhp1f72wgk7vS9aUDDwXx4jYA8gkvw92r2maPnfTJ5o](https://solscan.io/tx/gfSWHKidMp5hBvc9FsExk98FD3AWJdtJoj7yBX9TKCggKhp1f72wgk7vS9aUDDwXx4jYA8gkvw92r2maPnfTJ5o)
+
+[475408133](https://solscan.io/block/475408133)
+
+5m ago
+
+TRANSFER
+
+[DGcyWa3G xL4F4BcqDgHPF49qNYLE3JYocfK3 yWTLaoCd](https://solscan.io/account/DGcyWa3GxL4F4BcqDgHPF49qNYLE3JYocfK3yWTLaoCd)
+
+![Image 33: image](https://statics.solscan.io/solscan-img/defi_app_pumfun.png)
+
+[Pump.fun AMM (Chi-Kimchi) Market 67Jm19EQPhRbyNMRcZk3LAJcMtaK5V73uKAXqWXhEdj6](https://solscan.io/account/67Jm19EQPhRbyNMRcZk3LAJcMtaK5V73uKAXqWXhEdj6)
+
+721.021033
+
+$0.9145
+
+[![Image 34: placeholder](https://solscan.io/_next/static/media/FallbackCoin.f6322771.png)](https://solscan.io/token/CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump)
+
+[Kimchi CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump](https://solscan.io/token/CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump)
+
+[![Image 35: image](https://statics.solscan.io/solscan-img/defi_app_pumfun.png)](https://solscan.io/account/pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA)
+
+[5D](https://solscan.io/account/5eEca3FdDut2KAT2aw8ggTdYnt1vdXSfz5bhx15NaL2H)
+
+[gfSWHKidMp5hBvc9FsExk98FD3AWJdtJoj7yBX9TKCggKhp1f72wgk7vS9aUDDwXx4jYA8gkvw92r2maPnfTJ5o](https://solscan.io/tx/gfSWHKidMp5hBvc9FsExk98FD3AWJdtJoj7yBX9TKCggKhp1f72wgk7vS9aUDDwXx4jYA8gkvw92r2maPnfTJ5o)
+
+[475408133](https://solscan.io/block/475408133)
+
+5m ago
+
+TRANSFER
+
+![Image 36: image](https://statics.solscan.io/ex-img/5quBtoiQqxF9Jv6KYKctB59NT3gtJD2Y65kdnB1Uev3h.png)
+
+[Raydium Vault Authority #2 GpMZbSM2GgvTKHJirzeGfMFoaZ8UR2X7F4v8vHTvxFbL](https://solscan.io/account/GpMZbSM2GgvTKHJirzeGfMFoaZ8UR2X7F4v8vHTvxFbL)
+
+[DGcyWa3G xL4F4BcqDgHPF49qNYLE3JYocfK3 yWTLaoCd](https://solscan.io/account/DGcyWa3GxL4F4BcqDgHPF49qNYLE3JYocfK3yWTLaoCd)
+
+721.200794
+
+$0.9147
+
+[![Image 37: placeholder](https://solscan.io/_next/static/media/FallbackCoin.f6322771.png)](https://solscan.io/token/CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump)
+
+[Kimchi CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump](https://solscan.io/token/CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump)
+
+[![Image 38: image](https://statics.solscan.io/ex-img/CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK.png)](https://solscan.io/account/CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C)
+
+[5D](https://solscan.io/account/5eEca3FdDut2KAT2aw8ggTdYnt1vdXSfz5bhx15NaL2H)
+
+[Leu5325HRKnFaAHbsHyMQLSn9k38LRicuhiqWgKJdFKSP2XwduHvDGv3kuLdsypMr8VkJZmskYBmVV94T7y7GMy](https://solscan.io/tx/Leu5325HRKnFaAHbsHyMQLSn9k38LRicuhiqWgKJdFKSP2XwduHvDGv3kuLdsypMr8VkJZmskYBmVV94T7y7GMy)
+
+[475408132](https://solscan.io/block/475408132)
+
+5m ago
+
+TRANSFER
+
+![Image 39: image](https://statics.solscan.io/solscan-img/defi_app_pumfun.png)
+
+[Pump.fun AMM (Kimchi-WSOL) Market 6DNxwecbtdNNstpB5tdnxZsfGe3HmsNgEUZhdue4b1PH](https://solscan.io/account/6DNxwecbtdNNstpB5tdnxZsfGe3HmsNgEUZhdue4b1PH)
+
+![Image 40: image](https://statics.solscan.io/solscan-img/token_creator_icon.svg)
+
+[4NeYXg4d WfN7iN15t4WZPkeLa63uVMYYgGyA BWVDeJzD](https://solscan.io/account/4NeYXg4dWfN7iN15t4WZPkeLa63uVMYYgGyABWVDeJzD)
+
+24,776.953266
+
+$31.71
+
+[![Image 41: placeholder](https://solscan.io/_next/static/media/FallbackCoin.f6322771.png)](https://solscan.io/token/CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump)
+
+[Kimchi CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump](https://solscan.io/token/CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump)
+
+[![Image 42: image](https://statics.solscan.io/solscan-img/defi_app_pumfun.png)](https://solscan.io/account/pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA)
+
+[PA](https://solscan.io/account/6Vo3245eszAb5wuqEMw8mGdbfRUdKbHhDHP5LcaGuTAB)
+
+[3aideNPRsQ2LB9zeAzCMGvGNvNArn3STxcqXq4poA9Ed473w9ZN2NVJgZkKChX6pGojs6USTr8urYBZRDh9gLwgq](https://solscan.io/tx/3aideNPRsQ2LB9zeAzCMGvGNvNArn3STxcqXq4poA9Ed473w9ZN2NVJgZkKChX6pGojs6USTr8urYBZRDh9gLwgq)
+
+[475408115](https://solscan.io/block/475408115)
+
+5m ago
+
+TRANSFER
+
+![Image 43: image](https://statics.solscan.io/solscan-img/defi_app_pumfun.png)
+
+[Pump.fun AMM (Kimchi-WSOL) Market 6DNxwecbtdNNstpB5tdnxZsfGe3HmsNgEUZhdue4b1PH](https://solscan.io/account/6DNxwecbtdNNstpB5tdnxZsfGe3HmsNgEUZhdue4b1PH)
+
+![Image 44: image](https://statics.solscan.io/solscan-img/token_creator_icon.svg)
+
+[4NeYXg4d WfN7iN15t4WZPkeLa63uVMYYgGyA BWVDeJzD](https://solscan.io/account/4NeYXg4dWfN7iN15t4WZPkeLa63uVMYYgGyABWVDeJzD)
+
+16,561.664962
+
+$21.18
+
+[![Image 45: placeholder](https://solscan.io/_next/static/media/FallbackCoin.f6322771.png)](https://solscan.io/token/CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump)
+
+[Kimchi CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump](https://solscan.io/token/CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump)
+
+[![Image 46: image](https://statics.solscan.io/solscan-img/defi_app_pumfun.png)](https://solscan.io/account/pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA)
+
+[PA](https://solscan.io/account/6Vo3245eszAb5wuqEMw8mGdbfRUdKbHhDHP5LcaGuTAB)
+
+[hAmcEtqaaFkLF1WmoMRMRMzxzDAUNyWdHA8cpVAQ995w5SAkoHm9oZWwZof2758TufBmVBcCAviNKdGYiHVzeie](https://solscan.io/tx/hAmcEtqaaFkLF1WmoMRMRMzxzDAUNyWdHA8cpVAQ995w5SAkoHm9oZWwZof2758TufBmVBcCAviNKdGYiHVzeie)
+
+[475408091](https://solscan.io/block/475408091)
+
+6m ago
+
+TRANSFER
+
+![Image 47: image](https://statics.solscan.io/solscan-img/defi_app_pumfun.png)
+
+[Pump.fun AMM (Kimchi-WSOL) Market 6DNxwecbtdNNstpB5tdnxZsfGe3HmsNgEUZhdue4b1PH](https://solscan.io/account/6DNxwecbtdNNstpB5tdnxZsfGe3HmsNgEUZhdue4b1PH)
+
+![Image 48: image](https://statics.solscan.io/solscan-img/token_creator_icon.svg)
+
+[4NeYXg4d WfN7iN15t4WZPkeLa63uVMYYgGyA BWVDeJzD](https://solscan.io/account/4NeYXg4dWfN7iN15t4WZPkeLa63uVMYYgGyABWVDeJzD)
+
+33,617.236835
+
+$42.96
+
+[![Image 49: placeholder](https://solscan.io/_next/static/media/FallbackCoin.f6322771.png)](https://solscan.io/token/CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump)
+
+[Kimchi CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump](https://solscan.io/token/CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump)
+
+[![Image 50: image](https://statics.solscan.io/solscan-img/defi_app_pumfun.png)](https://solscan.io/account/pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA)
+
+[PA](https://solscan.io/account/6Vo3245eszAb5wuqEMw8mGdbfRUdKbHhDHP5LcaGuTAB)
+
+Show
+
+10
+
+per page
+
+Page 1 of 100
+
+New
+
+Full historical data is now indexed, including raw and decoded transactions. Use filters to see exactly what you need. Learn more in our [Knowledge Base](https://info.solscan.io/solscan-supports-full-historical-data-search)
+
+#### AI Exploration
+
+AI-generated token insight
+
+AI-generated content may contain inaccuracies. Verify important details independently.
+
+[](https://twitter.com/solscanofficial)
+
+Back to Top
+
+![Image 51: solLogo](https://solscan.io/_next/static/media/solscan-logo.0297f978.png)
+
+Powered by Solscan
+
+Solscan is the leading Block Explorer and Search, API & Analytics Platform for Solana blockchain.
+
+Company
+
+[About Us](https://solscan.io/aboutus)[Branding](https://solscan.io/branding)[Contact Us](https://solscan.io/contactus)[Terms of Service](https://solscan.io/terms-of-service)[DMCA Copyright](https://solscan.io/terms-of-service/dmca-copyright)[Privacy Policy](https://solscan.io/privacy-policy)[Bug Bounty](https://solscan.io/bugbounty)
+
+Community
+
+[API Docs](https://pro-api.solscan.io/pro-api-docs/v2.0/reference/endpoint-overview)[Solscan Docs](https://docs.solscan.io/)[Knowledge Base](https://info.solscan.io/)
+
+Products & Services
+
+[Solscan Premium](https://solscan.io/premium-account)[Advertise](https://solscan.io/contactusadvertise)[Explorer as a Service (EaaS)](https://solscan.io/eaas)[API Plans](https://solscan.io/apis)[Priority Support](https://solscan.io/priority-support)[Token Update](https://solscan.io/token-update)
+
+Solscan © 2026
+
+Donations: 
+
+[D27Dgi ipBR5dRdij2L6NQ27xwyiLK5Q2DsEM5M L5EuLK](https://solscan.io/account/D27DgiipBR5dRdij2L6NQ27xwyiLK5Q2DsEM5ML5EuLK)
+
+ This website uses cookies to improve your experience. By continuing to use this website, you agree to its[Terms](https://solscan.io/terms-of-service)and[Privacy Policy](https://solscan.io/privacy-policy).
+
+Got it!
+
+![Image 52](https://us-req.adx.ws/e?data=kVXjNNv2N4jfIvLR5bkTc1o5g9JVjZjG3e4laOsIsOXK5VP0y3cqG4kFb-8WXerkAxXORBtTh1-4hAR8009CQn4L1RRfbd7ggPRmCDioVl9hDkPSeDFqO6pWhbvHvC_Qqdcc3V07aYqjqmKzfNtpYkdfxXS0FhR3J_1CWfw2VhXLamniKOfG8PuuXNmOj6W0zfEshvnlC23bD_bsEaLEutqcimI4x_GvfZ8JeM1HFMh9nxCb5s9_s2uVo1idjm9kiJJTJvrgDUeMzJ52oK3rYTdW54OwDg6DimUnzVW-mlSa_x_z_JcKxLwlJo-65_IGMA7U4gcG-MkLI3DagWDfQbf9icI6z7xZrCehh_npW8Y1XA-XXKoxz4ri2VL597WgAHLUxZGQQO9FDRGWZm7KHKFe19Mc7qAQmredEM7KNEiYynuUjorZ3JY8bzVakDWY4ZifA6h4JVz0cmLNVdGW_qWiSsNBuB8knewS-HDyvbVag0gRfaD9h9FakcDBbEAMVVjHWSsJLb-6mNmLJGzperK6Yuub5VmfAAAAAA&integrity=AouGD5165mfMTHoDeQWJM0sasI3-UyU0T-UEuKLYlo4&s=c1240319)

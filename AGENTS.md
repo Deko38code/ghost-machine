@@ -1070,3 +1070,30 @@ One"**. What it makes binding here:
    §37 and clause 2; it is not consent to kill a CLI/TUI process. When both could be meant, ask which.
 5. **Measured state only** — an update held is reported held, a CLI that closed is reported closed (§10, §13).
 6. **Nothing here moves the setup** (§19.3, §22.4, §26), and it applies to every project we serve (§16).
+
+---
+
+## Section 55 Added — No Bot Is Ever Deleted, Bots Are Only Ever Added (2026-11-30)
+
+_Appended 2026-11-30 at the owner's direction ("add rule that we never delete any bot only add"). Nothing
+above this line was rewritten, reordered or removed. Backup before the append:
+`AGENTS.md.bak-20261129T192533Z` (91,209 B, sha256 `4e8f11db4be5…`, hash-verified identical)._
+
+`/home/ghost/CLAUDE.md` is now **§1–§55**. §55 makes this binding:
+
+1. **Bots are append-only.** The Telegram fleet (tokens 1–8), the ad bots, the Kimchi/coin bots and any bot
+   added later are only ever added to. No bot is deleted from a registry, removed from a fleet slot,
+   disabled, revoked, unbound from a channel, or dropped from its state file. A bot no longer wanted stays
+   and is reported; retiring one is the owner's decision naming that exact bot (§15).
+2. **The guard refuses, never rewrites.** `cli/src/bot-delete-guard.js` (`guardBotDelete`) refuses a
+   destructive shell op on a bot registry/state file (`data/ad-bots.json`, `data/kimchi-bot/**`,
+   `data/telegram_chat_ids.json`), a command that drops a `*BOT_TOKEN*` assignment, a delete-style tool on
+   a bot path, and a write that removes a bot identity already on disk. Additive writes pass. Wired into
+   both tool surfaces after the self-config guard: `cli/tools.js` and `server/src/providers.js`
+   `executeAgentTool`.
+3. **A token or a slot is the bot** — removing either is a deletion and is refused, and no token is ever
+   printed while refusing (§9, §23, §31).
+4. **Pinned by** `server/__smoke__/bot-delete-guard-probe.mjs` (refuses rm/mv/truncate of the registries, a
+   token removal and a dropping write; allows an additive write and an unrelated rm).
+5. **Nothing else moves** — no model, route, provider order, rate, plan or allowance (§19.3, §22.4, §26),
+   and nothing is written into Junkalot, PhantomIDE or another project (§16).

@@ -34,66 +34,6 @@
       </metadata>
     </info>
   </bookmark>
-  <bookmark href="file:///home/ghost/Downloads/Freebuff-0.0.203-linux-amd64--fb_v1.11ad5aeb-fcfd-4874-9430-aaf4b4cea706.tomcv7.linux.x8Du8wem6y0D9JzH9ljMqKhdcKc28yP-UORnl0s2Ym8.deb" added="2026-11-18T04:39:08.124166Z" modified="2026-11-18T04:39:08.124172Z" visited="2026-11-18T04:39:08.124167Z">
-    <info>
-      <metadata owner="http://freedesktop.org">
-        <mime:mime-type type="application/vnd.debian.binary-package"/>
-        <bookmark:applications>
-          <bookmark:application name="nemo" exec="&apos;captain %u&apos;" modified="2026-11-18T04:39:08.124169Z" count="1"/>
-        </bookmark:applications>
-      </metadata>
-    </info>
-  </bookmark>
-  <bookmark href="file:///home/ghost/Downloads/junkalot-invoices-2026-11-19.csv" added="2026-11-19T23:21:57.801192Z" modified="2026-11-19T23:21:57.801211Z" visited="2026-11-19T23:21:57.801193Z">
-    <info>
-      <metadata owner="http://freedesktop.org">
-        <mime:mime-type type="text/csv"/>
-        <bookmark:applications>
-          <bookmark:application name="Firefox" exec="&apos;firefox %u&apos;" modified="2026-11-19T23:21:57.801196Z" count="1"/>
-        </bookmark:applications>
-      </metadata>
-    </info>
-  </bookmark>
-  <bookmark href="file:///home/ghost/Downloads/cloudflare.4.14.5.zip" added="2026-11-20T21:03:06.716153Z" modified="2026-11-20T21:03:06.716165Z" visited="2026-11-20T21:03:06.716154Z">
-    <info>
-      <metadata owner="http://freedesktop.org">
-        <mime:mime-type type="application/zip"/>
-        <bookmark:applications>
-          <bookmark:application name="Firefox" exec="&apos;firefox %u&apos;" modified="2026-11-20T21:03:06.716160Z" count="1"/>
-        </bookmark:applications>
-      </metadata>
-    </info>
-  </bookmark>
-  <bookmark href="file:///home/ghost/Downloads/Screenshot%202026-11-21%20at%2013-47-27%20Write%20Claude%20Fix%20Script.png" added="2026-11-21T05:02:28.471129Z" modified="2026-11-21T05:02:28.471137Z" visited="2026-11-21T05:02:28.471130Z">
-    <info>
-      <metadata owner="http://freedesktop.org">
-        <mime:mime-type type="image/png"/>
-        <bookmark:applications>
-          <bookmark:application name="Firefox" exec="&apos;firefox %u&apos;" modified="2026-11-21T05:02:28.471132Z" count="1"/>
-        </bookmark:applications>
-      </metadata>
-    </info>
-  </bookmark>
-  <bookmark href="file:///home/ghost/Downloads/ubuntu-24.04-latest-desktop-amd64.iso" added="2026-11-21T05:32:01.022169Z" modified="2026-11-21T05:32:06.589519Z" visited="2026-11-21T05:32:01.022170Z">
-    <info>
-      <metadata owner="http://freedesktop.org">
-        <mime:mime-type type="application/vnd.efi.iso"/>
-        <bookmark:applications>
-          <bookmark:application name="nemo" exec="&apos;ark %U&apos;" modified="2026-11-21T05:32:06.589515Z" count="7"/>
-        </bookmark:applications>
-      </metadata>
-    </info>
-  </bookmark>
-  <bookmark href="network:///" added="2026-11-21T09:56:05.271377Z" modified="2026-11-21T09:56:06.973533Z" visited="2026-11-21T09:56:05.271377Z">
-    <info>
-      <metadata owner="http://freedesktop.org">
-        <mime:mime-type type="inode/directory"/>
-        <bookmark:applications>
-          <bookmark:application name="nemo-desktop" exec="&apos;nemo %U&apos;" modified="2026-11-21T09:56:06.973527Z" count="2"/>
-        </bookmark:applications>
-      </metadata>
-    </info>
-  </bookmark>
   <bookmark href="file:///home/ghost/Downloads/Screenshot%202026-11-23%20at%2011-00-33%20Plans%20&amp;%20pricing%20%E2%80%94%20HaksterAI.png" added="2026-11-23T02:15:33.887279Z" modified="2026-11-23T02:15:33.887302Z" visited="2026-11-23T02:15:33.887284Z">
     <info>
       <metadata owner="http://freedesktop.org">
@@ -146,6 +86,1560 @@
         <mime:mime-type type="text/markdown"/>
         <bookmark:applications>
           <bookmark:application name="nemo" exec="&apos;okular %U&apos;" modified="2026-11-24T04:56:35.616195Z" count="4"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/9445-5259" added="2026-11-25T22:47:59.993563Z" modified="2026-11-25T22:47:59.993567Z" visited="2026-11-25T22:47:59.993564Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="inode/directory"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo-desktop" exec="&apos;nemo %U&apos;" modified="2026-11-25T22:47:59.993565Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5" added="2026-11-25T22:48:51.972935Z" modified="2026-11-25T22:49:07.438131Z" visited="2026-11-25T22:48:51.972936Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="inode/directory"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo-desktop" exec="&apos;nemo %U&apos;" modified="2026-11-25T22:48:51.972937Z" count="1"/>
+          <bookmark:application name="nemo" exec="&apos;shotwell %U&apos;" modified="2026-11-25T22:49:07.438129Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/Screenshot_20200224-174453_Facebook.jpg" added="2026-11-25T22:50:43.438562Z" modified="2026-11-25T22:50:57.121879Z" visited="2026-11-25T22:50:43.438566Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982280Z" count="2"/>
+          <bookmark:application name="Image Viewer" exec="&apos;xviewer %u&apos;" modified="2026-11-25T22:50:57.121877Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/Screenshot_20200224-183229_Facebook.jpg" added="2026-11-25T22:50:43.438595Z" modified="2026-11-25T22:51:01.583200Z" visited="2026-11-25T22:50:43.438596Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982304Z" count="2"/>
+          <bookmark:application name="Image Viewer" exec="&apos;xviewer %u&apos;" modified="2026-11-25T22:51:01.583197Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20171024_121210.jpg" added="2026-11-25T22:50:43.438613Z" modified="2026-11-25T22:51:02.416720Z" visited="2026-11-25T22:50:43.438613Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982323Z" count="2"/>
+          <bookmark:application name="Image Viewer" exec="&apos;xviewer %u&apos;" modified="2026-11-25T22:51:02.416716Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20171031_132639.jpg" added="2026-11-25T22:50:43.438629Z" modified="2026-11-25T22:51:03.064053Z" visited="2026-11-25T22:50:43.438629Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982346Z" count="2"/>
+          <bookmark:application name="Image Viewer" exec="&apos;xviewer %u&apos;" modified="2026-11-25T22:51:03.064050Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20171031_132657.jpg" added="2026-11-25T22:50:43.438644Z" modified="2026-11-25T22:51:03.795912Z" visited="2026-11-25T22:50:43.438644Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982360Z" count="2"/>
+          <bookmark:application name="Image Viewer" exec="&apos;xviewer %u&apos;" modified="2026-11-25T22:51:03.795908Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20171110_110711.jpg" added="2026-11-25T22:50:43.438656Z" modified="2026-11-25T22:50:45.982371Z" visited="2026-11-25T22:50:43.438657Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982369Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20171115_180848.jpg" added="2026-11-25T22:50:43.438669Z" modified="2026-11-25T22:50:45.982379Z" visited="2026-11-25T22:50:43.438670Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982376Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20171222_082422.jpg" added="2026-11-25T22:50:43.438682Z" modified="2026-11-25T22:50:45.982388Z" visited="2026-11-25T22:50:43.438683Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982386Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20171225_115448.jpg" added="2026-11-25T22:50:43.438696Z" modified="2026-11-25T22:51:04.641485Z" visited="2026-11-25T22:50:43.438696Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982397Z" count="2"/>
+          <bookmark:application name="Image Viewer" exec="&apos;xviewer %u&apos;" modified="2026-11-25T22:51:04.641474Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20171225_115451.jpg" added="2026-11-25T22:50:43.438711Z" modified="2026-11-25T22:51:04.763281Z" visited="2026-11-25T22:50:43.438711Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982407Z" count="2"/>
+          <bookmark:application name="Image Viewer" exec="&apos;xviewer %u&apos;" modified="2026-11-25T22:51:04.763277Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20171225_115724_Burst01~2.jpg" added="2026-11-25T22:50:43.438725Z" modified="2026-11-25T22:51:05.156607Z" visited="2026-11-25T22:50:43.438726Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982415Z" count="2"/>
+          <bookmark:application name="Image Viewer" exec="&apos;xviewer %u&apos;" modified="2026-11-25T22:51:05.156605Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20171225_115928.jpg" added="2026-11-25T22:50:43.438740Z" modified="2026-11-25T22:50:45.982428Z" visited="2026-11-25T22:50:43.438741Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982424Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20171225_182320_Burst01.jpg" added="2026-11-25T22:50:43.438756Z" modified="2026-11-25T22:50:45.982438Z" visited="2026-11-25T22:50:43.438756Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982435Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20171230_184824.jpg" added="2026-11-25T22:50:43.438771Z" modified="2026-11-25T22:50:45.982448Z" visited="2026-11-25T22:50:43.438771Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982444Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20171230_185728.jpg" added="2026-11-25T22:50:43.438784Z" modified="2026-11-25T22:50:45.982458Z" visited="2026-11-25T22:50:43.438784Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982456Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20180124_162423.jpg" added="2026-11-25T22:50:43.438804Z" modified="2026-11-25T22:50:45.982466Z" visited="2026-11-25T22:50:43.438804Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982465Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20180124_162432.jpg" added="2026-11-25T22:50:43.438819Z" modified="2026-11-25T22:50:45.982473Z" visited="2026-11-25T22:50:43.438820Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982471Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20180220_124616.jpg" added="2026-11-25T22:50:43.438834Z" modified="2026-11-25T22:50:45.982479Z" visited="2026-11-25T22:50:43.438834Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982478Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20180411_104551.jpg" added="2026-11-25T22:50:43.438848Z" modified="2026-11-25T22:51:06.412037Z" visited="2026-11-25T22:50:43.438848Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982487Z" count="2"/>
+          <bookmark:application name="Image Viewer" exec="&apos;xviewer %u&apos;" modified="2026-11-25T22:51:06.412034Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20180411_104603.jpg" added="2026-11-25T22:50:43.438862Z" modified="2026-11-25T22:51:07.364787Z" visited="2026-11-25T22:50:43.438862Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982496Z" count="2"/>
+          <bookmark:application name="Image Viewer" exec="&apos;xviewer %u&apos;" modified="2026-11-25T22:51:07.364784Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20180428_163205_Burst01.jpg" added="2026-11-25T22:50:43.438873Z" modified="2026-11-25T22:51:08.110825Z" visited="2026-11-25T22:50:43.438873Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982505Z" count="2"/>
+          <bookmark:application name="Image Viewer" exec="&apos;xviewer %u&apos;" modified="2026-11-25T22:51:08.110821Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20180428_163209_Burst01.jpg" added="2026-11-25T22:50:43.438884Z" modified="2026-11-25T22:51:08.534639Z" visited="2026-11-25T22:50:43.438884Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982513Z" count="2"/>
+          <bookmark:application name="Image Viewer" exec="&apos;xviewer %u&apos;" modified="2026-11-25T22:51:08.534612Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20180428_163229_Burst01.jpg" added="2026-11-25T22:50:43.438896Z" modified="2026-11-25T22:50:45.982523Z" visited="2026-11-25T22:50:43.438896Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982522Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20180428_163300.jpg" added="2026-11-25T22:50:43.438908Z" modified="2026-11-25T22:51:09.240799Z" visited="2026-11-25T22:50:43.438908Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982530Z" count="2"/>
+          <bookmark:application name="Image Viewer" exec="&apos;xviewer %u&apos;" modified="2026-11-25T22:51:09.240792Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20180428_180734.jpg" added="2026-11-25T22:50:43.438921Z" modified="2026-11-25T22:51:09.464444Z" visited="2026-11-25T22:50:43.438921Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982536Z" count="2"/>
+          <bookmark:application name="Image Viewer" exec="&apos;xviewer %u&apos;" modified="2026-11-25T22:51:09.464429Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20180428_180806.jpg" added="2026-11-25T22:50:43.438932Z" modified="2026-11-25T22:51:09.689454Z" visited="2026-11-25T22:50:43.438932Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982544Z" count="2"/>
+          <bookmark:application name="Image Viewer" exec="&apos;xviewer %u&apos;" modified="2026-11-25T22:51:09.689451Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20180528_205901.jpg" added="2026-11-25T22:50:43.438946Z" modified="2026-11-25T22:51:10.083744Z" visited="2026-11-25T22:50:43.438946Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982553Z" count="2"/>
+          <bookmark:application name="Image Viewer" exec="&apos;xviewer %u&apos;" modified="2026-11-25T22:51:10.083741Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20180530_195938.jpg" added="2026-11-25T22:50:43.438964Z" modified="2026-11-25T22:50:45.982562Z" visited="2026-11-25T22:50:43.438964Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982561Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20180530_195950.jpg" added="2026-11-25T22:50:43.438976Z" modified="2026-11-25T22:50:45.982569Z" visited="2026-11-25T22:50:43.438976Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982567Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20180602_165910.jpg" added="2026-11-25T22:50:43.438987Z" modified="2026-11-25T22:51:10.795010Z" visited="2026-11-25T22:50:43.438988Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982575Z" count="2"/>
+          <bookmark:application name="Image Viewer" exec="&apos;xviewer %u&apos;" modified="2026-11-25T22:51:10.795008Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20180602_190159_Burst01.jpg" added="2026-11-25T22:50:43.439000Z" modified="2026-11-25T22:50:45.982582Z" visited="2026-11-25T22:50:43.439000Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982581Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20180704_142510.jpg" added="2026-11-25T22:50:43.439012Z" modified="2026-11-25T22:50:45.982590Z" visited="2026-11-25T22:50:43.439012Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982588Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20180717_145610.jpg" added="2026-11-25T22:50:43.439027Z" modified="2026-11-25T22:50:45.982601Z" visited="2026-11-25T22:50:43.439027Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982598Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20180802_113806.jpg" added="2026-11-25T22:50:43.439040Z" modified="2026-11-25T22:50:45.982609Z" visited="2026-11-25T22:50:43.439040Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982607Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20181018_151450_Burst01.jpg" added="2026-11-25T22:50:43.439055Z" modified="2026-11-25T22:50:45.982617Z" visited="2026-11-25T22:50:43.439055Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982615Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20181019_145314.jpg" added="2026-11-25T22:50:43.439068Z" modified="2026-11-25T22:50:45.982625Z" visited="2026-11-25T22:50:43.439068Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982624Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20181209_183722.jpg" added="2026-11-25T22:50:43.439079Z" modified="2026-11-25T22:50:45.982632Z" visited="2026-11-25T22:50:43.439080Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982630Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20181230_190355.jpg" added="2026-11-25T22:50:43.439111Z" modified="2026-11-25T22:50:45.982641Z" visited="2026-11-25T22:50:43.439111Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982639Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20190115_152635.jpg" added="2026-11-25T22:50:43.439126Z" modified="2026-11-25T22:50:45.982648Z" visited="2026-11-25T22:50:43.439127Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982647Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20190115_164840.jpg" added="2026-11-25T22:50:43.439139Z" modified="2026-11-25T22:50:45.982654Z" visited="2026-11-25T22:50:43.439139Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982653Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20190115_192455.jpg" added="2026-11-25T22:50:43.439151Z" modified="2026-11-25T22:50:45.982660Z" visited="2026-11-25T22:50:43.439152Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982659Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20190124_132756.jpg" added="2026-11-25T22:50:43.439164Z" modified="2026-11-25T22:50:45.982668Z" visited="2026-11-25T22:50:43.439164Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982666Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20190220_191605.jpg" added="2026-11-25T22:50:43.439178Z" modified="2026-11-25T22:50:45.982675Z" visited="2026-11-25T22:50:43.439178Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982674Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20190322_145937.jpg" added="2026-11-25T22:50:43.439193Z" modified="2026-11-25T22:50:45.982683Z" visited="2026-11-25T22:50:43.439193Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982681Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20190403_180254.jpg" added="2026-11-25T22:50:43.439205Z" modified="2026-11-25T22:50:45.982689Z" visited="2026-11-25T22:50:43.439205Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982688Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20190510_095049.jpg" added="2026-11-25T22:50:43.439229Z" modified="2026-11-25T22:50:45.982694Z" visited="2026-11-25T22:50:43.439229Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982694Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20190510_110129.jpg" added="2026-11-25T22:50:43.439242Z" modified="2026-11-25T22:50:45.982702Z" visited="2026-11-25T22:50:43.439242Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982701Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20190510_110138.jpg" added="2026-11-25T22:50:43.439255Z" modified="2026-11-25T22:50:45.982709Z" visited="2026-11-25T22:50:43.439255Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982708Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20190528_143630.jpg" added="2026-11-25T22:50:43.439268Z" modified="2026-11-25T22:50:45.982716Z" visited="2026-11-25T22:50:43.439269Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982714Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20190528_144142.jpg" added="2026-11-25T22:50:43.439282Z" modified="2026-11-25T22:50:45.982723Z" visited="2026-11-25T22:50:43.439282Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982721Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20190528_144145.jpg" added="2026-11-25T22:50:43.439294Z" modified="2026-11-25T22:50:45.982730Z" visited="2026-11-25T22:50:43.439294Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982728Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20190529_132427.jpg" added="2026-11-25T22:50:43.439306Z" modified="2026-11-25T22:50:45.982736Z" visited="2026-11-25T22:50:43.439306Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982735Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20190529_132614.jpg" added="2026-11-25T22:50:43.439330Z" modified="2026-11-25T22:50:45.982742Z" visited="2026-11-25T22:50:43.439331Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982741Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20190601_182021.jpg" added="2026-11-25T22:50:43.439346Z" modified="2026-11-25T22:50:45.982751Z" visited="2026-11-25T22:50:43.439346Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982749Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20190614_145551.jpg" added="2026-11-25T22:50:43.439358Z" modified="2026-11-25T22:50:45.982762Z" visited="2026-11-25T22:50:43.439358Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982760Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20190630_190620_1561946901247.jpg" added="2026-11-25T22:50:43.439371Z" modified="2026-11-25T22:50:45.982775Z" visited="2026-11-25T22:50:43.439371Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982771Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20190711_094150.jpg" added="2026-11-25T22:50:43.439383Z" modified="2026-11-25T22:50:45.982785Z" visited="2026-11-25T22:50:43.439383Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982784Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20190830_083240.jpg" added="2026-11-25T22:50:43.439395Z" modified="2026-11-25T22:50:45.982794Z" visited="2026-11-25T22:50:43.439395Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982793Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20190901_161159.jpg" added="2026-11-25T22:50:43.439407Z" modified="2026-11-25T22:50:45.982801Z" visited="2026-11-25T22:50:43.439407Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982799Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20190901_161215.jpg" added="2026-11-25T22:50:43.439421Z" modified="2026-11-25T22:50:45.982808Z" visited="2026-11-25T22:50:43.439421Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982807Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20190915_181036.jpg" added="2026-11-25T22:50:43.439433Z" modified="2026-11-25T22:50:45.982816Z" visited="2026-11-25T22:50:43.439433Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982813Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20191025_190921.jpg" added="2026-11-25T22:50:43.439446Z" modified="2026-11-25T22:50:45.982823Z" visited="2026-11-25T22:50:43.439446Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982822Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20191025_190928.jpg" added="2026-11-25T22:50:43.439458Z" modified="2026-11-25T22:50:45.982830Z" visited="2026-11-25T22:50:43.439458Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982828Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20191117_091146_1574032840173.jpg" added="2026-11-25T22:50:43.439472Z" modified="2026-11-25T22:50:45.982841Z" visited="2026-11-25T22:50:43.439473Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982839Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20191128_175908.jpg" added="2026-11-25T22:50:43.439484Z" modified="2026-11-25T22:50:45.982847Z" visited="2026-11-25T22:50:43.439484Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982845Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20191128_192955.jpg" added="2026-11-25T22:50:43.439496Z" modified="2026-11-25T22:50:45.982853Z" visited="2026-11-25T22:50:43.439496Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982852Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20191128_193204.jpg" added="2026-11-25T22:50:43.439507Z" modified="2026-11-25T22:50:45.982860Z" visited="2026-11-25T22:50:43.439507Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982860Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20191128_193442.jpg" added="2026-11-25T22:50:43.439518Z" modified="2026-11-25T22:50:45.982867Z" visited="2026-11-25T22:50:43.439518Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982866Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20191128_193501.jpg" added="2026-11-25T22:50:43.439529Z" modified="2026-11-25T22:50:45.982874Z" visited="2026-11-25T22:50:43.439529Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982873Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20191128_193508.jpg" added="2026-11-25T22:50:43.439541Z" modified="2026-11-25T22:50:45.982880Z" visited="2026-11-25T22:50:43.439541Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982879Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20191128_193556.jpg" added="2026-11-25T22:50:43.439553Z" modified="2026-11-25T22:50:45.982886Z" visited="2026-11-25T22:50:43.439553Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982885Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20191229_160809.jpg" added="2026-11-25T22:50:43.439565Z" modified="2026-11-25T22:50:45.982892Z" visited="2026-11-25T22:50:43.439565Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982891Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20191231_102059.jpg" added="2026-11-25T22:50:43.439578Z" modified="2026-11-25T22:50:45.982897Z" visited="2026-11-25T22:50:43.439578Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982897Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20191231_190637.jpg" added="2026-11-25T22:50:43.439589Z" modified="2026-11-25T22:50:45.982907Z" visited="2026-11-25T22:50:43.439589Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982904Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20200105_143604.jpg" added="2026-11-25T22:50:43.439599Z" modified="2026-11-25T22:50:45.982913Z" visited="2026-11-25T22:50:43.439599Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982912Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20200117_132519.jpg" added="2026-11-25T22:50:43.439610Z" modified="2026-11-25T22:50:45.982920Z" visited="2026-11-25T22:50:43.439610Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982919Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20200117_132533.jpg" added="2026-11-25T22:50:43.439620Z" modified="2026-11-25T22:50:45.982925Z" visited="2026-11-25T22:50:43.439621Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982925Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20200119_180452.jpg" added="2026-11-25T22:50:43.439631Z" modified="2026-11-25T22:50:45.982932Z" visited="2026-11-25T22:50:43.439631Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982930Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20200119_180640.jpg" added="2026-11-25T22:50:43.439642Z" modified="2026-11-25T22:50:45.982940Z" visited="2026-11-25T22:50:43.439642Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982938Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20200229_193626.jpg" added="2026-11-25T22:50:43.439656Z" modified="2026-11-25T22:50:45.982947Z" visited="2026-11-25T22:50:43.439656Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982946Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20200303_061246.jpg" added="2026-11-25T22:50:43.439667Z" modified="2026-11-25T22:50:45.982953Z" visited="2026-11-25T22:50:43.439667Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982952Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20200327_103233.jpg" added="2026-11-25T22:50:43.439678Z" modified="2026-11-25T22:50:45.982959Z" visited="2026-11-25T22:50:43.439678Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982958Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20200327_202145.jpg" added="2026-11-25T22:50:43.439689Z" modified="2026-11-25T22:50:45.982965Z" visited="2026-11-25T22:50:43.439689Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982964Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20200327_202157.jpg" added="2026-11-25T22:50:43.439703Z" modified="2026-11-25T22:50:45.982971Z" visited="2026-11-25T22:50:43.439703Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982971Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20200327_203809.jpg" added="2026-11-25T22:50:43.439715Z" modified="2026-11-25T22:50:45.982980Z" visited="2026-11-25T22:50:43.439715Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982978Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20200327_203823.jpg" added="2026-11-25T22:50:43.439729Z" modified="2026-11-25T22:50:45.982988Z" visited="2026-11-25T22:50:43.439729Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982987Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20200327_203832.jpg" added="2026-11-25T22:50:43.439741Z" modified="2026-11-25T22:50:45.982996Z" visited="2026-11-25T22:50:43.439741Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.982994Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20200327_203836.jpg" added="2026-11-25T22:50:43.439786Z" modified="2026-11-25T22:50:45.983003Z" visited="2026-11-25T22:50:43.439786Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.983002Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20200409_131927.jpg" added="2026-11-25T22:50:43.439799Z" modified="2026-11-25T22:50:45.983010Z" visited="2026-11-25T22:50:43.439799Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.983009Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/20200409_131936.jpg" added="2026-11-25T22:50:43.439822Z" modified="2026-11-25T22:50:45.983017Z" visited="2026-11-25T22:50:43.439822Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.983015Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/Image-1(2).jpg" added="2026-11-25T22:50:43.439836Z" modified="2026-11-25T22:50:45.983023Z" visited="2026-11-25T22:50:43.439836Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.983023Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/Image-1(3).jpg" added="2026-11-25T22:50:43.439850Z" modified="2026-11-25T22:50:45.983030Z" visited="2026-11-25T22:50:43.439850Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.983029Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/IMG_2207.jpg" added="2026-11-25T22:50:43.439861Z" modified="2026-11-25T22:50:45.983035Z" visited="2026-11-25T22:50:43.439862Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.983035Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/IMG_2207(1).jpg" added="2026-11-25T22:50:43.439875Z" modified="2026-11-25T22:50:45.983043Z" visited="2026-11-25T22:50:43.439875Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.983042Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/IMG_2207(2).jpg" added="2026-11-25T22:50:43.439888Z" modified="2026-11-25T22:50:45.983049Z" visited="2026-11-25T22:50:43.439888Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.983048Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/media0.jpg" added="2026-11-25T22:50:43.439902Z" modified="2026-11-25T22:50:45.983056Z" visited="2026-11-25T22:50:43.439902Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.983054Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/media0(1).jpg" added="2026-11-25T22:50:43.439911Z" modified="2026-11-25T22:50:45.983062Z" visited="2026-11-25T22:50:43.439911Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.983061Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/media0(2).jpg" added="2026-11-25T22:50:43.439922Z" modified="2026-11-25T22:50:45.983068Z" visited="2026-11-25T22:50:43.439922Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.983067Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/Resized_20190525_153335(1).jpg" added="2026-11-25T22:50:43.439932Z" modified="2026-11-25T22:50:45.983074Z" visited="2026-11-25T22:50:43.439932Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.983073Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/Resized_20190525_153423.jpg" added="2026-11-25T22:50:43.439947Z" modified="2026-11-25T22:50:45.983081Z" visited="2026-11-25T22:50:43.439947Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.983079Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/Resized_20191111_111226.jpg" added="2026-11-25T22:50:43.439963Z" modified="2026-11-25T22:50:45.983089Z" visited="2026-11-25T22:50:43.439963Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.983088Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/Resized_20191225_160505.jpg" added="2026-11-25T22:50:43.439975Z" modified="2026-11-25T22:50:45.983107Z" visited="2026-11-25T22:50:43.439975Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.983105Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/Resized_Snapchat-208704330.jpg" added="2026-11-25T22:50:43.439986Z" modified="2026-11-25T22:50:45.983115Z" visited="2026-11-25T22:50:43.439986Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.983114Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/Resized_Snapchat-638719843.jpg" added="2026-11-25T22:50:43.440000Z" modified="2026-11-25T22:50:45.983124Z" visited="2026-11-25T22:50:43.440000Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.983123Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/Resized_Snapchat-905218965.jpg" added="2026-11-25T22:50:43.440012Z" modified="2026-11-25T22:50:45.983131Z" visited="2026-11-25T22:50:43.440012Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.983130Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/Resized_Snapchat-1260972620.jpg" added="2026-11-25T22:50:43.440031Z" modified="2026-11-25T22:50:45.983137Z" visited="2026-11-25T22:50:43.440032Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.983136Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/Resized_Snapchat-1517138109.jpg" added="2026-11-25T22:50:43.440044Z" modified="2026-11-25T22:50:45.983146Z" visited="2026-11-25T22:50:43.440045Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.983146Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/Resized_Snapchat-1633929375.jpg" added="2026-11-25T22:50:43.440056Z" modified="2026-11-25T22:50:45.983153Z" visited="2026-11-25T22:50:43.440056Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.983152Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/Screenshot_2018-04-10-08-24-18.png" added="2026-11-25T22:50:43.440068Z" modified="2026-11-25T22:50:45.983159Z" visited="2026-11-25T22:50:43.440068Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/png"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.983158Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/Screenshot_2018-04-10-08-26-03.png" added="2026-11-25T22:50:43.440082Z" modified="2026-11-25T22:50:45.983165Z" visited="2026-11-25T22:50:43.440083Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/png"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.983164Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/Screenshot_2018-06-05-09-58-45.png" added="2026-11-25T22:50:43.440107Z" modified="2026-11-25T22:50:45.983171Z" visited="2026-11-25T22:50:43.440107Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/png"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.983170Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/Screenshot_20180920-184711_Photos.jpg" added="2026-11-25T22:50:43.440122Z" modified="2026-11-25T22:50:45.983177Z" visited="2026-11-25T22:50:43.440122Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.983176Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///media/ghost/263E-D7D5/DCIM/Camera/Screenshot_20191121-175210.jpg" added="2026-11-25T22:50:43.440136Z" modified="2026-11-25T22:50:45.983186Z" visited="2026-11-25T22:50:43.440136Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/jpeg"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo" exec="&apos;xviewer %U&apos;" modified="2026-11-25T22:50:45.983185Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///tmp/panel-before.png" added="2026-11-26T02:03:09.483683Z" modified="2026-11-26T02:03:09.483689Z" visited="2026-11-26T02:03:09.483683Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/png"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="GNOME Screenshot" exec="&apos;xviewer %u&apos;" modified="2026-11-26T02:03:09.483686Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///tmp/panel-after1.png" added="2026-11-26T02:03:53.386501Z" modified="2026-11-26T02:11:52.132949Z" visited="2026-11-26T02:03:53.386503Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/png"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="GNOME Screenshot" exec="&apos;xviewer %u&apos;" modified="2026-11-26T02:11:52.132947Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///tmp/panel-after2.png" added="2026-11-26T02:04:16.557327Z" modified="2026-11-26T02:12:37.121927Z" visited="2026-11-26T02:04:16.557327Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/png"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="GNOME Screenshot" exec="&apos;xviewer %u&apos;" modified="2026-11-26T02:12:37.121923Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///tmp/panel-after3.png" added="2026-11-26T02:05:09.136481Z" modified="2026-11-26T02:12:57.790961Z" visited="2026-11-26T02:05:09.136482Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/png"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="GNOME Screenshot" exec="&apos;xviewer %u&apos;" modified="2026-11-26T02:12:57.790960Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///tmp/panel-after4.png" added="2026-11-26T02:05:57.156769Z" modified="2026-11-26T02:05:57.156793Z" visited="2026-11-26T02:05:57.156771Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/png"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="GNOME Screenshot" exec="&apos;xviewer %u&apos;" modified="2026-11-26T02:05:57.156786Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///tmp/panel-after5.png" added="2026-11-26T02:06:08.443230Z" modified="2026-11-26T02:06:08.443241Z" visited="2026-11-26T02:06:08.443232Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/png"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="GNOME Screenshot" exec="&apos;xviewer %u&apos;" modified="2026-11-26T02:06:08.443238Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///tmp/panel-after6.png" added="2026-11-26T02:06:26.045537Z" modified="2026-11-26T02:06:26.045543Z" visited="2026-11-26T02:06:26.045537Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/png"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="GNOME Screenshot" exec="&apos;xviewer %u&apos;" modified="2026-11-26T02:06:26.045541Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///tmp/panel-w300.png" added="2026-11-26T02:06:38.555547Z" modified="2026-11-26T02:06:38.555562Z" visited="2026-11-26T02:06:38.555549Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/png"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="GNOME Screenshot" exec="&apos;xviewer %u&apos;" modified="2026-11-26T02:06:38.555557Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///tmp/panel-w260.png" added="2026-11-26T02:07:04.542728Z" modified="2026-11-26T02:07:04.542735Z" visited="2026-11-26T02:07:04.542729Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/png"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="GNOME Screenshot" exec="&apos;xviewer %u&apos;" modified="2026-11-26T02:07:04.542731Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///tmp/p2.png" added="2026-11-26T02:08:55.619802Z" modified="2026-11-26T02:08:55.619806Z" visited="2026-11-26T02:08:55.619803Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/png"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="GNOME Screenshot" exec="&apos;xviewer %u&apos;" modified="2026-11-26T02:08:55.619805Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///tmp/panel-cpu-before.png" added="2026-11-26T02:10:57.918565Z" modified="2026-11-26T02:10:57.918574Z" visited="2026-11-26T02:10:57.918565Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/png"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="GNOME Screenshot" exec="&apos;xviewer %u&apos;" modified="2026-11-26T02:10:57.918571Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///tmp/panel-full.png" added="2026-11-26T02:13:07.023359Z" modified="2026-11-26T02:13:07.023375Z" visited="2026-11-26T02:13:07.023361Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/png"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="GNOME Screenshot" exec="&apos;xviewer %u&apos;" modified="2026-11-26T02:13:07.023370Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///tmp/panel-final.png" added="2026-11-26T02:13:33.410908Z" modified="2026-11-26T02:13:33.410913Z" visited="2026-11-26T02:13:33.410909Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/png"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="GNOME Screenshot" exec="&apos;xviewer %u&apos;" modified="2026-11-26T02:13:33.410912Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///tmp/panel-left.png" added="2026-11-26T02:13:51.171509Z" modified="2026-11-26T02:13:51.171514Z" visited="2026-11-26T02:13:51.171509Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/png"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="GNOME Screenshot" exec="&apos;xviewer %u&apos;" modified="2026-11-26T02:13:51.171512Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///tmp/panel-r44.png" added="2026-11-26T02:14:03.029836Z" modified="2026-11-26T02:14:03.029840Z" visited="2026-11-26T02:14:03.029836Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/png"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="GNOME Screenshot" exec="&apos;xviewer %u&apos;" modified="2026-11-26T02:14:03.029839Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///tmp/panel-final2.png" added="2026-11-26T02:14:26.052055Z" modified="2026-11-26T02:14:26.052060Z" visited="2026-11-26T02:14:26.052056Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/png"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="GNOME Screenshot" exec="&apos;xviewer %u&apos;" modified="2026-11-26T02:14:26.052059Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///tmp/desk-111047.png" added="2026-11-26T02:25:48.007519Z" modified="2026-11-26T02:25:48.007534Z" visited="2026-11-26T02:25:48.007521Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/png"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="GNOME Screenshot" exec="&apos;xviewer %u&apos;" modified="2026-11-26T02:25:48.007529Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///tmp/panel_after1.png" added="2026-11-29T04:13:21.854543Z" modified="2026-11-29T04:13:21.854562Z" visited="2026-11-29T04:13:21.854543Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/png"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="GNOME Screenshot" exec="&apos;xviewer %u&apos;" modified="2026-11-29T04:13:21.854546Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///tmp/panel_after2.png" added="2026-11-29T04:13:36.173373Z" modified="2026-11-29T04:13:36.173378Z" visited="2026-11-29T04:13:36.173374Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/png"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="GNOME Screenshot" exec="&apos;xviewer %u&apos;" modified="2026-11-29T04:13:36.173376Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///tmp/p3.png" added="2026-11-29T04:15:25.104133Z" modified="2026-11-29T04:15:25.104142Z" visited="2026-11-29T04:15:25.104134Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/png"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="GNOME Screenshot" exec="&apos;xviewer %u&apos;" modified="2026-11-29T04:15:25.104139Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///tmp/p4.png" added="2026-11-29T04:16:14.341922Z" modified="2026-11-29T04:16:14.341944Z" visited="2026-11-29T04:16:14.341925Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/png"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="GNOME Screenshot" exec="&apos;xviewer %u&apos;" modified="2026-11-29T04:16:14.341933Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///tmp/p5.png" added="2026-11-29T04:16:36.657153Z" modified="2026-11-29T04:16:36.657157Z" visited="2026-11-29T04:16:36.657153Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/png"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="GNOME Screenshot" exec="&apos;xviewer %u&apos;" modified="2026-11-29T04:16:36.657155Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///tmp/p6.png" added="2026-11-29T04:16:49.251541Z" modified="2026-11-29T04:16:49.251559Z" visited="2026-11-29T04:16:49.251543Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/png"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="GNOME Screenshot" exec="&apos;xviewer %u&apos;" modified="2026-11-29T04:16:49.251553Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///tmp/final.png" added="2026-11-29T04:17:14.116309Z" modified="2026-11-29T04:17:14.116320Z" visited="2026-11-29T04:17:14.116309Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/png"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="GNOME Screenshot" exec="&apos;xviewer %u&apos;" modified="2026-11-29T04:17:14.116316Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///tmp/dell-panel-now.png" added="2026-11-29T04:17:41.805867Z" modified="2026-11-29T04:17:41.805871Z" visited="2026-11-29T04:17:41.805868Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="image/png"/>
+        <bookmark:groups>
+          <bookmark:group>Graphics</bookmark:group>
+        </bookmark:groups>
+        <bookmark:applications>
+          <bookmark:application name="GNOME Screenshot" exec="&apos;xviewer %u&apos;" modified="2026-11-29T04:17:41.805870Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="computer:///" added="2026-11-29T16:47:07.757717Z" modified="2026-11-29T16:47:07.757725Z" visited="2026-11-29T16:47:07.757719Z">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <mime:mime-type type="inode/directory"/>
+        <bookmark:applications>
+          <bookmark:application name="nemo-desktop" exec="&apos;nemo %U&apos;" modified="2026-11-29T16:47:07.757721Z" count="1"/>
         </bookmark:applications>
       </metadata>
     </info>

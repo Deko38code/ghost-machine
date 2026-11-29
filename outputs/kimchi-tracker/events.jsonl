@@ -1,0 +1,2 @@
+{"at":"2026-11-29T15:39:15.003Z","sev":"info","kind":"baseline","msg":"first run, baseline recorded","data":null}
+{"at":"2026-11-29T15:46:17.905Z","sev":"warn","kind":"dns","msg":"kimchitrader.com A 216.198.79.1,64.29.17.1 -> 216.198.79.65,64.29.17.65","data":{"host":"kimchitrader.com","before":["216.198.79.1","64.29.17.1"],"after":["216.198.79.65","64.29.17.65"],"asn":{"org":"AS16509 Amazon.com, Inc.","city":"Walnut","country":"US","timezone":"America/Los_Angeles"}}}

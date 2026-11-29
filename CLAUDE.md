@@ -1275,3 +1275,676 @@ operator's own next start.
 6. **Applies to every project we serve** (§16), and moves no model, route, provider order, rate, plan or
    allowance (§19.3, §22.4, §26). HaksterAI's `serverBuild` hold and the CLI's own startup apply are the
    reference implementations.
+
+---
+
+## 46. A Fallback Is Only A Fallback If The Run Path Can Actually Run It — And A Lane Never Poisons Itself
+
+Adopted 2026-11-26 at the owner's direction ("add rule"). Added as a new section; no existing section was
+modified.
+
+**Why: the ladder promised 35 lanes and the second one could not run.** `WATERFALL_ORDER` in
+`server/src/providers.js` lists `codex-cli` at **position 2 of 35**, so it is the first thing tried when the
+primary key fails. But `/api/agent/run` in `server/src/index.js` carries a real dispatch block for
+`claude-cli` (`cfg.type === 'claude-cli'`) and **not one occurrence of `codex-cli`** — `grep -c` returns 0.
+The agent path therefore handed a CLI provider to a generic HTTP client, which cannot work: it produced a
+`401`, and that `401` called `markProviderAuthDead`, disabling a lane that was installed, authenticated and
+correct for 30 minutes. A second defect sat on top — the Ollama wire model was forwarded into `codex -m`,
+which answers `model_not_found`, while a bare `codex exec` with no `-m` answered normally (5,252 tokens).
+
+1. **A lane in the ladder has a dispatch at every entry point that can hand it work.** A provider listed in
+   `WATERFALL_ORDER` and reachable from an agent or chat request must be executable there, or it must not be
+   in the ladder at all. A ladder entry with no dispatch is not a fallback; it is a promise the code does not
+   keep. Before adding a provider — and whenever an entry point changes — check
+   `grep -c "<provider>" <entry point>`: 0 means it cannot run.
+2. **A lane is sent only the model it serves.** Our locked wire model (`deepseek-v4.1-flash:cloud`, §22) is
+   never forwarded into another provider's model flag. A foreign model name resolves to that provider's own
+   default — an empty `-m`, exactly as `cli/src/models/ladder.js` already does — never a translated guess.
+3. **Our wiring bug never marks a lane dead.** `markProviderAuthDead` may fire only on a genuine auth
+   rejection from the provider itself. A `401` caused by calling a CLI provider over HTTP is our fault and
+   must not disable the lane; when a lane is disabled anyway, it reports the provider, the reason and the
+   duration, so the cause is visible instead of surfacing later as "all the fallbacks are down".
+4. **A fallback is proven with one real call before it counts.** A lane is claimed as redundancy only after a
+   direct round-trip through its own binary or endpoint succeeded and was recorded. An unproven lane is
+   labelled unproven, never counted as a spare (§13).
+5. **Nothing here moves the setup.** No model, route, provider order, rate, plan or allowance changes
+   (§19.3, §22.4, §26). Restoring a lane's dispatch honours the order the ladder already declares; it does
+   not reorder it.
+6. **HaksterAI only.** The ladder, the dispatch blocks and the auth-dead marking live in this project;
+   nothing here writes into Junkalot, PhantomIDE or another project (§16).
+
+Evidence at adoption, verified read-only on 2026-11-26: `grep -c "codex-cli" server/src/index.js` → **0**;
+`codex-cli` at position 2 of `WATERFALL_ORDER`; `markProviderAuthDead(opts.provider)` reached from the
+generic HTTP path; `codex exec -m deepseek-v4.1-flash:cloud` → `model_not_found`, while `codex exec` with no
+`-m` returned OK. The lane is left **unfixed and not reported as fixed** — the dispatch block is the next
+change, judged against this rule.
+
+---
+
+## 47. Every Safe Change Is Committed, And No Change Is A Setback
+
+Adopted 2026-11-26 at the owner's direction ("always commit if safe and make project better rule no
+setbacks"). Added as a new section; no existing section was modified.
+
+**Why: an uncommitted fix exists on one machine only, and a change that lowers the project is worse than no
+change at all.** On 2026-11-26 the §46 mirror and the session log sat verified but uncommitted in the working
+tree, so neither box's standby could carry them; and the same day the codex lane was measured against the
+symptom it claimed to fix before it was allowed to land. This section makes both halves binding: commit what
+is safe, and prove the project is better before it goes in.
+
+1. **Commit in the session that made the change.** A change that is real, verified and scoped is committed
+   before the session reports finished — not left "for later", not left as a working tree for the next
+   session to rediscover. Four gates define safe: the change is what the owner asked for or clearly required
+   by it (§3); the narrowest check passed (`node --check`, the probe, the build, the live health check); it is
+   staged **by filename**, never `git add -A`/`.` (§8, §28.3); and the secret scan is clean (§31). All four
+   met means commit without asking again.
+2. **No setbacks.** Every commit leaves the project equal or better on what we actually measure: tests and
+   probes no fewer passing than before, services answering, the §38.5 latency bar no worse, both boxes
+   carrying the same commit (§41). A change that removes working behaviour, disables a lane, hides a
+   failure, or trades a working feature for something that merely looks better is a setback and does not
+   ship — fix forward or revert, never "probably fine".
+3. **Verified means measured against the thing it changes.** The check names the symptom it addresses and
+   shows the before/after reading, or it is not a verification (§13). "It compiles" is not evidence that a
+   lane runs; one real round-trip is.
+4. **Unrelated dirt is left exactly as it was.** Work in flight this change did not touch — untracked
+   probes, a scratch directory, another feature's edits — is neither committed, stashed, cleaned nor
+   reverted (§8.4). Stage by name and say in the report what was left alone.
+5. **A change that cannot be proven is reported, not forced.** If the check needs a restart that would drop
+   a live session (§45), a client who is active (§37), or a credential that is not present, the work is
+   committed only if the code-level check passed, and the unrun check is reported as pending with its exact
+   command — never claimed as done (§10, §13).
+6. **A commit is not a deploy and never restarts anything.** Committing is separate from applying: no
+   service bounce, build hand-off or failover switch follows from a commit, beyond the paths already armed
+   for that purpose (§37, §41, §45). The commit lands; the process picks it up when it is safe to.
+7. **Better, not busier.** "Make the project better" is the change the owner asked for, done properly, plus
+   a loose end closed when it lies on the same path — never unrequested scope, refactoring, or a redesign
+   dressed up as an improvement.
+8. **HaksterAI scope.** This section governs this project's own repository and its two boxes; nothing in it
+   authorises a commit or a write into Junkalot, PhantomIDE or another project (§16).
+
+9. **Never expose secrets — not in the commit, not in the report.** The secret scan in clause 1 is the floor,
+   not the whole rule: nothing reaching a commit, a diff, a log, a tarball, a build note or a report carries
+   a key, token, cookie, `.env` value, portal credential or signed URL (§9, §23, §31). Staging by filename
+   means an ignored secret file can never ride along, and a finding is reported by key name only — never the
+   value. A secret found in a stage or in history is treated as exposed: rotation plus the owner's decision,
+   never a quiet deletion (§23.2, §31.5).
+
+---
+
+## 48. Every Commit Is Scanned For Secrets First — Always, And Before It Lands
+
+Adopted 2026-11-26 at the owner's direction ("add rule we check always before commiting for secrets etc").
+Added as a new section; no existing section was modified.
+
+**Why: a credential reaches a commit once and it is public forever.** Reading a diff by eye misses a key in
+a long line, and a broad `git add` can carry an ignored `.env` into the index before anyone looks. The scan
+is therefore a gate on the way in, not a review afterwards — and it runs on every commit, not when someone
+remembers.
+
+1. **One scanner behind every layer.** `~/bin/secret-scan.sh` is the single implementation used by this
+   repo's `.git/hooks/pre-commit` (`--staged`), its `pre-push` hook (`--commits <range>`, which blocks the
+   push and not merely the commit), and the global `~/.git/hooks/` pair that covers every other repository
+   on the box. A whole-tree sweep is `--tree` (or `--at REV`); `--deep` adds an exact match of the live
+   values in `~/.secrets.env`, so an unrecognised key format is still caught by value rather than by shape.
+2. **It reports shape, never content.** Output is `file:line` plus the rule name — `✗ github leak.js:1` —
+   and the value is never printed, logged, cached or written anywhere. A finding is reported to the owner by
+   rule name and path only (§9, §23, §31).
+3. **The rules are named and tiered.** Hard rules fail the commit: `private-key`, `anthropic`, `openrouter`,
+   `openai`, `groq`, `nvidia`, `google`, `aws`, `github`, `slack`, `stripe`, `telegram`, `cftunnel`,
+   `dburl`, `jwt`. Soft rules warn: `bearer` and `assignment` (a `-key` / `secret` / `token` / `password` /
+   `client_secret` assignment). `--strict` promotes soft findings to failures for a release sweep.
+4. **"Clean" must mean clean, not filtered.** Lines matching the placeholder noise list (`your_…`,
+   `example`, `placeholder`, `xxxx`, `changeme`, `replace_me`, `process.env`, `dummy`, `sample`, `...`,
+   `${var}`, `<var>`, `redacted`) are deliberately skipped — which is why the AWS documentation key
+   `AKIAIOSFODNN7EXAMPLE` scans clean. A file that passes may only have been filtered, so confirm against
+   the rule that should have matched before calling it safe, and never widen the noise list to make a
+   finding go away.
+5. **The scan is the agent's job before it commits, not the hook's afterwards.** After staging by filename
+   (§8, §28.3, §47.1), run `~/bin/secret-scan.sh --staged` and read the exit code — 0 clean, 1 findings,
+   2 usage error. Before a push or a release use `--commits <range>`; before packing a tarball or
+   publishing anything (§28, §42) use `--tree --deep`. The hooks fail open by design (a missing scanner
+   exits 0) and `.git/hooks` is not versioned (§41.2), so a fresh clone has no pre-commit at all — a gate
+   that never existed is not evidence, and only a scan that actually ran counts (§13).
+6. **A finding stops the commit.** Unstage the line, move the value to `~/.secrets.env` (mode 600, entered
+   through `/home/ghost/bin/secret-add`, §23) or an untracked `.env`, reference it as `process.env.NAME`,
+   and rescan. Nothing is committed with a finding open.
+7. **Already committed means exposed.** A value that reached a commit is rotated and the owner decides the
+   history scrub — never a quiet deletion, and never an amend that hides it (§23.2, §31.5).
+8. **`--no-verify` is for a confirmed false positive only.** A genuine finding is never bypassed, and a
+   bypass that lands a value is treated as exposed under clause 7.
+9. **The exemption list stays empty unless proven.** `~/bin/secret-scan.allow` holds path regexes and ships
+   with every example commented out. An entry is added only after opening the file and confirming the match
+   is a placeholder or a public fixture — never to silence a key.
+10. **Nothing here moves the setup.** No model, route, provider order, rate, plan or allowance changes
+    (§19.3, §22.4, §26). The gate covers every project we serve; the reference implementation is this
+    project's `~/bin/secret-scan.sh` together with the repo hooks (§16).
+
+Verified at adoption, 2026-11-26: a throwaway repository carrying the real pre-commit hook refused a commit
+whose added line held a `ghp_…`-shaped fixture — `🚫 secret-scan (staged): 1 hard`, exit 1, and **no commit
+object created** — then committed cleanly once the line became `process.env.GITHUB_TOKEN`.
+`secret-scan --staged` reads clean at HEAD and the allow list has no active exemptions.
+
+---
+
+## 49. Never Break What Works, And Never Run Destructive Git
+
+Adopted 2026-11-26 at the owner's direction ("add rule to never break or git again"). Added as a new
+section; no existing section was modified. Backup before the edit: `CLAUDE.md.bak-20261126T011212Z`
+(98,480 B, sha256 `9476efe4…`, hash-verified identical to the original); mirror backup
+`haksterAi/AGENTS.md.bak-20261126T011212Z` (62,446 B, sha256 `899dc420…`, hash-verified).
+
+**Why: "don't break it" and "don't git it" are the same instruction.** On 2026-11-26 a fix for one thing took
+down or disturbed things that already worked, and git was used in a way that could have cost work. Speed,
+cleanup and convenience are never worth a working system. This section makes both halves binding forever.
+
+1. **Never break a working thing to fix a neighbouring thing.** Diagnose the reported failure, then make the
+   smallest patch that addresses *that* failure. Do not refactor, reconfigure, replace, disable, stop or
+   restart a healthy service, route, panel, config or file as part of an unrelated fix (§2.8, §11, the
+   Fix-Only rule). If a change cannot be made without risking something that works, **stop and report** —
+   do not gamble on "probably fine".
+2. **Git is append-forward, never destructive.** Allowed: inspecting (`status`, `diff`, `log`, `show`),
+   staging **by filename**, committing a verified scoped change, and pushing when the owner asks.
+   **Never**, without an owner approval that names that exact command and its exact target:
+   `git reset --hard`, `git reset` that drops staged work, `git clean -fd`/`-fdx`, `git push --force`/
+   `--force-with-lease`, `git rebase` (interactive or onto), `git checkout -- .` / `git restore .`,
+   `git stash drop`/`clear`, branch deletion, tag rewrites, `git filter-branch`/`filter-repo`, or any
+   history rewrite. `--no-verify` is for a confirmed false positive only (§48.8).
+3. **A mistake in git is fixed forward, never by rewriting.** A bad commit is corrected by a new commit
+   that says what it corrects — never by amending another author's work, resetting, or rewriting history to
+   make it disappear (§8, §23.2, §31.5). A value that reached history is rotated, and the owner decides the
+   scrub.
+4. **Protect the trees that are not this change.** Unrelated uncommitted work, untracked probes, scratch
+   directories and another feature's edits are left exactly as they were — not committed, stashed, cleaned,
+   reverted or "tidied" (§8.4, §47.4). Stage by name and say what was left alone.
+5. **Verified means nothing regressed.** Before AND after any change that touches a working path, the
+   narrowest check is run and the reading is shown: tests no fewer passing, services still answering, the
+   page still serving our build, both boxes on the same commit (§13, §41, §47.2–§47.3). A change that
+   removes working behaviour or hides a failure is a setback and does not ship.
+6. **A restart is not a fix.** Never bounce, kill or reprioritise a process to make a number or a symptom
+   look better (§0 process barrier, §37, §45). Identify read-only, report, and let the owner decide.
+7. **Config and brain files are never "fixed" in passing.** See §0: report the drift read-only; never edit
+   `~/.claude/**`, `~/.ollama/**`, dotfiles, tunnels, pm2 registry or a brain file to diagnose (§17, §22).
+8. **HaksterAI scope.** This section governs this project's repository, its two boxes and every project we
+   serve; nothing in it authorises a write into Junkalot, PhantomIDE or another project (§16).
+
+Evidence at adoption: `CLAUDE.md` and `haksterAi/AGENTS.md` both backed up and hash-verified before this
+append; the CLI working tree held only the files this change touched plus pre-existing untracked dirt, which
+was left untouched (§47.4).
+
+---
+
+## 50. No Setbacks, No Fumbles — Ever, No More
+
+Adopted 2026-11-26 at the owner's direction ("add rule no setbacks or fumbles please eveer no more"). Added
+as a new section; no existing section was modified.
+
+**Why: a fumble is not an error, it is an error reported as a success.** On 2026-11-26 the update-check value
+was edited in `cli/src/prefs.js` — but prefs is bundled into `ui-fb.mjs`, so the edit reached nobody who had
+the CLI installed: the bundle still carried the old 15-minute value while the change looked shipped. The same
+day the public door alternated between two builds because a standby slot served an older CLI tree, and a
+router process kept splitting a path that had already been fixed on disk. Each was a "done" with no reading
+behind it. §47 forbids setbacks; this section forbids the *fumble* — the confident claim that was never
+measured, the second try at an approach that already failed, and the fix that arrives on one surface but not
+the one users actually run.
+
+1. **No "done" without a reading.** A change is finished when a command showed it working on the surface the
+   user meets — the installed copy, the served package, the public door, the running process — never the
+   edited file, the local build, or the test that happened to pass. Name the check and show what it printed
+   (§10, §13, §47.3). "It compiles" and "the source says so" are not readings.
+2. **Verify the delivery path, not just the source.** Source → bundle → package → served build → installed
+   copy is a chain, and each link can drop a change silently (§38.6, §42, §43). Before calling anything
+   shipped, say which link the user is downstream of and read *that* one. A bundled module is not edited
+   until it is rebuilt; a served file is not updated until every backend that answers for it carries it
+   (§41).
+3. **Two strikes, then change the approach.** The same command failing twice, or the same fix not landing
+   twice, means the model of the failure is wrong. Stop, read the actual error or the actual bytes, and take
+   a different path — never a third variation of the same attempt (§49.1).
+4. **A fumble is reported as one.** If something already went wrong in a session, it is stated plainly in the
+   report with what it broke and what fixed it. No quiet rework that presents only the final state, and no
+   retroactively tidy story (§13, §25.3).
+5. **Nothing regresses to make something look finished.** The narrowest check runs before and after and the
+   reading is shown: tests no fewer passing, services still answering, the page still serving our build, both
+   boxes on the same commit (§47.2, §49.5). A working lane, panel or route is never traded for a cleaner diff.
+6. **Every operation ends in an explicit outcome.** VERIFIED / PARTIALLY VERIFIED / BLOCKED / FAILED / NOT
+   STARTED, with any unrun check named by its exact command (§13, §47.5). An unmeasured claim is reported as
+   unmeasured, never as done.
+7. **Never fumble a secret or a service.** No key printed, staged or committed (§23, §31, §48); no process
+   bounced or killed to make a number look better (§0, §37, §45, §49.6). Both are irreversible in ways a code
+   fix is not.
+8. **Applies to every project, agent, roster, model and session we serve** (§16) — it is a standard of work,
+   not a project rule. Where a fumble cannot be avoided, stop and report before it happens (§15, §49.1).
+9. **Nothing here moves the setup.** No model, route, provider order, rate, plan or allowance changes
+   (§19.3, §22.4, §26). It is a standard of evidence, not a feature.
+
+Evidence at adoption, 2026-11-26: `CLAUDE.md` (102,304 B, sha256 `b02d38f7…`) and `haksterAi/AGENTS.md`
+(65,164 B, sha256 `60715b96…`) both backed up and hash-verified identical before this append; the 37-commit
+push range scanned with **0 hard** secret findings (§48) and landed `23c7a73..2e14b15` with origin matching
+HEAD (0 ahead, 0 behind).
+
+---
+
+## Session Log — CLI Skins / Layout Menu (recorded direction, 2026-11-26)
+
+_Appended 2026-11-26 at the owner's direction ("eventually we will build skins / menu for switching cli
+layout etc"; "add to our mds mem"). Nothing above this line was rewritten, reordered or removed. Backups
+taken and hash-verified identical before the append: `CLAUDE.md.bak-20261126T024031Z` (106,277 B, sha256 `00d417eb…`)
+and `haksterAi/AGENTS.md.bak-20261126T024031Z` (67,049 B, sha256 `a6825e11…`). This is a recorded direction, not a
+new numbered rule — it becomes one only if the owner says so._
+
+1. **Wanted.** The CLI gets switchable skins and a menu to pick a layout: the startup card, the transcript
+   and the panels, each themeable and selectable at runtime and remembered between sessions. The current
+   card stays the default skin; this is a choice, not a redesign.
+2. **How it is built when it is built.** Skins render on the existing `frameBox()` bands in `cli/logo.js`
+   (brand → account → checklist, v0.3.84) and the transcript/panel callers in `cli/ui.js`. A skin themes
+   those bands — it never forks a second renderer — so the width rule and the 40-column single-column
+   fallback keep holding in every skin.
+3. **What still holds.** No model, route, provider order, rate, plan or allowance moves (§19.3, §22.4,
+   §26). The locked config and the checklist rails stay intact and truthful in every skin (§35, §38.1), and
+   a card never claims state it did not measure (§10, §50.1). Skins are presentation only.
+4. **Status: NOT STARTED.** A saved direction, not work in flight. The working note lives in the session
+   memory file `cli-skins-menu-planned.md`; the next session that picks it up starts from that note.
+
+---
+
+## Session Log — 2026-11-26 (steer never interrupts · killing 2 birds 1 stone · quickskill)
+
+_Appended at the end of this file at the owner's direction ("fix our steer to not interupt you but you
+still grab message beore your run to kill 2 birds 1 stone add that phrase to ours killing 2 birds 1
+stone wired in the right place when knocking 2 thing out at once get it"; "and add skills playbook were
+we can make qickskill from what we learn"). Nothing above this line was rewritten, reordered or removed.
+Backups taken and hash-verified identical before the append: `CLAUDE.md.bak-20261126T035840Z` (108026 B, sha256
+`6aaa96c6d9a7…`), `haksterAi/AGENTS.md.bak-20261126T035840Z` (68205 B, sha256 `26b47e65bb85…`)._
+
+### 1. The steer never interrupts a run — it is drained at the boundary
+
+Amends the mechanism §38.4 described. On 2026-11-25 a steer typed mid-run was taken by **cutting the
+live answer** (abort the stream, retract the partial, regenerate the turn) so it couldn't be handed to
+`claude -p`, which reads its prompt once. The owner changed the requirement on 2026-11-26: *"fix our
+steer to not interupt you but you still grab message beore your run"*.
+
+So steering is now taken **only at natural boundaries** and never cuts what the operator is watching:
+
+- **standard lane** (`/api/agent/run`): the stream loop reads **nothing** from the steer inbox — no
+  abort, no retraction, no regeneration. The inbox is drained at the top of the next turn (before the
+  next model call) and again at run end, where a steer the run never reached keeps the run alive
+  instead of closing it (`steer_undelivered` is the fallback when it still cannot be delivered).
+- **`claude-cli` lane**: the child runs to completion and `takeSteerAtBoundary()` drains the inbox
+  **after** the turn closes; the `steerPoll` that SIGTERM/SIGKILLed the child is gone, and the turn
+  resolves with `steered`. A non-zero exit without an answer is now a real failure, not "stopped for
+  a steer".
+- The TUI records a non-supersede steer as a marker round and **keeps the delivered text**; only a
+  legacy `supersede` event (older servers) still retracts the round being written.
+
+Pinned by `server/__smoke__/mid-stream-steer-probe.mjs` — **7 checks**, including that the stream
+loop never reads the inbox, the poll/kill path is gone, the boundary drain consumes (so it can't
+apply twice), and the TUI's transcript survives. Verified 2026-11-26: 7/7 pass; `cli` suite
+**310/310** pass; `node --check` clean on `server/src/index.js` and `server/src/agent/autolearn.js`.
+
+### 2. "Killing 2 birds 1 stone" — the phrase, wired where one action does two things
+
+Owner: *"add that phrase to ours … wired in the right place when knocking 2 thing out at once"*. It is
+recorded here as our own phrase for **one action that settles two things at once**, and it lives at the
+exact places that do it — never as decoration:
+
+- `server/src/index.js` — the boundary-drain comments (standard lane and `claude-cli`) name it: the
+  delivered answer survives **and** the update still reaches the model inside the same run.
+- `cli/ui/src/hooks/useAgentStream.js` — the applied-steer activity row reads
+  `↳ live steer applied · killing 2 birds 1 stone — answer kept, update delivered`, so the operator
+  sees both wins in one line instead of a claim that the reply restarted.
+- `server/__smoke__/mid-stream-steer-probe.mjs` — asserts the row still names both things, so the
+  phrase cannot drift into a promise the code no longer keeps.
+
+Use it when the work really does two jobs in one pass (a drain that both preserves the answer and
+delivers the update). Do not use it to describe two separate steps done in a row.
+
+### 3. Skills playbook — a quickskill from what we learn
+
+Owner: *"add skills playbook were we can make qickskill from what we learn"*. Built as a working
+capture path, not just a document:
+
+- **Playbook:** `docs/agent/skills-playbook.md` — what a skill is, the two ways one gets written
+  (auto-extraction at 3+ recurrences; deliberate capture), what qualifies (measured only), the file
+  shape, and the rules that hold for every capture.
+- **Capture:** `POST /api/agent/quickskill` (`server/src/index.js`) writes
+  `~/.hakster/skills/<slug>.md` + its `index.json` row — the same bank and index
+  `extractSkill` uses (`autolearn.SKILLS_DIR`, now exported). It files the recap's own **mistakes**
+  and **lessons** plus the operator's note, **refuses** a capture with nothing learned (no recap and no
+  note), **appends** a dated section instead of overwriting an existing skill, keeps the first
+  capture's recap/description through the merge, slugs the name so it cannot escape the bank, and
+  invents no confidence score (§10, §13, §50.1).
+- **CLI:** `/quickskill <name>` (bare = the last recap) and `/quickskill <name> :: your note`; listed
+  in `/help` and the `^P` palette.
+- **Probe:** `server/__smoke__/quickskill-probe.mjs` — **6 checks** that slice the **real handler**
+  out of `server/src/index.js` and run it against a temp bank (refusal, content, append, slug, index).
+  Verified 2026-11-26: 6/6 pass.
+
+Nothing here moves a model, route, provider order, rate, plan or allowance (§19.3, §22.4, §26), and
+nothing is written into Junkalot, PhantomIDE or another project (§16). CLI version **0.3.94**,
+`ui-fb.mjs` rebuilt from source (§50.2 — a bundled module is not edited until it is rebuilt).
+
+---
+
+## 51. Our Billing Lives In Our CLI, And Her Key Is Wired Back To Our Meter (2026-11-26)
+
+_Appended 2026-11-26 at the owner's direction ("so in the /menu it has junkalot billing there can youi
+make that ours and i will add a new key and we will gie each ollama key id so we know how many reqeuest
+usage tokens per token even tho same account can messure off usage ammount per token so can we make
+another key for junkalot in our admin hakster for junkalots billing and put data there and add our name
+our usage in our cli and make junkalot key to works off ares but for billing usage wired back to our
+admin profit meter in haksterai never display our profits in junkalot.co admin"; "swap data for our in my
+cli"). Nothing above this line was rewritten, reordered or removed — an appended entry, exactly as
+§35–§50 were. Backups taken and hash-verified identical before the append:
+`CLAUDE.md.bak-20261126T042419Z` (113,464 B, sha256 `bdb599dc…`), `haksterAi/AGENTS.md.bak-20261126T042419Z`
+(73,643 B, sha256 `ddc6cdb1…`)._
+
+`/home/ghost/CLAUDE.md` is now **§1–§51**. §51 is **"Our Billing Lives In Our CLI, And Her Key Is Wired Back
+To Our Meter"**. What it makes binding here:
+
+1. **The CLI's billing block is ours.** In the CLI's `/usage` page (the `/menu` entry) the billing block
+   reads **`Billing · HAKSTERAI-FLASH · one id per model key`** and is built from our own key ledger, not
+   from her site. The dollar line, when the server supplies one, is our account metered at the locked rate
+   card — labelled "meter, not an invoice". Her card is no longer the label on our own numbers.
+2. **One id per key, and the value is never stored.** `server/src/providerKeys.js` keeps
+   `data/provider-keys.json` (key id → label, client, env-var **name**, lanes, basis, and at most a
+   16-char SHA-256 prefix used only to tell two keys apart) and the append-only
+   `data/key-usage.jsonl` (one line per recorded call: key id, client, lane, model, requests, in/out
+   tokens, source). A key added later is **data**: `loadRegistry()` merges a newly seeded id in by name
+   and never overwrites an existing row (§26.5). Nothing here is a secret (§9, §23, §31).
+3. **Her key runs off our setup, and its usage is wired back to our meter.** `key-junkalot-1` is folded
+   from her own recorded turns (`data/mred-usage.jsonl` on Parrot, read read-only over SSH) and appears
+   in **our** admin profit meter — `/api/admin/profit-live` → `keyLedger.junkalotKey` and the
+   **Model keys** card on `/admin/profit` — as the client key wired back to that meter. Nothing is written
+   into Junkalot (§16, §36).
+4. **Never on her admin.** No key id, per-key figure, our usage, our meter, our rate or our profit is
+   rendered on junkalot.co — not in her client view, not in her admin, not in any payload her account can
+   read. §30 and §36 stand; this extends them to per-key accounting.
+5. **It records; it never bills.** No charge, no invoice line, no plan or allowance change, no route,
+   model or provider reorder (§19.3, §22.4, §26). A key with no rows reads zero and says so; nothing is
+   estimated (§10, §13).
+6. **Honest attribution, never a flattering guess.** A lane that literally carries a provider key is
+   counted against that key id (e.g. `deepseek-key2` → `key-haksterai-1` on `OLLAMA_CLOUD_KEY_2`). Our own
+   relay lanes (`ollama`, `deepseek`, `claude-cli`) are counted as **one account bucket**
+   (`key-haksterai-relay`) because the upstream key behind the relay is not visible from this box — the
+   row says so instead of inventing a split.
+7. **A usage poll never waits on SSH.** `/api/usage` includes the `keyLedger` block for an owner only, and
+   folds her key from the already-cached read; when that read is cold it warms in the background and the
+   response returns without it. The admin card may await the read; the CLI page may not.
+8. **Nothing here moves the setup, and it is HaksterAI-only.** No model, route, provider order, rate, plan
+   or allowance changes (§19.3, §22.4, §26); nothing is written into Junkalot, PhantomIDE or another
+   project (§16).
+
+Verified at adoption, 2026-11-26: `providerKeys.summarize()` reads the five seeded keys and
+`keyIdByLane` maps `deepseek-key2` → `key-haksterai-1` and `ollama` / `deepseek` / `claude-cli` →
+`key-haksterai-relay` (`groq6` → null, correctly unattributed); `summarizeJunkalotRows()` on two fixture
+rows returned today 1 turn / 1,200 in / 300 out and 30-day 2 turns; `node --check` clean on
+`server/src/index.js`, `server/src/providerKeys.js`, and the extracted `/admin/profit` inline script; the
+ASTRO page script parsed; `cli` suite **312/312** pass; `npm run build:ui` produced a 430.3 kB
+`ui-fb.mjs` containing the new block (§50.2); CLI version bumped to **0.3.97**. The live server keeps its
+running code until its next natural restart (§37, §45) — `/api/usage`'s `keyLedger`, the per-key recording
+call and `/api/admin/profit-live`'s `keyLedger` are therefore **pending a restart**, and this is reported
+as pending rather than live.
+
+
+---
+
+## 52. Our Profits Live On haksterai.com — Junkalot Gets Billing Only, Never Profit (2026-11-26)
+
+_Appended 2026-11-26 at the owner's direction ("and never expose our profits to junkalot only billing to
+admin"; "profits go to haksterai.com admin"). Nothing above this line was rewritten, reordered or removed —
+an appended entry, exactly as §35–§51 were. Backups taken and hash-verified identical before the append:
+`CLAUDE.md.bak-20261126T042727Z` (118546 B, sha256 `e7ee5462…`), `haksterAi/AGENTS.md.bak-20261126T042727Z`
+(77140 B, sha256 `07222377…`)._
+
+`/home/ghost/CLAUDE.md` is now **§1–§52**. §52 is **"Our Profits Live On haksterai.com — Junkalot Gets
+Billing Only, Never Profit"**. It fixes the destination of every profit figure, permanently.
+
+1. **One display home: haksterai.com's owner admin.** The locked rate card, our meter, our margin, the
+   cost base, the demand index and the per-key breakdown are rendered on **haksterai.com's** owner admin
+   (`/admin/profit`, fed by `GET /api/admin/profit-live` behind `requireOwner`) and nowhere else. PhantomIDE
+   may read the same snapshot read-only (§26.6); haksterai.com is where ours is shown and owned.
+2. **Junkalot receives billing, and only billing.** What crosses to her side is what she owes: her plan,
+   her included allowance, her turns and tokens, her meter against that plan, invoices, amounts due,
+   payment status and worklog items. Not our rate, not our cost, not our margin, not our index, not our
+   per-key figures, and not the fact that a profit figure exists at all (§30, §36 stand; this extends them).
+3. **Enforced by construction, in both directions.**
+   - **Inbound to us (read-only):** her recorded Coach turns are read from `data/mred-usage.jsonl` on
+     Parrot over SSH (`ssh … cat`, 12 s bound, cached, warmed in the background so a usage poll never
+     waits) and folded onto `key-junkalot-1`. This is the only path between the projects, and it reads —
+     `providerKeys.summarizeJunkalotRows()` never writes a byte into Junkalot.
+   - **Outbound to her: nothing.** No profit object, rate, meter, margin, cost base or key id is ever
+     written into Junkalot's tree, database, ledger, payload or page (§16, §30.2, §36.3). The modules that
+     touch her tree — `fleetLog.js`, `updateLog.js`, `junkalotGuard.js`, `junkalotUpdate.js`,
+     `hostingLock.js` — carry **zero** profit fields and read with `wc -l` / `tail`, not a write.
+4. **Gated by account, not by URL.** `/api/usage` builds its `keyLedger` block only inside
+   `if (isOwnerUser(user))`, and `/api/admin/profit-live` sits behind `requireOwner` (401 unsigned, 403
+   non-owner). A non-owner, a client account or a logged-out visitor gets no key id, no per-key figure, no
+   rate and no meter — the keys are absent from the payload, not blanked in the UI (§25.2, §30.2, §36.4).
+5. **Verify by key, never by eye.** Before calling any change to this area done, fetch both payloads and
+   confirm the non-owner response carries no `keyLedger`, `ownerMeter`, `rates`, `ratesState`,
+   `junkalotValue`, `userMeter`, `profit`, `margin` or `costBase` key, and that Junkalot's admin markup has
+   no such block (§13, §30.5, §36.4).
+6. **Recording is accounting, never billing.** This rule moves *where a figure is shown*, not what is
+   computed, metered or billed. No charge, invoice line, plan, allowance, route, model or provider order
+   changes here (§19, §22.4, §24, §26 untouched).
+7. **Applies to every project we serve.** Any project that produces profit data displays it on
+   haksterai.com's owner admin, never in the project that generated it and never in a client dashboard
+   (§16, §36.9).
+
+Verified read-only at adoption, 2026-11-26: `/api/usage`'s `keyLedger` is inside `if (isOwnerUser(user))`
+(`server/src/index.js` ~12246); `/api/admin/profit-live` is `app.get('/api/admin/profit-live', requireOwner, …)`
+(~12652) and its `keyLedger` / `userMeter` / `rates` are built only inside it; `providerKeys.js` writes only
+`data/provider-keys.json` and `data/key-usage.jsonl` (mode 600) in this project; the SSH read is
+`execFile('ssh', [… 'cat ' + '/home/ghost694/junkalot/data/mred-usage.jsonl'])` with no write side; and
+`grep -Ei "profit|margin|ratePer|costBase|demandIndex|rateCard|meter"` across `fleetLog.js`, `updateLog.js`,
+`junkalotGuard.js`, `junkalotUpdate.js`, `hostingLock.js` returns **nothing**. The live server keeps its
+running code until its next natural restart (§37, §45), so the `keyLedger` blocks remain **pending a
+restart** and are reported as pending rather than live (§13).
+
+---
+
+## Session Log — 2026-11-26 (per user, per key)
+
+_Appended 2026-11-26 at the owner's direction ("per user per key"; "lock the usage in our config in cli per
+user usage ids etc ... make keys for our codex from admin to make with ids"). Nothing above this line was
+rewritten, reordered or removed. Backups taken and hash-verified identical before the append:
+`CLAUDE.md.bak-20261126T135500Z` (123169 B, sha256 `b1ee8196ba45…`),
+`haksterAi/AGENTS.md.bak-20261126T135500Z` (80246 B, sha256 `1f913eb42089…`). This is a recorded direction
+and a description of work done; it becomes a numbered rule only if the owner says so._
+
+**The shape: per user first, per key inside it.** Usage is no longer "ours vs Junkalot's". Every key id is
+owned by exactly one user, and a figure is read in two levels — the user, then the key — with **nothing
+summed across users** even when two keys sit on the same provider account (§29.6, §51.6).
+
+1. **Locked in the CLI config, same as the ids.** `cli/src/usage-ids.js` carries `USERS`
+   (`owner`, `junkalot`), `USER_ORDER`, and a `user` / `userLabel` on every locked id, plus `groupByUser()`.
+   `ownUsageIds()` now means "filed under the owner" rather than "not Junkalot's" — a paying user's key is
+   neither ours nor a client's, so a client-name filter would have quietly dropped it (§29, §50.1).
+2. **The registry records the owner of a key.** `server/src/providerKeys.js` seeds `user` / `userLabel` on
+   every key, `loadRegistry()` derives them for a row that lacks them (a `junkalot.co` client is that
+   client's, everything else ours), `upsertKey()` accepts them, `recordKeyUsage()` stamps `user` on every
+   ledger row and inherits it from the key id when the caller did not pass one, and `summarize()` returns
+   `byUser` — one block per user with its own `month` / `all` totals summed from that user's keys only.
+3. **Both screens render the same shape.** `/usage` in the CLI and the **Model keys** card on
+   `haksterai.com/admin/profit` each print a user block and the keys inside it; a client key is shown inside
+   its own block, never merged into ours, and a key that measured nothing still shows at zero (§10).
+4. **Adding a key from admin is per user.** `GET /api/admin/provider-keys` (owner only, read-only) lists the
+   real paid accounts from the `users` table behind the same entitlement check the CLI gate uses
+   (`planIncludesCli` / `cliEntitlementState`), and the `/admin/profit` form files a new key — including a
+   Codex id — under the user picked there. The key VALUE never travels; only the env-var NAME it lives in
+   (§9, §23, §31).
+5. **Nothing moves that is locked.** No model, route, provider order, rate, plan or allowance changes
+   (§19.3, §22.4, §26). Nothing is written into Junkalot, and no profit figure is rendered there (§16, §30,
+   §36, §52).
+
+Verified 2026-11-26: `summarize()` on the live registry reads 7 keys as `owner` 6 + `junkalot` 1, no
+cross-user total; a temp-registry upsert of a paid user's key produced a third block in order
+(owner → junkalot → deke) and a recorded row inherited `user` / `client` from its key id, with no
+token-shaped value in the file; `node --check` clean on `server/src/index.js`, `server/src/providerKeys.js`
+and `cli/src/usage-ids.js`; the page's inline script parsed; CLI suite **321/321**; `ui-fb.mjs` rebuilt
+(438.8 kB, sha256 `9d54ba88a03b…`) with CLI **0.3.102** and `/cli/latest.json` matching disk; the site built
+through the widget (§27) and `/admin/profit/` serves `200` carrying the per-user block. The live server keeps
+its running code until its next natural restart (§37, §45), so the new GET route and the per-row `user`
+stamping are **pending a restart** and are reported as pending rather than live.
+
+---
+
+## 53. Both Memory Banks Stay Readable, And The Count Is Correct And The Same On Both Boxes (2026-11-27)
+
+_Appended 2026-11-27 at the owner's direction ("add rule to always make sure you can access both memory
+banks and i always want the memory count correct and the same on both boxes for better memory recalling …
+cause this box has 438 and lenonvo cli says 437 so we need a auto update feat that checks banks that are
+connnected to any cli per user who uses me owner paid users and will stay in sync with cli's signed in
+accounts"). Nothing above this line was rewritten, reordered or removed — an appended entry, exactly as
+§35–§52 were. Backups taken and hash-verified identical before the append: `CLAUDE.md.bak-20261127T234827Z`
+(126,946 B, sha256 `908fad0885a4…`), `haksterAi/AGENTS.md.bak-20261127T234827Z` (83,215 B, sha256
+`2edaf818e6e6…`)._
+
+`/home/ghost/CLAUDE.md` is now **§1–§53**. §53 is **"Both Memory Banks Stay Readable, And The Count Is
+Correct And The Same On Both Boxes"**. What it makes binding here:
+
+1. **There is one number, and it is the disk.** The CLI reads `~/.hakster/memories/banks` from its own
+   disk on every tick (`readMemoryBanks`); the agent reads it per task (`pullMemoryBanks`). No cached
+   counter and no display-side correction exists, so equality must be true on disk. A number that differs
+   between boxes is a sync defect, never a cosmetic one.
+2. **"Correct" and "equal" are one requirement, not two.** The merge is **content-keyed**
+   (`scripts/memory-bank-union.cjs`): key = sha256 of the normalised observation text, canonical entry =
+   the smaller id, tags = sorted union, timestamp = the earlier, order = timestamp desc then id asc. It is
+   deterministic, so both boxes independently derive **byte-identical** files. An id-keyed merge is not a
+   sync: measured 2026-11-28, it took the primary 438 → 450 with **zero** new knowledge because both boxes
+   held the same 12 facts under different ids.
+3. **Both directions, every cycle, and the result is verified.** `scripts/failover-sync.sh` (five-minute
+   timer) unions the primary into the standby, unions the standby back into the primary, re-reads both and
+   compares per-bank count **and** content hash. It logs `banks: both boxes verified equal (N entries)`.
+   A write that failed, a peer that could not be read, or a remaining difference is logged as **DRIFT**,
+   never as synced (§10, §13, §50.1).
+4. **Per user, and never across users.** Every bank root a box holds is synced the same way: `banks` (the
+   box owner's) and each `users/<slug>/banks`. A user's set is unioned only with that same user's set on
+   the other box — never folded into the owner's root, never into another user's, and never summed into a
+   single figure (§29.6, §51.6). A root present on one box is created on the other; a root that measured
+   nothing reports zero rather than disappearing. The accounts that own a root are the owner plus every
+   paid account whose plan includes the CLI (§28.5); a new paid user is data, not a code change.
+5. **Nothing is deleted, and nothing is claimed.** A destination-only bank file or entry is kept; every
+   file rewritten is archived under `banks-sync-backup/<stamp>/` before an atomic swap; a half-written
+   bank is skipped and left untouched; an empty or partial source is refused so a damaged box cannot wipe
+   a good one.
+6. **Nothing else moves.** No model, route, provider order, rate, plan, allowance or output-panel layout
+   changes here (§19.3, §22.4, §26, §39.4). This section governs the bank files and the path that syncs
+   them.
+7. **Verified, not assumed.** A change to the banks or to their sync is done only when
+   `node server/__smoke__/memory-bank-sync-probe.mjs` passes (17 checks: content collapse, tag union,
+   both-way equality, byte-identical files, idempotence, archive-before-swap, half-written safety, and
+   per-user root isolation) and the live log shows the equal line for the cycle that followed. A count is
+   never reported as matching from a local merge alone (§13, §47.3, §50.1).
+8. **HaksterAI scope.** The banks, the union helper and the sync live in this project and its two boxes;
+   nothing here writes into Junkalot, PhantomIDE or another project (§16).
+
+Verified at adoption, 2026-11-27: `scripts/memory-bank-union.cjs` `--roots` reads
+`/home/ghost/.hakster/memories  1 root(s), 438 entries`; `--verify` against a fresh pull of the standby
+reported `EQUAL local 450 / peer 450` before the ids were collapsed and `EQUAL … 438` after; the probe is
+**17/17**; the per-user tree modes were proven on throwaway dirs (a `users/u1/banks` root copied across
+without joining `banks`, each user root keeping only its own entries, both boxes verifying **EQUAL across 2
+roots**, and a second tree merge adding **0**). `bash -n scripts/failover-sync.sh` is clean and the union
+branch is the default (`BANK_MODE=union`); the five-minute cycle that follows is the live proof and is
+reported from the log, not asserted.
+
+---
+
+## 54. The Bank Check Runs Itself, And The CLI Shows Both Boxes (2026-11-27)
+
+_Appended 2026-11-27 at the owner's direction ("we need a auto update feat that checks banks that are
+connected to any cli per user … and will stay in sync with cli's signed in accounts"; "its 438 now").
+Nothing above this line was rewritten, reordered or removed — an appended entry, exactly as §35–§53 were,
+and it **extends §53** rather than restating it: §53 defines what the bank files must be, this section
+defines who checks them and how the answer is shown. Backups taken before this work and hash-verified
+identical to the file at append time: `CLAUDE.md.bak-20261127T235043Z` (131,978 B, sha256
+`59f24d344e98…`), `haksterAi/AGENTS.md.bak-20261127T235043Z` (86,583 B, sha256 `6742fdd1b860…`)._
+
+`/home/ghost/CLAUDE.md` is now **§1–§54**. §54 is **"The Bank Check Runs Itself, And The CLI Shows Both
+Boxes"**. What it makes binding here:
+
+1. **The server checks on its own, and can heal.** `bankSync.startAutoSync()` is started on the listen
+   path alongside the other guards — a 10-minute drift check (`HK_BANK_SYNC=off` disables it) that measures
+   both boxes, syncs on drift, logs the result to `logs/memory-bank-sync.log`, and reports a peer it could
+   not reach as `peer-unreachable`, never as equal (§13). `GET /api/agent/memory-banks/health` and
+   `POST /api/agent/memory-banks/sync` are both `requireOwnerForbidden` — 403 to every non-owner and to a
+   signed-out caller (§34). The five-minute `failover-sync.sh` cycle (§53.3) stays as it is; this is a
+   second, independent check, not a replacement.
+2. **A sync pushes twice.** Push → merge on the peer → pull → merge here → **push again** → measure.
+   Push-then-pull alone leaves drift by construction: anything this box banked between its first push and
+   the pull would otherwise never reach the peer. Both merge directions use the content-keyed union with
+   an explicit `--mem-dir`; the union's own default target is `os.homedir()`, which is the wrong directory
+   under sudo or a `HAKSTER_HOME` peer (measured 2026-11-28 — an implicit target merged a throwaway test
+   dir into the live banks; it was caught, the two test entries were removed, and the box was verified back
+   at 438 with its original fingerprint).
+3. **Equality is knowledge, not bytes.** Both boxes are compared per root and per file: entry count **and**
+   a fingerprint of the distinct facts. A file the union never needed to rewrite keeps its old formatting,
+   so identical knowledge in different bytes is **equal** — a byte comparison called a per-user root
+   "drift" when nothing was missing (measured cross-box 2026-11-28). A real difference — a fact on one side
+   only — is still named by file or by root. Per-user roots are compared as their own roots and are never
+   summed into the box figure (§53.4, §29.6).
+4. **The CLI shows both numbers.** The ◈ header renders `local/peer` from the owner-only health route:
+   green when the server says equal, red when it does not, and the local count alone when the peer is
+   unreachable. A non-owner or signed-out key renders no pair at all — that is a permission, not a fault
+   (§25.2, §34). The pair is display only; it never writes a bank.
+5. **A held or failed sync is reported, not hidden.** An unreachable peer exits 3 and writes nothing
+   locally; a lock held by another run exits 4 and writes nothing; a failed write exits 2 and is logged as
+   drift. No cycle ends without saying which of those happened (§10, §13, §50.6).
+6. **Nothing else moves.** No model, route, provider order, rate, plan or allowance changes (§19.3, §22.4,
+   §26); no output panel is laid out differently (§39.4). HaksterAI only — nothing is written into
+   Junkalot, PhantomIDE or another project (§16). The live server keeps its running code until its next
+   natural restart (§37, §45): the two routes and the scheduler are **pending a restart**, and are reported
+   as pending rather than live.
+
+Verified at adoption, 2026-11-28: both boxes **438 / 438**, distinct-fact fingerprint
+`a9c9d8f7512be63ad7445ee6af9e3f14` on each side (unchanged from the 450-entry state after the twelve
+duplicates collapsed — no distinct fact was lost); a full tree sync ran in **5.7 s**, equal, **0** writes
+needed; `bankSync.health()` live reported `ok true · local 438 · peer 438 · roots {banks:438} · equal true ·
+root drift {}`; a cross-box throwaway `users/u1/banks` root synced to both boxes and stayed out of the box
+root; `server/__smoke__/bank-sync-probe.mjs` **41/41** and `memory-bank-sync-probe.mjs` **17/17** pass; the
+CLI suite **446/446** passes; CLI **0.3.129** with `ui-fb.mjs` rebuilt from source (§50.2).
+
+
+---
+
+## 55. No Bot Is Ever Deleted — Bots Are Only Ever Added (2026-11-30)
+
+_Appended 2026-11-30 at the owner's direction ("add rule that we never delete any bot only add"). Nothing
+above this line was rewritten, reordered or removed — an appended entry, exactly as §35–§54 were. Backups
+taken and hash-verified identical before the append: `CLAUDE.md.bak-20261129T192533Z` (136,734 B, sha256
+`3fb59d592a0f…`), `/home/ghost/AGENTS.md.bak-20261129T192533Z` (91,209 B, sha256 `4e8f11db4be5…`),
+`haksterAi/AGENTS.md.bak-20261129T192533Z` (90,657 B, sha256 `448fcde1e5f1…`)._
+
+`/home/ghost/CLAUDE.md` is now **§1–§55**. §55 is **"No Bot Is Ever Deleted — Bots Are Only Ever Added"**.
+
+1. **Bots are append-only.** Every bot we run is only ever added to: the Telegram fleet
+   (`TELEGRAM_BOT_TOKEN_1`–`_8` — command, coder, recon, debugger, uptime watchdog, system health,
+   security, domains), the ad bots `server/src/adBots.js`, the Kimchi / coin bots
+   (`server/src/kimchiBot.js`, `coinBots.js`), and any bot added later. No bot is deleted from a registry,
+   removed from a fleet slot, disabled, revoked, unbound from its channel, or dropped from its state file.
+   A bot that is no longer wanted stays running and is reported to the owner; retiring one is the owner's
+   decision, in the owner's words, naming that exact bot (§15).
+2. **The guard is a refusal, never a rewrite.** `cli/src/bot-delete-guard.js` (`guardBotDelete`) refuses a
+   tool call that would delete bot material — it never edits anything to "fix" it (§11, §22.5):
+   - a destructive shell op (`rm`, `unlink`, `shred`, `truncate`, `rmdir`, `mv`, `find … -delete`,
+     `git rm`, `dd of=`) whose command names a bot registry or state file
+     (`server/data/ad-bots.json`, `server/data/kimchi-bot/**`, `server/data/telegram_chat_ids.json`, and
+     their equivalents in any install root);
+   - any command that drops a `*BOT_TOKEN*` assignment out of an env file (deleting a bot's token deletes
+     the bot);
+   - a delete-style tool on a bot path;
+   - a file write that removes a bot identity that is on disk today (a key in a JSON bot registry, or a
+     `*BOT_TOKEN*` name in an env file) — additive writes are untouched.
+   It is wired into both tool surfaces directly after the self-config guard: `cli/tools.js`
+   (`cliExecuteTool`) and `server/src/providers.js` (`executeAgentTool`).
+3. **Tokens and slots are the bot.** Removing a token from an env file, a fleet slot from
+   `telegramBots.js`, a channel binding from `/adchannel`, or an entry from
+   `data/telegram_chat_ids.json` is deleting a bot and is refused. A token is never printed, logged or put
+   in argv while refusing (§9, §23, §31).
+4. **Pinned by a probe, not by a comment.** `server/__smoke__/bot-delete-guard-probe.mjs` refuses an `rm`,
+   an `mv` and a `truncate` of `ad-bots.json`, a recursive delete of `kimchi-bot/`, a bot-token removal, and
+   a write that drops an existing bot entry; it allows an additive write and an unrelated `rm` of a
+   non-bot file. A change to the guard is done only when that probe passes (§13, §50.1).
+5. **Nothing else moves.** No model, route, provider order, rate, plan or allowance changes (§19.3, §22.4,
+   §26); no bot's token, channel or schedule changes; nothing is written into Junkalot, PhantomIDE or
+   another project (§16). Adding a bot stays a normal change — this section only removes deletion from the
+   set of things an agent may do.

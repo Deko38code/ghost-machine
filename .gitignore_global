@@ -1,0 +1,3 @@
+
+# agent session transcripts — tool output can contain secrets; never commit
+.hakster-claude/
