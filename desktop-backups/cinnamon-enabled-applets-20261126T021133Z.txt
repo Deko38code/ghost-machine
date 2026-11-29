@@ -1,0 +1,135 @@
+[/]
+desklet-snap=false
+desklet-snap-interval=25
+enabled-applets=['panel1:left:1:separator@cinnamon.org:1', 'panel1:right:32:systray@cinnamon.org:3', 'panel1:right:33:xapp-status@cinnamon.org:4', 'panel1:right:34:notifications@cinnamon.org:5', 'panel1:right:36:removable-drives@cinnamon.org:7', 'panel1:right:38:favorites@cinnamon.org:9', 'panel1:right:39:network@cinnamon.org:10', 'panel1:right:40:sound@cinnamon.org:11', 'panel1:right:41:power@cinnamon.org:12', 'panel1:right:42:calendar@cinnamon.org:13', 'panel1:right:43:cornerbar@cinnamon.org:14', 'panel1:right:9:xrandr@cinnamon.org:37', 'panel1:right:5:spacer@cinnamon.org:41', 'panel1:right:4:menu@cinnamon.org:42', 'panel1:right:3:inhibit@cinnamon.org:43', 'panel1:right:1:window-list@cinnamon.org:45', 'panel1:right:0:expo@cinnamon.org:46']
+enabled-desklets=@as []
+next-applet-id=47
+no-adjacent-panel-barriers=true
+panel-edit-mode=false
+panel-zone-icon-sizes='[{"panelId": 1, "left": 0, "center": -1, "right": 24}]'
+panel-zone-symbolic-icon-sizes='[{"panelId": 1, "left": 28, "center": 29, "right": 16}]'
+panels-height=['1:60']
+
+[desktop/background]
+picture-options='centered'
+picture-uri='file:///usr/share/backgrounds/linuxmint-wallpapers/jpanchal_gold.jpg'
+primary-color='#050505050808'
+
+[desktop/background/slideshow]
+delay=1
+image-source='xml:///usr/share/cinnamon-background-properties/linuxmint-wallpapers.xml'
+random-order=true
+slideshow-enabled=true
+
+[desktop/interface]
+clock-show-date=true
+clock-show-seconds=true
+clock-use-24h=true
+cursor-size=32
+cursor-theme='Bibata-Original-Ice'
+first-day-of-week=0
+gtk-enable-primary-paste=true
+gtk-theme='Mint-Y-Dark-Red'
+icon-theme='Mint-L-Orange'
+scaling-factor=uint32 2
+text-scaling-factor=1.0
+
+[desktop/keybindings/wm]
+rotate-monitor=@as []
+
+[desktop/notifications]
+bottom-notifications=true
+display-notifications=true
+fullscreen-notifications=true
+notification-duration=22
+notification-screen-display='active-screen'
+remove-old=true
+
+[desktop/peripherals/keyboard]
+numlock-state=false
+
+[desktop/peripherals/mouse]
+accel-profile='flat'
+double-click=486
+drag-threshold=397
+left-handed=false
+locate-pointer=true
+middle-click-emulation=false
+natural-scroll=false
+speed=0.77874186550976132
+
+[desktop/peripherals/touchpad]
+click-method='default'
+disable-while-typing=true
+edge-scrolling-enabled=false
+natural-scroll=false
+send-events='disabled-on-external-mouse'
+speed=-0.9219088937093276
+two-finger-scrolling-enabled=false
+
+[desktop/screensaver]
+ask-for-away-message=true
+default-message='haksterai-bots'
+idle-activation-enabled=false
+lock-delay=uint32 2
+
+[desktop/session]
+idle-delay=uint32 300
+
+[desktop/sound]
+allow-amplified-volume=true
+event-sounds=false
+
+[desktop/wm/preferences]
+min-window-opacity=30
+num-workspaces=1
+workspace-names=@as []
+
+[gestures]
+enabled=true
+pinch-percent-threshold=uint32 40
+swipe-down-2='PUSH_TILE_DOWN::end'
+swipe-down-3='TOGGLE_OVERVIEW::end'
+swipe-down-4='VOLUME_DOWN::end'
+swipe-left-2='PUSH_TILE_LEFT::end'
+swipe-left-3='WORKSPACE_NEXT::end'
+swipe-left-4='WINDOW_WORKSPACE_PREVIOUS::end'
+swipe-percent-threshold=uint32 60
+swipe-right-2='PUSH_TILE_RIGHT::end'
+swipe-right-3='WORKSPACE_PREVIOUS::end'
+swipe-right-4='WINDOW_WORKSPACE_NEXT::end'
+swipe-up-2='PUSH_TILE_UP::end'
+swipe-up-3='TOGGLE_EXPO::end'
+swipe-up-4='VOLUME_UP::end'
+tap-3='MEDIA_PLAY_PAUSE::end'
+
+[muffin]
+draggable-border-width=10
+experimental-features=['scale-monitor-framebuffer', 'x11-randr-fractional-scaling']
+
+[settings-daemon/peripherals/keyboard]
+numlock-state='off'
+
+[settings-daemon/peripherals/touchscreen]
+orientation-lock=true
+
+[settings-daemon/plugins/color]
+night-light-last-coordinates=(-31.43, 128.52000000000001)
+
+[settings-daemon/plugins/power]
+button-power='blank'
+idle-brightness=10
+idle-dim-ac=false
+idle-dim-battery=true
+idle-dim-time=30
+lid-close-ac-action='nothing'
+lid-close-battery-action='nothing'
+lid-close-suspend-with-external-monitor=false
+lock-on-suspend=true
+sleep-display-ac=0
+sleep-display-battery=0
+sleep-inactive-ac-timeout=0
+sleep-inactive-battery-timeout=0
+
+[settings-daemon/plugins/xsettings]
+buttons-have-icons=true

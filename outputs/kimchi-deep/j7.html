@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" /><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https: http:; media-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://*.j7tracker.io wss://*.j7tracker.io https://proxy.j7bot.io https://greer-651y13-fast-mainnet.helius-rpc.com https://stella-ax8ku4-fast-mainnet.helius-rpc.com https://api.mainnet-beta.solana.com https://bsc-dataseed.binance.org https://bsc-dataseed1.binance.org https://mainnet.base.org https://ethereum-rpc.publicnode.com https://rpc.mainnet.chain.robinhood.com https://robinhood-rpc.publicnode.com https://robinhood.rpc.blxrbdn.com https://robinhood.drpc.org https://rpc.mainnet.arc.io https://arc-rpc.publicnode.com https://arc.drpc.org https://api.fxtwitter.com https://gateway.pinata.cloud https://*.mypinata.cloud https://pbs.twimg.com https://video.twimg.com https://abs.twimg.com https://challenges.cloudflare.com data: blob:; frame-src https://challenges.cloudflare.com https://keyframe.j7tracker.io; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; require-trusted-types-for 'script'; trusted-types default dompurify; upgrade-insecure-requests">
+    <!-- Must stay a plain blocking script ahead of the deferred bundles so its
+         load-error listener is in place before they are requested. -->
+    <script src="/stale-bundle-recover.js"></script>
+    <link rel="icon" href="/favicon.ico" />
+    <!-- No Referer to other sites: Twitter's video CDN refuses ours and serves
+         requests without one (see getProxiedVideoUrl in src/App.js). Kept in
+         step with Referrer-Policy in scripts/applyCsp.js. -->
+    <meta name="referrer" content="same-origin" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="J7Tracker is a trading terminal for Solana and EVM tokens: real-time X/Twitter and Telegram tracking, a multi-launchpad token deployer and fast multi-wallet trading." />
+    <meta name="keywords" content="crypto, token deployer, solana, bnb, pump.fun, twitter tracker, crypto trading, meme coins" />
+    <meta name="author" content="j7tracker" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="j7tracker" />
+    <meta property="og:description" content="simple, fast, reliable." />
+    <meta property="og:url" content="https://j7tracker.io" />
+    <meta property="og:image" content="https://j7tracker.io/j7meta.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="j7tracker" />
+    <meta name="twitter:description" content="simple, fast, reliable." />
+    <meta name="twitter:image" content="https://j7tracker.io/j7meta.png" />
+
+    <!--
+      manifest.json provides metadata used when your web app is installed on a
+      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
+    -->
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+
+    <title>J7Tracker</title>
+    <script type="module" crossorigin src="/static/js/index.D8I-yS1d.js"></script>
+    <link rel="stylesheet" crossorigin href="/static/css/style.CsLXSX_r.css">
+  </head>
+  <body>
+    <noscript>
+      <p>J7Tracker is a trading terminal for Solana and EVM tokens. Enable JavaScript to use it.</p>
+      <p><a href="/about">About</a> · <a href="https://docs.j7tracker.io">Docs</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/security">Security</a></p>
+    </noscript>
+    <div id="root"></div>
+  </body>
+</html>

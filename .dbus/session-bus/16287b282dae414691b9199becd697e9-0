@@ -3,6 +3,6 @@
 # If the DBUS_SESSION_BUS_ADDRESS environment variable is set, it will
 # be used rather than this file.
 # See "man dbus-launch" for more details.
-DBUS_SESSION_BUS_ADDRESS='unix:path=/tmp/dbus-twxXSiaHHv,guid=7083cc2ffcb5137f180b054d6afd33d8'
-DBUS_SESSION_BUS_PID=33893
-DBUS_SESSION_BUS_WINDOWID=58720257
+DBUS_SESSION_BUS_ADDRESS='unix:path=/tmp/dbus-BEgsjPeNDg,guid=053cfaa77be7ae7ad12944096b079518'
+DBUS_SESSION_BUS_PID=849164
+DBUS_SESSION_BUS_WINDOWID=33554433

@@ -218,3 +218,17 @@ topreels-ai-admaker-work-*/
 claude_agents/
 phantom/
 phantom_TBD/
+
+# agent session transcripts — may contain secrets in tool output
+.hakster-claude/
+
+# local-notes-keep-private — contain credentials, never publish
+/SCRIPTS.md
+/haksterai.md
+/MINT-SETUP-NOTES.md
+/MAC-IDENTICAL-SETUP.md
+/MORNING-SECURITY.md
+/HAKSTER-COMMANDS-CHEATSHEET.md
+/PHANTOM-COMMANDS-SKILLS.md
+/PHANTOM-COMPLETE-SETUP.md
+/PHANTOM-MONITOR.md

@@ -1,0 +1,58 @@
+[
+ {
+  "id": "0e3e2c49-5082-4809-850c-15863e2a8088",
+  "category": "recap",
+  "key": "recap#wspb7i",
+  "value": "Recap #wspb7i \u00b7 task \"is it back to our everthing all strip haksterai.com/plans etc\" \u00b7 10 tool calls (1123 ok \u00b7 0 err) \u00b7 1502p",
+  "source": "agent-recap",
+  "session_id": null,
+  "confidence": 1.0,
+  "access_count": 0,
+  "created_at": 1795652036,
+  "updated_at": 1795652036,
+  "expires_at": null,
+  "_rowid": 61
+ },
+ {
+  "id": "8518e99b-ee28-483e-b6b3-a7c3ee592c79",
+  "category": "recap",
+  "key": "recap#wt1enu",
+  "value": "Recap #wt1enu \u00b7 task \"make admin dashboard smooth lags to much\" \u00b7 77 tool calls (1281 ok \u00b7 0 err) \u00b7 1681p",
+  "source": "agent-recap",
+  "session_id": null,
+  "confidence": 1.0,
+  "access_count": 0,
+  "created_at": 1795652637,
+  "updated_at": 1795652637,
+  "expires_at": null,
+  "_rowid": 62
+ },
+ {
+  "id": "f2a770da-ddfe-44b4-a428-4318bcdb40af",
+  "category": "recap",
+  "key": "recap#wta2mq",
+  "value": "Recap #wta2mq \u00b7 task \"make admin dashboard smooth lags to much\" \u00b7 44 tool calls (1325 ok \u00b7 0 err) \u00b7 1728p",
+  "source": "agent-recap",
+  "session_id": null,
+  "confidence": 1.0,
+  "access_count": 0,
+  "created_at": 1795653041,
+  "updated_at": 1795653041,
+  "expires_at": null,
+  "_rowid": 63
+ },
+ {
+  "id": "2af118b2-475c-489a-b4bd-8b7833316a16",
+  "category": "recap",
+  "key": "recap#ww8gv9",
+  "value": "Recap #ww8gv9 \u00b7 task \"go\" \u00b7 37 tool calls (884 ok \u00b7 0 err) \u00b7 1274p",
+  "source": "agent-recap",
+  "session_id": null,
+  "confidence": 1.0,
+  "access_count": 0,
+  "created_at": 1795658005,
+  "updated_at": 1795658005,
+  "expires_at": null,
+  "_rowid": 64
+ }
+]
