@@ -1948,3 +1948,112 @@ taken and hash-verified identical before the append: `CLAUDE.md.bak-20261129T192
    §26); no bot's token, channel or schedule changes; nothing is written into Junkalot, PhantomIDE or
    another project (§16). Adding a bot stays a normal change — this section only removes deletion from the
    set of things an agent may do.
+
+
+---
+
+## 56. The Pricing Cards Are Never Broken, And Every Change Is A Fix-Forward Add (2026-11-30)
+
+_Appended 2026-11-30 at the owner's direction ("add rule we never break prices cards etc always add
+fix"). Nothing above this line was rewritten, reordered or removed — an appended entry, exactly as
+§35–§55 were. Backups taken and hash-verified identical before the append:
+`CLAUDE.md.bak-20261129T200702Z` (140,214 B, sha256 `245cb2dc…`); master mirror
+`haksterAi/AGENTS.md.bak-20261129T200702Z` (93,106 B, sha256 `bde4cdc3…`)._
+
+`/home/ghost/CLAUDE.md` is now **§1–§56**. §56 is **"The Pricing Cards Are Never Broken, And Every Change
+Is A Fix-Forward Add"**. It is §49's never-break rule applied to the pricing surface: a card is a live
+sales page and a payment path at once, so a card that worked must still work after any change.
+
+1. **Every pricing-card change is additive.** A card's price, call allowance, renewal term, name, ring
+   borders, checkout shell and responsive layout are already working and are never the thing removed to
+   make room for a new one. New behaviour is added beside it — a new attribute, a hidden element, a new
+   branch — never by rewriting the block that already renders and charges correctly.
+
+2. **The price the card prints is the price Stripe charges.** The visible amount and renewal term come
+   from the live catalogue (`server/src/index.js` price ids / `inlineRecurring`), never from a hard-coded
+   string in the template. A card that says "$0.65 once" opens a session whose `amount_total` is 65¢
+   one-time; a card that says "$X/mo" is recurring at that same amount. Copy that says "renews
+   automatically" is false the moment a one-time pack is on sale, so the renewal sentence stays
+   catalogue-derived (the 2026-11-29 plans copy fix) — never a fixed claim.
+
+3. **What a card already has, it keeps.** The dotted triple-ring border (green / light-blue / purple),
+   the branded embedded-checkout shell, the hosted-checkout fallback button, the order summary built
+   from the catalogue, and the full card grid all stay. A change adds to them; removing any of them to
+   simplify an edit is a setback (§47.2, §50.5) and does not ship.
+
+4. **A broken card is fixed forward.** If an edit to the pricing page breaks a card — a lost price, a
+   ring that collides, a checkout that stops mounting, a card that overflows — the fix restores the
+   working card and says what it restored. It is never "close enough", never a redesign that happens to
+   drop the broken part, and never a card left half-wired behind a fake button.
+
+5. **Verified before done, on the real surface.** A pricing change is finished only when the served page
+   was fetched and measured (§13, §50.1): card count unchanged, the printed price equal to the session
+   amount, 0 px horizontal overflow at the §18 viewports (360×640, 390×844, 414×896, 1440×900,
+   1920×1080), rings not touching a neighbour, and the embedded Stripe form actually mounting inside its
+   shell. A reading from the template file or a local build is not the reading.
+
+6. **Prices are the owner's, and a price change is its own decision.** Changing what a plan costs, what
+   it includes, or whether it renews is a separate, explicitly approved change (§19.4, §26) — never a
+   side effect of a layout edit. The catalogue stays the one source of both the printed price and the
+   charged amount, so the two can never drift apart.
+
+7. **Applies to every pricing surface we serve** (§16), and moves no model, route, provider order, rate,
+   plan or allowance (§19.3, §22.4, §26). HaksterAI's `/plans` is the reference implementation; Junkalot
+   and PhantomIDE get the same never-break, fix-forward treatment on their own pricing pages, each
+   within its own project (§16).
+
+
+---
+
+## 57. CineVault Restarts Wait For The Last Viewer — Armed, Then Idle (2026-12-01)
+
+_Appended 2026-12-01 at the owner's direction ("make a rule we always restart after active sessions end
+in cinevault"). Nothing above this line was rewritten, reordered or removed — an appended entry, exactly
+as §35–§56 were. Backups taken and hash-verified identical before the append:
+`CLAUDE.md.bak-20261201T025727Z` (144,028 B, sha256 `a5803075df41…`), `AGENTS.md.bak-20261201T025727Z`
+(93,128 B, sha256 `f3e58ee53568…`), and `server.js.bak-20261201T025727Z` on both boxes
+(sha256 `3c07b6de0952…`)._
+
+`/home/ghost/CLAUDE.md` is now **§1–§57**. §57 is **"CineVault Restarts Wait For The Last Viewer — Armed,
+Then Idle"**. It is §37 applied to the CineVault box, and it is enforced in code, not only written down.
+
+**Why: a restart is a dropped stream.** On 2026-12-01 a staged CineVault fix could not activate while a
+real viewer was streaming through the `flixchill` tunnel, and the OMP patch path restarted the process 1.5 s
+after applying a patch regardless of who was watching. An interrupted episode reads to a viewer as a broken
+product; a deferred restart costs nothing. Waiting is always the cheaper choice (§33).
+
+1. **Never restart cinevault while a viewer is streaming.** That covers `pm2 restart/reload/stop cinevault`,
+   the OMP patch/fix restart, an agent's restart, and any "apply the staged fix" bounce.
+2. **"Active" is measured, and it has one definition.** A session is active when it fetched a
+   playlist/segment within `RESTART_IDLE_MS` (30 s), read from the `lastAccess` clock that
+   `touchSharedStalkerSession` and the segment route already maintain for the transcode cleaner. Pool size
+   and `refCount` are **not** evidence: a zombie entry held `refCount: 1` on a dead loopback client and
+   pinned a ~200 % CPU respawn loop on 2026-12-01. A stale `lastAccess` is idle no matter what `refCount`
+   says.
+3. **A restart is armed, never immediate.** `requestRestartWhenIdle(reason, armedBy)` records the request
+   and fires only when a 15 s check (`RESTART_CHECK_MS`) finds `active === 0`. The OMP patch path
+   (`cvOmpFinalizeStage`) and the OMP fix path both call it instead of the old 1.5 s `setTimeout`, and their
+   payloads report `restartMode: 'when-idle'`.
+4. **A hold is reported, never hidden.** `GET /api/restart-status` answers `armed`, `reason`, `armedBy`,
+   `heldMs`, `active`, `detail` and `fired`; a hold logs at most once a minute naming the active sessions
+   and how long it has waited (§10, §13, §37.6). `POST /api/restart-when-idle` arms it. Both are gated to
+   the owner — loopback / `OWNER_IPS` only, `403` otherwise (§34).
+5. **No timer overrides a viewer.** There is no "restart anyway after N minutes" path, exactly as §32.5 and
+   §37.5 require. An urgent restart during a live stream is the owner's explicit decision, recorded as such
+   — never an automatic one, and never something an agent decides for a viewer.
+6. **Fires once, and never twice.** The guard marks `fired` before spawning, so a scheduled check and a
+   later call cannot double-restart; a spawn error resets `fired` so a request is not silently lost.
+7. **Verified, not assumed.** `node scripts/idle-restart-probe.mjs` pins it: a live viewer holds, a
+   stale-`lastAccess` zombie does not, an idle box spawns exactly one `pm2 restart cinevault`, a fired
+   request does not spawn again, a fresh transcode holds, and both routes are owner-gated. A change to the
+   guard is done only when that probe passes (§13, §50.1).
+8. **Nothing else moves.** No model, route, provider order, rate, plan or allowance changes (§19.3, §22.4,
+   §26), and nothing is written into Junkalot, PhantomIDE or another project (§16). Both CineVault copies
+   stay byte-identical: the Dell source `/home/ghost/cine-vault-live` and the Lenovo deployed tree
+   `/home/ghost/cine-vault-live-20261129`, verified `c6f6d948caab…` on each.
+
+Verified at adoption, 2026-12-01: guard block added to `server.js` (+4,906 B), `node --check` clean on both
+boxes; `scripts/idle-restart-probe.mjs` **12/12**; both copies sha256
+`c6f6d948caab5d9201c1e79aafbd32544d69da8a657f4bcc284d2973bba26280`; CineVault left **running its pre-patch
+process** (`pm2` online, 210 restarts, `:8081` 200) — the guard, like the boot sweep it complements, **takes
+effect on the next restart**, and this is reported as pending rather than live (§13, §43.5, §50.1).

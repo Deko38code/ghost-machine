@@ -1,0 +1,9 @@
+{
+  "_comment": "Accounts allowed to open HakTerm. The owner email is always allowed. Applied on the next request; no restart needed.",
+  "emails": [
+    "admin@hakster.ai",
+    "dekoneed@gmail.com",
+    "dekoneedo@gmail.com",
+    "kalilinuxneed@gmail.com"
+  ]
+}
