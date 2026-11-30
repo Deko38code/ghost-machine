@@ -1097,3 +1097,30 @@ above this line was rewritten, reordered or removed. Backup before the append:
    token removal and a dropping write; allows an additive write and an unrelated rm).
 5. **Nothing else moves** — no model, route, provider order, rate, plan or allowance (§19.3, §22.4, §26),
    and nothing is written into Junkalot, PhantomIDE or another project (§16).
+
+
+## Section 57 Added — CineVault Restarts Wait For The Last Viewer — Armed, Then Idle (2026-12-01)
+
+_Appended 2026-12-01 at the owner's direction ("make a rule we always restart after active sessions end in
+cinevault"). Nothing above this line was rewritten, reordered or removed. Backups taken and hash-verified
+identical before the append: `CLAUDE.md.bak-20261201T025727Z` (144,028 B, sha256 `a5803075df41…`),
+`AGENTS.md.bak-20261201T025727Z` (93,128 B, sha256 `f3e58ee53568…`)._
+
+`/home/ghost/CLAUDE.md` is now **§1–§57**. §57 is CineVault's version of §37 — never restart while a client
+is active — and it is enforced in code.
+
+1. **Never restart cinevault while a viewer is streaming** — not `pm2 restart`, not the OMP patch/fix
+   restart, not an agent's "apply the staged fix" bounce.
+2. **Active means a segment fetched within 30 s** (`RESTART_IDLE_MS`), read from the `lastAccess` clock the
+   transcode cleaner already trusts. `refCount` and pool size are not evidence — a zombie held `refCount 1`
+   on a dead client and pinned a ~200 % CPU respawn loop on 2026-12-01.
+3. **Restarts are armed, not immediate.** `requestRestartWhenIdle(reason, armedBy)` fires only when a 15 s
+   check finds no active session. The OMP patch and fix paths call it instead of their old 1.5 s
+   `setTimeout` and report `restartMode: 'when-idle'`.
+4. **Holds are reported.** `GET /api/restart-status` (`armed`, `reason`, `armedBy`, `heldMs`, `active`,
+   `fired`) and `POST /api/restart-when-idle`, both loopback/`OWNER_IPS` gated with `403` otherwise (§34).
+   No timer ever overrides a live viewer (§32.5, §37.5).
+5. **Pinned by** `cine-vault-live/scripts/idle-restart-probe.mjs` (12/12 at adoption) and both copies kept
+   byte-identical (`c6f6d948caab…`).
+6. **Nothing else moves** — no model, route, provider order, rate, plan or allowance (§19.3, §22.4, §26),
+   and nothing is written into Junkalot, PhantomIDE or another project (§16).
