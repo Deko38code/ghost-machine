@@ -3,6 +3,8 @@
 set -u
 STAMP=$(date +%Y%m%d-%H%M)
 LOG_TAG="[auto-backup $STAMP]"
+# CLAUDE.md §48 — the one scanner behind every layer that can leak a key.
+SECRET_SCAN=/home/ghost/bin/secret-scan.sh
 git config --global user.email deko38code@users.noreply.github.com
 git config --global user.name Deko38code
 for repo in /home/ghost /home/ghost/cine-vault-live /home/ghost/haksterAi; do
@@ -11,6 +13,31 @@ for repo in /home/ghost /home/ghost/cine-vault-live /home/ghost/haksterAi; do
   git reset -q origin/$(git branch --show-current 2>/dev/null) 2>/dev/null
   git add -A 2>/dev/null
   if ! git diff --cached --quiet 2>/dev/null; then
+    # Secret gate (§48): nothing is committed or pushed unscanned. --staged also
+    # matches the live values in ~/.secrets.env, by value, so an unknown key
+    # format is still caught by shape or by value. rc 0 clean, 1 findings,
+    # 2 usage error: a scanner that cannot run is NOT evidence of a clean tree,
+    # so anything non-zero blocks this repo — the run is logged, never guessed.
+    SCAN_RC=0
+    SCAN_OUT=""
+    if [ -x "$SECRET_SCAN" ]; then
+      SCAN_OUT=$("$SECRET_SCAN" --staged 2>&1) || SCAN_RC=$?
+    else
+      SCAN_RC=127
+    fi
+    if [ "$SCAN_RC" -ne 0 ]; then
+      mkdir -p /home/ghost/backups
+      {
+        echo "=== $LOG_TAG $repo: SECRET GATE blocked (rc=$SCAN_RC) — nothing committed, nothing pushed"
+        printf '%s\n' "$SCAN_OUT" | sed 's/^/    /'
+        echo
+      } >> /home/ghost/backups/secret-scan.log
+      echo "$LOG_TAG $repo: SECRET GATE blocked (rc=$SCAN_RC) — see backups/secret-scan.log"
+      continue
+    fi
+    # Positive evidence that the gate ran: absence of a block must not be the
+    # only signal, or a scanner that silently stopped working looks identical.
+    echo "$LOG_TAG $repo: secret-scan clean"
     git commit -m "auto-backup: live state $STAMP" >/dev/null 2>&1
     echo "$LOG_TAG $repo: committed $(git rev-parse --short HEAD)"
   else
