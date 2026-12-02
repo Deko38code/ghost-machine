@@ -2057,3 +2057,122 @@ boxes; `scripts/idle-restart-probe.mjs` **12/12**; both copies sha256
 `c6f6d948caab5d9201c1e79aafbd32544d69da8a657f4bcc284d2973bba26280`; CineVault left **running its pre-patch
 process** (`pm2` online, 210 restarts, `:8081` 200) — the guard, like the boot sweep it complements, **takes
 effect on the next restart**, and this is reported as pending rather than live (§13, §43.5, §50.1).
+
+---
+
+## 58. Job-Basis Until January 1st, Then All Work Is Included In The $249 (2026-12-02)
+
+_Appended 2026-12-02 at the owner's direction ("add rule all work til jan 1st when pay button activates
+for junkalot to pay phantomide all work is billed on job bassis get it after jan 1st all work is included
+in 249$ junkalot pays"; "phantomide has the invoice maker and junkalot admin has where we add the final
+bill to and records to phantomide admin"). Nothing above this line was rewritten, reordered or removed —
+an appended entry, exactly as §35–§57 were. Backups taken and hash-verified identical before the append:
+`CLAUDE.md.bak-20261201T233400Z` (148,498 B, sha256 `ef677a50…`), `haksterAi/AGENTS.md.bak-20261201T233400Z`
+(95,982 B, sha256 `08208617…`)._
+
+`/home/ghost/CLAUDE.md` is now **§1–§58**. §58 is **"Job-Basis Until January 1st, Then All Work Is
+Included In The $249"**. What it makes binding here:
+
+1. **Until the pay button opens, every job is its own bill.** Until `paymentsStart`
+   (`2027-01-01T08:00:00.000Z`, `payoff-gate.ts` `DEFAULT_TERMS` — there is no
+   `data/hosting-terms.json` on Parrot, so the code default is the live term), work done for Junkalot is
+   billed on a **job basis**: one line per job on that job's invoice. Photo-upload jobs go at the normal
+   $375 rate; hourly work at the owner's $100/hour. The invoice is the job record, so its items and its
+   hours are what the owner confirms — never an invented figure (§10, §13).
+2. **From January 1st the $249 covers all work.** From `2027-01-01T08:00Z` the only charge is the
+   $249/month `PhantomIDE Website & Booking Care` (`MONTHLY_SERVICE.monthlyRate: 249`), and new work on
+   the site is included in it, not billed per job. That rate is the owner's existing plan anchor (§24.9,
+   §26.1) — this rule records *where the line falls*, not a new price.
+3. **The pay button is the gate and it opens at that instant.** Junkalot's admin renders
+   `paymentButtonStart: '2027-01-01T08:00:00.000Z'` and only exposes `quickPayUrl` once
+   `Date.now() >= Date.parse(...)`; before that the button is disabled ("Online payments available
+   beginning January 1, 2027"). Nothing may open it early.
+4. **Two surfaces, one invoice identity.** PhantomIDE owns the invoice maker
+   (`POST /api/admin/invoices` in `phantom-server.js` → Postgres `client_invoices`, branded
+   `invoice-template.html`). Junkalot's admin (`/admin/invoices` + `/api/admin/invoices`) is where the
+   final bill is added and shown, writing the Junkalot-facing ledger `~/.phantom-invoices.json` (mode 600)
+   that PhantomIDE's admin reads back read-only through `GET /api/admin/junkalot-payoff` →
+   `/api/internal/payoff-summary`. A bill carries **one id on both records** — the invoice-maker id
+   (e.g. `INV-JOB1617PICS-20261201`) — so the two can never drift apart.
+5. **The final bill is payoff plus unpaid sent invoices.** Junkalot's admin computes
+   `websiteBuildPayoff.remaining` (the $15,375.99 build incl. the $375.99 photo adjustment, less confirmed
+   payments) plus `balanceDue` (sent, unpaid, non-payoff invoices) plus the $249 monthly service; a `draft`
+   is excluded from both (§10).
+6. **A draft is never owed and never sent.** An invoice is created `draft` and becomes `sent` only on
+   Deke's explicit authorization for that specific invoice — no email, no Stripe checkout, no status
+   change otherwise (§32, §33; the Junkalot Coach rule "Never send an invoice unless Deke authorizes that
+   specific invoice").
+7. **Billing only, never profit, and nothing else moves.** Junkalot receives what it owes; no rate card,
+   meter, margin, cost base or demand index is rendered there (§30, §36, §52). No model, route, provider
+   order, plan or allowance changes (§19.3, §22.4, §26). HaksterAI writes only its own record of the
+   workflow (§16).
+
+Verified read-only at adoption, 2026-12-01T23:24Z–23:34Z: `payoff-gate.ts` `DEFAULT_TERMS` reads
+`paymentsStart: '2027-01-01T08:00:00.000Z'`, `monthlyRate: 249`, `exemptEmails` = the owner; Junkalot
+`/api/admin/invoices` GET gates `paymentButtonStart`/`quickPayUrl` on that same instant and filters
+visible rows to `sentAt || sent|paid|recorded`; `/api/internal/payoff-summary` reads
+`~/.phantom-invoices.json`; PhantomIDE Postgres `client_invoices` holds `INV-JOB1617PICS-20261201`
+($485.00, status `draft`, `stripe_session_id` NULL, created 2026-12-01T23:24:16Z) and the ledger holds the
+same bill as a `draft` — it is therefore **not** in the final bill. Nothing was emailed and no checkout
+was opened.
+
+
+---
+
+## 59. Every Junkalot Session Records The Time It Took, Not Just The Item (2026-12-02)
+
+_Appended 2026-12-02 at the owner's direction ("add rule that when we do work on junkalot all time gets
+recorded that we do for our invoice"). Nothing above this line was rewritten, reordered or removed — an
+appended entry, exactly as §35–§58 were. §59 supplies the half of §20 that was missing: §20 records the
+item, §59 records the time the item took. It adds no new ledger, changes no rate, and does not amend §20.
+Backups taken and hash-verified identical before the append: `CLAUDE.md.bak-20261202T001547Z` (153,071 B,
+sha256 `b63aec40…`); mirror `haksterAi/AGENTS.md.bak-20261202T001547Z` (98,377 B, sha256 `8f4e9981…`)._
+
+`/home/ghost/CLAUDE.md` is now **§1–§59**. §59 is **"Every Junkalot Session Records The Time It Took, Not
+Just The Item"**. What it makes binding here:
+
+1. **Time is part of the record.** Every session that does work on junkalot.co writes, before it reports
+   finished, how long the work took — in whole minutes — on the same ledger line as the item (§20.1). An
+   item with no time is half a record and is not a finished session. This covers fixes, add-ons, content
+   changes, layout work, verification passes and owner-directed reorders alike: "all time we do".
+
+2. **Measured, never estimated.** Minutes come from stamps the machine already holds: the session's first
+   verified action, the build marker / `builtAt` / `lastApply` in `data/build-notes.json` and
+   `/api/version`, git commit times, and the closing check. The row carries a `timeBasis` naming the two
+   stamps it measured between, so the figure can be audited later. If no honest window exists, the minutes
+   are left off and the line says the time was not measured — never filled with a guess (§10, §13, §50.1).
+   A number invented to make the ledger look complete is a fumble, not a record.
+
+3. **Where it lives.** `data/invoice-worklog.jsonl` rows carry `minutes` (whole minutes) and `timeBasis`
+   beside the existing `date` / `time_utc` / `project` / `kind` / `title` / `builds` / `verified`. The
+   readable `data/invoice-worklog-<YYYY-MM-DD>.md` carries the same figure with its basis. Both are
+   append-only; a correction is a new line naming what it corrects (§20.5).
+
+4. **The admin reads recorded time.** `/api/admin/worklog` sums `minutes` into `loggedMinutes` for the last
+   24 h and per day. `spanMinutes` stays exactly as it was, for older rows that carry no time. A day is
+   never presented as "time worked" from the span between the first and last item.
+
+5. **Rates stay the owner's.** Time is recorded; money is not invented. Before `2027-01-01T08:00Z` the
+   hourly basis is the owner's $100/hour (§58.1), so minutes are what an invoice line may be built from —
+   but no rate, total, markup or amount owed is written into the ledger (§19.4, §20.4, §24).
+
+6. **Only Junkalot work in Junkalot's ledger.** A HaksterAI, PhantomIDE or rulebook session's own time is
+   never written into Junkalot's ledger (§16, §20.6), and no Junkalot time is written into another
+   project's ledger or database. One project's hours never appear in another's books.
+
+7. **Verified before finished.** A session is finished only when its ledger line exists, carries a build id
+   that actually answered on `:5006`, and its minutes carry a basis (§13, §20.3). A build that did not
+   answer is not live, and its line says so.
+
+Verified at adoption, 2026-12-02T00:13Z–00:16Z: the ledger held **147 rows and 0 recorded minutes** —
+measured by summing `minutes` across every existing line, which is exactly the gap this section closes; the
+read path was extended additively in `src/app/api/admin/worklog/route.ts` (backup
+`route.ts.bak-20261202T001322Z`, sha256 `80bf84a7…`), deployed through the widget as build
+`d36C1OTqEBtPRRAMzAhQ4` and answering `/api/version` on both `127.0.0.1:5006` and `https://junkalot.co`
+(`update.phase=done`, `pending=null`), with `loggedMinutes` present in the served chunk; `/api/admin/worklog`
+still answers **403** anonymously (§34); the arithmetic was exercised against the live ledger (a row
+carrying `minutes: 7` raises the total to 7, `"12"` coerces to 12, a non-numeric value and a missing field
+both yield 0); and the first line under this rule records **2 minutes** with basis
+`2026-12-02T00:13:14Z → 2026-12-02T00:15:09Z`. Ledger now 148 rows, file `invoice-worklog-2026-12-02.md`
+created. No model, route, provider order, rate, plan or allowance moved (§19.3, §22.4, §26); nothing was
+written into PhantomIDE or HaksterAI (§16).
