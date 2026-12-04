@@ -2176,3 +2176,48 @@ both yield 0); and the first line under this rule records **2 minutes** with bas
 `2026-12-02T00:13:14Z → 2026-12-02T00:15:09Z`. Ledger now 148 rows, file `invoice-worklog-2026-12-02.md`
 created. No model, route, provider order, rate, plan or allowance moved (§19.3, §22.4, §26); nothing was
 written into PhantomIDE or HaksterAI (§16).
+
+
+---
+
+## 60. Every Session Records Its Work For Invoicing, And Nothing Is Reported Before It Is Checked (2026-12-05)
+
+_Appended 2026-12-05 at the owner's direction ("make sure your recording all this for invoices etc after
+we are done always add a rule"; "always check errors syntax etc"). Nothing above this line was rewritten,
+reordered or removed — an appended entry, exactly as §35–§59 were. Backups taken and hash-verified
+identical before the append: `CLAUDE.md.bak-20261204T175634Z` (157692 B, sha256 `45f3e57512b1…`),
+`haksterAi/AGENTS.md.bak-20261204T175634Z` (101184 B, sha256 `749f20957920…`)._
+
+`/home/ghost/CLAUDE.md` is now **§1–§60**. §60 is **"Every Session Records Its Work For Invoicing, And
+Nothing Is Reported Before It Is Checked"**. It completes §20 (the item) and §59 (the time) and extends
+them to every billed project, and it makes the pre-report check a standing requirement.
+
+1. **Recording is part of finishing.** Every session that does work writes the item and its measured
+   minutes to that project's invoice record **before** it reports finished. A session that has done the
+   work but left the record unwritten is not finished (§20.1, §59.1, §47.1).
+
+2. **One record per project, never crossed.** Junkalot work → `data/invoice-worklog.jsonl` plus the
+   dated `.md` (§20, §59). PhantomIDE client work → PhantomIDE's invoice maker and the
+   `~/.phantom-invoices.json` ledger (§58). HaksterAI's own work → HaksterAI's own record. No project's
+   item, hour or figure is written into another project's books (§16).
+
+3. **Measured minutes, never estimated.** Minutes come from stamps the machine already holds and each
+   row carries the `timeBasis` naming the two stamps measured between; no honest window means the minutes
+   are omitted and said to be unmeasured (§59.2, §10, §13).
+
+4. **Rates stay the owner's.** The ledger records work done, never a price, total or markup; applying an
+   item to a bill is the owner's decision (§19.4, §20.4, §24).
+
+5. **Check before you claim.** Every change is checked with the narrowest tool that proves *that* change —
+   `node --check` / `bash -n` for a script, `tsc --noEmit` or an inline-script parse for a page, a probe
+   for behaviour, the served surface for a deploy — and the reading is shown. A check that did not run is
+   reported as unrun, never implied (§13, §47.3, §50.1). Errors and syntax are checked on every change,
+   not only when something looks wrong.
+
+6. **The box's memory is part of production.** On Parrot, `/tmp` is RAM-backed (tmpfs): installs, caches
+   and build temp go to the work SSD (`/mnt/parrot-work-ssd`) instead of filling RAM, and anything a
+   verification run leaves in `/tmp` is cleaned once it is proven orphaned (no process holding it). No
+   mount, service or owner dotfile is changed to do it (§0, §2.6, §2.9).
+
+7. **Applies to every project, agent and session we serve** (§16), and moves no model, route, provider
+   order, rate, plan or allowance (§19.3, §22.4, §26). It is a standard of work, not a feature.
