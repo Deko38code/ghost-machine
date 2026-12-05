@@ -1,0 +1,6 @@
+{
+  "name": "haksterai-agents",
+  "version": "1.0.0",
+  "description": "HaksterAI's own agents for Muse Code, running our locked model configuration",
+  "agents": "./agents"
+}
