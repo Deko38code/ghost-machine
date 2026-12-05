@@ -2221,3 +2221,177 @@ them to every billed project, and it makes the pre-report check a standing requi
 
 7. **Applies to every project, agent and session we serve** (§16), and moves no model, route, provider
    order, rate, plan or allowance (§19.3, §22.4, §26). It is a standard of work, not a feature.
+
+---
+
+## 61. Work Done Before January 1st Joins The Payoff Balance, And The Months Follow It (2026-12-05)
+
+_Appended 2026-12-05 at the owner's direction ("so any work we do before jan 1st gets added to payoff
+balance and months confirm add rule"). Nothing above this line was rewritten, reordered or removed — an
+appended entry, exactly as §35–§60 were. It amends §58's job basis for pre-cutoff work and leaves §58's
+monthly plan from January 1, 2027 standing. Backups taken and hash-verified identical before the append:
+`CLAUDE.md.bak-20261204T205038Z` and `haksterAi/AGENTS.md.bak-20261204T205038Z`._
+
+`/home/ghost/CLAUDE.md` is now **§1–§61**. §61 is **"Work Done Before January 1st Joins The Payoff Balance,
+And The Months Follow It"**. What it makes binding here:
+
+1. **One cutoff, and it is a literal.** `PAYOFF_WORK_CUTOFF = '2027-01-01'` in Junkalot's admin invoice
+   route (`src/app/api/admin/invoices/route.ts`) and in the internal payoff summary
+   (`src/app/api/internal/payoff-summary/route.ts`). Every job and work record dated before it is added to
+   the payoff balance instead of remaining a separate job bill.
+2. **Work paid to date stays $2,000.00.** `OWNER_CONFIRMED_PAID_WORK = 2000` and
+   `totalPaid = max(2000, marked paid)`. The client-facing figure is fixed by those two literals, so folding
+   work into the payoff never inflates what she is told she has paid.
+3. **The balance is build payoff plus pre-cutoff work, and the months follow that balance.**
+   `payoffBalance = max(0, build payoff remaining − monthly credited) + workAddedToPayoff`;
+   `months = ceil(payoffBalance / 249)`; the count and the finish month are stated from that balance on both
+   surfaces and the payment months are **confirmed** from it, never carried over from the older figure.
+4. **Drafts never enter it, and nothing is counted twice.** Only `sent` and `recorded` rows join; a draft is
+   not owed (§58.6) and stays out. Work already paid was deducted from the build payoff, so a paid row is
+   never folded in again, and a row belonging to another client never enters it — the client match is the
+   same `belongs()` test the summary already uses (§16).
+5. **Job basis is superseded for pre-cutoff work.** Before this rule, an open job stayed its own invoice
+   (§58.1). Now it moves onto the payoff balance — the pay button gate (§58.3) and the $249 monthly
+   service from `2027-01-01T08:00:00.000Z` (§58.2) are unchanged, and the monthly rate and plan anchor
+   (§24.9, §26.1) are untouched.
+6. **The owner sees the fold, the client sees her balance.** The admin shows the split — build payoff
+   remaining + work done before January 1, 2027 = the payoff balance — plus the confirmed payment count. The
+   client view shows her own plan, balance and months and nothing of ours: no rate card, meter, margin, cost
+   base or demand index (§30, §36, §52).
+7. **Verified, by the served route not the source file.** A change here is done only when the live
+   `/api/internal/payoff-summary` (bridge key, in-process) reports the expected `workAddedToPayoff`,
+   `payoffBalance`, `totalPaymentMonths` and `estimatedPayoffMonth`, the build is live on its own port and
+   the public door, and an anonymous request is still refused `403` (§13, §33.1, §47.3, §50.1).
+8. **Billing only, and nothing else moves.** No model, route, provider order, rate, plan or allowance
+   changes (§19.3, §22.4, §26); Junkalot's ledger holds only what she owes, and nothing of ours is written
+   into her admin (§16, §30, §36, §52).
+
+Verified at adoption, 2026-12-05: live build `mQVTQWuZ7XUQZ9rOKutX7` on `127.0.0.1:5006` and
+`https://junkalot.co` (`update.phase=done`), the authorised `/api/internal/payoff-summary` reporting
+`workAddedToPayoff 2295`, `payoffBalance 15421.99` (13,126.99 + 2,295.00), `totalPaymentMonths 62`,
+`estimatedPayoffMonth "February 2032"`, and the same endpoint answering `403` anonymously. The fold is
+the sent-and-unpaid $375 photos job, $485 recorded, $60 recorded and the $1,375 October ads records; the
+$375.99 photo maintenance draft is already inside the $15,375.99 build total and stays out. No client was
+active at any build or hand-off (`scripts/client-activity.mjs`, 2026-12-04T20:48:06Z and 20:50:23Z).
+
+---
+
+## 62. The Booking Flow Is Frozen — We Fix It, We Never Change It (2026-12-05)
+
+_Appended 2026-12-05 at the owner's direction ("add rule to never change booking flow cause client had 1st
+booking other day we only improve fix never change"). Nothing above this line was rewritten, reordered or
+removed — an appended entry, exactly as §35–§61 were. Backups taken and hash-verified identical before the
+append: `/home/ghost/CLAUDE.md.bak-20261204T220620Z` (165,049 B, sha256 `728afcf3…`),
+`/home/ghost/haksterAi/AGENTS.md.bak-20261204T220620Z` (105,824 B, sha256 `8f115a16…`),
+`/home/ghost/AGENTS.md.bak-20261204T220620Z` (95,097 B, sha256 `1670b9b6…`)._
+
+`/home/ghost/CLAUDE.md` is now **§1–§62**. §62 is **"The Booking Flow Is Frozen — We Fix It, We Never
+Change It"**. Her first real booking came through this flow on 2026-12-04, so from that moment it is a
+contract with a paying client, not a draft form.
+
+1. **The flow itself does not change.** The booking form's fields, labels, required/optional rules, the
+   service/pricing estimate, the post-booking survey questions, the confirmation the customer sees, and the
+   order submit → save → alert → estimate → confirmation stay exactly as they are on the live build. No
+   field is added, renamed, reordered or made required; no endpoint, payload or response shape changes; no
+   redirect or confirmation copy changes.
+
+2. **Fix and improve around it, additively.** A defect is fixed in place, and work that makes the flow more
+   reliable or more useful is added beside it — a preserved transcript copy, logging, an admin view, a
+   retry, a performance or error-handling fix — provided the customer does exactly what she did before and
+   the row that is written keeps the same shape.
+
+3. **The copy is never a second source of truth.** A transcript, backup or log is an append-only side
+   record. The database row is still written first and is still the working copy; the flow must succeed
+   even when the copy fails — the write sits in a `try/catch` and never returns an error to the customer or
+   changes the response.
+
+4. **A real change is the owner's decision, named.** If a fix genuinely cannot be made without changing
+   what the customer does or what is stored, stop and report the exact field, step or contract that would
+   change and why, and wait for the owner to authorise that specific change. "It would be cleaner", "it is
+   only a small reorder" and "it saves a step" are not authorisation (§15, §49.1).
+
+5. **Verify the shape is unchanged, not just the diff.** Any change touching the booking path is checked on
+   the served build: the form's fields and required flags render identically, `POST /api/booking` accepts
+   the same payload and answers the same shape, the survey questions are the same, and the confirmation
+   step is the same. Measured on the real surface, not read off a diff (§13, §50.1).
+
+6. **Every booking and every survey answer leaves a readable copy.** `insertBooking` — the one choke point
+   both website and contact-form bookings pass — writes `data/transcripts/booking-<id>.md` and appends
+   `data/transcripts/submissions.jsonl`; the alert outcome, the AI estimate and every status change join
+   that booking's timeline; a survey answer joins the same file, and a second answer the one-per-booking
+   rule does not record is kept too (marked as the second). The owner's admin serves it as plain text behind
+   the existing owner check. `data/transcripts/` is gitignored, the directory is 0700 and the files 0600, so
+   no customer PII reaches git, a build artifact or the public site (§9, §23, §31).
+
+7. **Applies to every client site we serve** that has a booking or intake flow (§16): a new client's flow
+   is frozen the moment it takes a real booking. Nothing here moves a model, route, provider order, rate,
+   plan or allowance (§19.3, §22.4, §26).
+
+Verified at adoption, 2026-12-05: `scripts/transcript-probe.mjs` **11/11**; `/api/bookings?view=transcript`
+answers **403** anonymously (the owner check runs before the transcript branch); the change is purely
+additive — commit `c92cae6` adds one `try/catch` after the alert, one after the booking notice, hooks in
+`updateBookingStatus` / `updateBookingEstimate`, a survey-side copy, the transcript route and two admin
+links — no field, validation rule, payload or confirmation changed; all **22** existing bookings were
+backfilled through the app's own module (`readBookingTranscript`), **22/22** readable, **22** events logged,
+files 0600. The transcript build `JZnD9MgLhd-F8XmC_3i5z` is staged and verified and held by the client guard
+(`susanschlamp53@gmail.com`, last seen 2026-12-04T21:07:18Z) — it applies itself in the first quiet window
+and is reported as held until it does (§32, §33, §37).
+
+---
+
+## 63. A Queued Build Clears The Gate — The Widget Never Stays Open On Queueing (2026-12-05)
+
+_Appended 2026-12-05 at the owner's direction ("need to apply update to junkalot so widget closes";
+"always make sure it clears gate so wont stay open on quieng"). Nothing above this line was rewritten,
+reordered or removed — an appended entry, exactly as §35–§62 were._
+
+`/home/ghost/CLAUDE.md` is now **§1–§63**. §63 is **"A Queued Build Clears The Gate — The Widget Never
+Stays Open On Queueing"**. It is §33 applied to the update widget: a hold is reported as a hold, and a
+hold is never dressed up as a handoff in progress.
+
+**Why: the widget read a record, not a handoff.** On 2026-12-04 Junkalot's update applet stayed open on a
+build that was only queued. Two defects combined. First, `readUpdateState()` treated any
+`data/apply-update.json` entry for the pending build as a handoff that had run, including a cancelled
+attempt (`attempts: 0`) and one left behind by a held apply, so the applet sat at `answering` 85 % for as
+long as the hold lasted. Second, the **live** admin route (`/api/admin/apply-update`) recorded the attempt
+*before* its client gate, so every poll from an open admin tab that was correctly held left a record on
+disk with no handoff behind it — and burned the three-attempt budget that the guard needs to apply the
+queue at all.
+
+1. **A held apply consumes no attempt.** The client gate runs before the attempt is written on both apply
+   paths (§32.3, §33.5). A record on disk therefore means an attempt that was meant to hand off, never a
+   poll that was refused.
+
+2. **`attempts: 0` is a cancellation, not a handoff.** A cancelled attempt reads as the truthful hold
+   (`ready`), never as `handoff` or `answering`.
+
+3. **A handoff older than the handoff window is not in flight.** A real handoff exits within a second and
+   systemd boots the process on the new distDir, so that build stops being pending almost immediately.
+   Anything that has sat longer than `HANDOFF_WINDOW_MS` (90 s) is reported as `ready` — "queued; its last
+   handoff attempt did not land and it applies in the next quiet window" — never as `answering`.
+
+4. **`answering` is not a resting state.** A build is `ready` (queued), `handoff` (≤ 90 s, genuinely in
+   flight), or `done` (the served build is the build that was pushed). No other build state may hold the
+   applet open. A percentage is a stage, never a timer (§10).
+
+5. **Verified by record state, not by eye.** The reader is proven against five fabricated record states in
+   an isolated tree (no record, `attempts: 0`, fresh attempt, 200 s, 20 min) and only the fresh one may
+   read `handoff`. The reading is taken from the compiled module, on the same source that was staged
+   (§13, §50.1).
+
+6. **The gate itself is measured.** `activeClients()` is exercised against the live session log before any
+   claim about who is active; the server process's own `cwd` is confirmed with `/proc/<pid>/cwd`, because a
+   gate that reads the wrong file is worse than no gate.
+
+7. **Nothing else moves, and nothing is restarted.** No model, route, provider order, rate, plan or
+   allowance changes (§19.3, §22.4, §26); the client's server is not bounced for a display fix (§37), and
+   the queue lands by itself in the first quiet window (§32, §33).
+
+Verified at adoption, 2026-12-04T22:33Z: the reader returned `ready 10` for no record, `ready 10` for
+`attempts: 0`, `handoff 30` for a 10 s attempt, `ready 10` for 200 s and `ready 10` for 20 min — no case
+can display `answering`; `npx tsc --noEmit` exit 0; three builds staged through the widget today, the newest
+`N9D9TlGV9kFmCEb_F_B4W` (dir `.next-junkalot-queue-clears-gate-20261204T223033Z`) carrying both the route
+gate-before-write and this reader; live `/api/version` read `ready 10` with that build queued and stayed
+there through a 40 s re-check; the guarded handoff is unchanged (pid 656675, systemd `junkalot.service`, up
+since 21:04:54Z; her 2 h idle window from 21:07:18Z ends 23:07:18Z). Commit `34374ba` on Parrot
+(`Deko38code/junkalot`, not pushed).
