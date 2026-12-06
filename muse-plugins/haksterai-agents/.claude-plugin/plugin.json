@@ -1,6 +1,9 @@
 {
   "name": "haksterai-agents",
-  "version": "1.0.0",
-  "description": "HaksterAI's own agents for Muse Code, running our locked model configuration",
-  "agents": "./agents"
+  "version": "1.1.0",
+  "description": "HaksterAI's own agents for Muse Code: deepseek (HaksterAI on the locked lane) and buffy (Freebuff's Muse Spark 1.2 coding agent), with the machine topology and memory-bank skills",
+  "agents": "./agents",
+  "skills": [
+    "./skills"
+  ]
 }

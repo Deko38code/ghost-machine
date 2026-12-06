@@ -16,3 +16,9 @@
   brain: HakTerm
   cwd:   /home/ghost/hakterm-users/1234/workspace
 
+
+  hakterm web terminal
+  http://127.0.0.1:8171
+  brain: HakTerm
+  cwd:   /home/ghost/hakterm-users/1234/workspace
+

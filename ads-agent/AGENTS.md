@@ -29,15 +29,36 @@ node ~/ads-agent/ads.mjs activate <objectId> --confirm
 Exit code 0 means the server said ok; anything else is a refusal or a failure —
 read the JSON body and report it as it is.
 
-### Why not the MCP tools
+### The tool surfaces — all four are wired
 
-The `meta-ads` MCP server is registered and its tools appear in the session
-catalog as `mcp__meta_ads.<tool>`. Muse's MCP tool ids contain a dot, and the
-relay's function-calling path mangles them: the model can only emit the bare
-name (`meta_agent_health`), which the session rejects as `unknown_tool`. That is
-a transport limitation, not a missing capability — so use the CLI above. If a
-future Muse build returns the id verbatim, the MCP tools work too; same routes,
-same gates.
+Verified working on this box 2026-12-07. Use them; the CLI is the deterministic
+fallback when a path is down, not the default.
+
+**MCP tools — work.** The servers arrive as namespaced groups
+(`mcp__meta_ads`, `mcp__hakster`, `mcp__filesystem`, `mcp__memory`,
+`mcp__phantom`, `mcp__sequential_thinking`) plus `muse`. On our relay the model
+answers with the BARE member name (`meta_agent_health`), which Muse refuses as
+`unknown tool`; `muse-endpoint-proxy.cjs` therefore qualifies MCP members on
+the way back — `meta_agent_health` becomes `mcp__meta_ads.meta_agent_health`
+before Muse sees it. Both forms work now, and a four-tool run on 2026-12-07
+called the ads health tool (its own JSON: `platforms: 12`,
+`configured: ["telegram"]`, `runs: 147`) and the filesystem group in the same
+session. If a call still comes back `unknown tool`, use the CLI line below once
+and report it — do not retry the same name.
+
+**Shell — works** when the run carries `--sandbox-network enabled`
+(`muse-post.sh` and `muse-ads` both set it).
+
+**Web — works** when the run is pointed at the local endpoint proxy and web tools
+are switched on: `MUSE_ENABLE_WEB_TOOLS=1`, `MUSE_WEB_SEARCH_MODE=client`, and
+`-c endpoint_transport.base_url=...` aimed at `muse-endpoint-proxy.cjs`, which
+answers `/muse-code/search` with real DuckDuckGo results. Without that route the
+relay 404s every search. `muse-post.sh` and `muse-ads` set all of it; a bare
+`muse` run does not. `web_fetch` works either way.
+
+**CLI — exact answers and the fallback.** The commands above call the same
+owner-gated routes deterministically; use one when a tool path fails or when you
+need the literal JSON.
 
 ## Rules (non-negotiable)
 
@@ -67,7 +88,18 @@ same gates.
 
 ## Housekeeping
 
-- Workspace: `~/ads-agent`. Run `muse` from this directory so these rules load.
+- Workspace: `~/ads-agent`. Run **`~/ads-agent/muse-ads`** from this directory —
+  it starts the endpoint proxy if it is down, switches web tools on and keeps the
+  locked provider/model/relay — then pass normal Muse arguments
+  (`muse-ads exec "..."`, or bare for the TUI). Plain `muse` still works but has
+  no web search.
+- `muse-endpoint-proxy.cjs` is a byte-identical copy of
+  `haksterAi/scripts/muse-endpoint-proxy.cjs`; change it there and copy, so the
+  two never drift. It listens on `127.0.0.1:11501` and forwards `/v1/*` to the
+  relay untouched (locked model, no route change); the only edit it makes is
+  qualifying MCP member names in a tool call. `MUSE_PROXY_DEBUG=1` logs the
+  declared tool groups and every tool call to `logs/muse-proxy.log`;
+  `MUSE_PROXY_QUALIFY=off` disables the name repair, `=dunder` uses `ns__tool`.
 - The server is `http://127.0.0.1:3579` on this box (router) with the owner key
   from `~/.hakster/config.json`; both the CLI and the MCP bridge read them at
   runtime.
