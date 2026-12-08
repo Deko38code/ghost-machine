@@ -26,7 +26,7 @@ proxy_up() { curl -sf -m 2 -o /dev/null "http://127.0.0.1:$PROXY_PORT/muse-code/
 if ! proxy_up; then
   MUSE_PROXY_PORT=$PROXY_PORT MUSE_PROXY_UPSTREAM_HOST=$RELAY_HOST \
     setsid nohup "$NODE" /home/ghost/ads-agent/muse-endpoint-proxy.cjs \
-    >> /home/ghost/ads-agent/logs/muse-proxy.log 2>&1 < /dev/null &
+    >> /home/ghost/ads-agent/logs/muse-proxy.log 2>&1 < /dev/null 3>&- &
   for _ in 1 2 3 4 5 6 7 8 9 10; do sleep 0.3; proxy_up && break; done
 fi
 
