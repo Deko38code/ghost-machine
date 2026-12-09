@@ -241,3 +241,11 @@ phantom_TBD/
 /.venvsource/
 /websockets/
 /install/
+
+# Garbage sweep — 2026-12-09. Untracked, NOT deleted; every file below is still on disk.
+# Jailbreak payload binaries (12 MB) — owner tools, not repo content. Re-downloadable.
+/iphone6s-tools/
+# npm content cache — 184 index files rewritten on every install; fully rebuildable.
+/.npm/_cacache/
+# Personal address book — PII in a PUBLIC repo. Kept on disk, never committed again.
+/.local/share/evolution/addressbook/system/contacts.db
