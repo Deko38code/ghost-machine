@@ -1,92 +1,112 @@
 {
   "updates": {
-    "chromium": {
-      "type": "security",
-      "since": "2026.11.26",
-      "days": 2
-    },
     "firefox": {
       "type": "security",
       "since": "2026.11.26",
+      "days": 4
+    },
+    "libsndfile": {
+      "type": "security",
+      "since": "2026.12.08",
       "days": 2
     },
-    "libxrender": {
-      "type": "security",
-      "since": "2026.11.26",
+    "Exit@claudiux": {
+      "type": "cinnamon",
+      "since": "2026.12.08",
       "days": 2
     },
-    "thunderbird": {
-      "type": "security",
-      "since": "2026.11.26",
+    "SpiceSpy@claudiux": {
+      "type": "cinnamon",
+      "since": "2026.12.08",
       "days": 2
-    },
-    "alsa-lib": {
-      "type": "security",
-      "since": "2026.11.30",
-      "days": 1
-    },
-    "apache2": {
-      "type": "security",
-      "since": "2026.11.30",
-      "days": 1
-    },
-    "binutils": {
-      "type": "security",
-      "since": "2026.11.30",
-      "days": 1
-    },
-    "elfutils": {
-      "type": "security",
-      "since": "2026.11.30",
-      "days": 1
     },
     "expat": {
       "type": "security",
-      "since": "2026.11.30",
+      "since": "2026.12.09",
       "days": 1
     },
-    "krb5": {
+    "harfbuzz": {
       "type": "security",
-      "since": "2026.11.30",
+      "since": "2026.12.09",
       "days": 1
     },
-    "libpcap": {
+    "openjpeg2": {
       "type": "security",
-      "since": "2026.11.30",
+      "since": "2026.12.09",
       "days": 1
     },
-    "libxi": {
-      "type": "security",
-      "since": "2026.11.30",
+    "app.zen_browser.zen": {
+      "type": "flatpak",
+      "since": "2026.12.09",
       "days": 1
     },
-    "network-manager": {
-      "type": "security",
-      "since": "2026.11.30",
+    "com.viber.Viber": {
+      "type": "flatpak",
+      "since": "2026.12.09",
       "days": 1
     },
-    "pyjwt": {
-      "type": "security",
-      "since": "2026.11.30",
+    "one.ablaze.floorp": {
+      "type": "flatpak",
+      "since": "2026.12.09",
       "days": 1
     },
-    "speex": {
-      "type": "security",
-      "since": "2026.11.30",
+    "org.freedesktop.Platform": {
+      "type": "flatpak",
+      "since": "2026.12.09",
       "days": 1
     },
-    "sqlite3": {
-      "type": "package",
-      "since": "2026.11.30",
+    "org.gnome.Platform": {
+      "type": "flatpak",
+      "since": "2026.12.09",
       "days": 1
     },
-    "tiff": {
-      "type": "security",
-      "since": "2026.11.30",
+    "org.gtk.Gtk3theme.Breeze": {
+      "type": "flatpak",
+      "since": "2026.12.09",
+      "days": 1
+    },
+    "org.telegram.desktop": {
+      "type": "flatpak",
+      "since": "2026.12.09",
+      "days": 1
+    },
+    "CinnVIIStarkMenu@NikoKrause": {
+      "type": "cinnamon",
+      "since": "2026.12.09",
+      "days": 1
+    },
+    "Cinnamenu@json": {
+      "type": "cinnamon",
+      "since": "2026.12.09",
+      "days": 1
+    },
+    "Sensors@claudiux": {
+      "type": "cinnamon",
+      "since": "2026.12.09",
+      "days": 1
+    },
+    "c-eyes@anaximeno": {
+      "type": "cinnamon",
+      "since": "2026.12.09",
+      "days": 1
+    },
+    "gmail@lauritsriple": {
+      "type": "cinnamon",
+      "since": "2026.12.09",
+      "days": 1
+    },
+    "multicore-sys-monitor@ccadeptic23": {
+      "type": "cinnamon",
+      "since": "2026.12.09",
+      "days": 1
+    },
+    "sound150@claudiux": {
+      "type": "cinnamon",
+      "since": "2026.12.09",
       "days": 1
     }
   },
   "version": 1,
-  "checked": "2026.11.30",
+  "checked": "2026.12.09",
   "notified": "2026.10.06"
 }
