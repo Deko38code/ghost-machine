@@ -232,3 +232,12 @@ phantom_TBD/
 /PHANTOM-COMMANDS-SKILLS.md
 /PHANTOM-COMPLETE-SETUP.md
 /PHANTOM-MONITOR.md
+
+# Top-level Python virtualenv trees — installed packages, not source.
+# `git add -A` swept 2,076 files from these into the index on 2026-12-07 and the
+# home backup could not commit. Anchored to the repo root so a real dir named
+# "install" or "websockets" elsewhere is still tracked.
+/.venv/
+/.venvsource/
+/websockets/
+/install/
