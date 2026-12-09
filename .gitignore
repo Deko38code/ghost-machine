@@ -249,3 +249,14 @@ phantom_TBD/
 /.npm/_cacache/
 # Personal address book — PII in a PUBLIC repo. Kept on disk, never committed again.
 /.local/share/evolution/addressbook/system/contacts.db
+
+# History scrub — 2026-12-09 (§67). Removed from history AND ignored so the daily
+# `git add -A` backup can never re-track them. Every file stays on disk.
+/.local/share/evolution/
+/.phantom-owner-token
+/tmp-verify/
+/tmp-ssd-stage-*/
+/.kiro-sessions/
+/codex-cluster/secret
+/masterguard/support-bridge-staging/
+/mint-backup/
