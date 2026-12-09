@@ -1586,3 +1586,67 @@ Verified at adoption, 2026-12-09T03:23Z: both files backed up and hash-verified 
 org.cinnamon.settings-daemon.plugins.power lid-close-ac-action` reads `nothing` and `lid-close-battery-action`
 reads `nothing`; `uptime` reads up 9 days with no suspend — the three layers whose disagreement produced this
 rule.
+
+---
+
+## 67. Nothing Private Ever Reaches A Public Repo — Side Work Stays Out (2026-12-09)
+
+_Appended 2026-12-09 at the owner's direction ("that what i meant the public exposure add a rule to never
+expose stuuf we do like that to public repo's was side work"). Nothing above this line was rewritten,
+reordered or removed — an appended entry, exactly as §35–§66 were. Backups taken and hash-verified
+identical before the append: `CLAUDE.md.bak-20261209T040552Z` (188,388 B), `AGENTS.md.bak-20261209T040552Z` (128,846 B),
+`haksterAi/AGENTS.md.bak-20261209T040552Z` (129,163 B)._
+
+`/home/ghost/CLAUDE.md` is now **§1–§67**. §67 is **"Nothing Private Ever Reaches A Public Repo — Side Work
+Stays Out"**. It exists because the home-directory repo `/home/ghost` (`Deko38code/ghost-machine`) is
+**public** — measured 2026-12-09: `api.github.com/repos/Deko38code/ghost-machine` answers `"private": false`,
+`"visibility": "public"` — and it is also the auto-backup target, so its `git add -A` sweep carries whatever
+sits under `/home/ghost` straight into a public push. An Evolution address book
+(`.local/share/evolution/addressbook/system/contacts.db`) rode in **7 commits** of that public history
+(`2a265f82` … `401f5bee`), alongside 12 MB of iPhone-jailbreak binaries. All three were untracked on
+2026-12-09 (§49 allowed index-only `git rm --cached`, files kept on disk), but the history is public and
+stays public until the owner decides otherwise.
+
+1. **Know the destination before you push.** A repository is treated as public unless its visibility has
+   been read from the API in this session (`"private": false` / `"visibility": "public"`). "It is my own
+   repo" is not a visibility reading (§66.2–§66.4: source, effective value, observed behaviour).
+
+2. **A home-directory repo is a side-work trap.** `/home/ghost` backs up the whole home tree, so anything
+   that lands there — a downloaded address book, a chat or mail store, photos, client documents, portal
+   credentials, third-party binaries, a `.venv`, a cache — is one `git add -A` from a public push. The
+   auto-backup's own `git reset` + `git add -A` owns the index, so there is no "I left it unstaged" defence
+   in that repo; the only durable defence is an **ignore rule** plus a pre-push read.
+
+3. **Personal and client data never enter a public repo.** That covers address books and contact databases,
+   chat/mail/media stores, photos and documents, customer or client records, portal MACs and playlist
+   credentials, keys and tokens (§9, §23, §31), and any third-party binary or vendor tree that is not our
+   own source. It is untracked from the index **and** ignored by an anchored rule, and the ignore rule is
+   verified to actually match (`git check-ignore -v` plus a `git add -An` dry run that stages none of it) —
+   never assumed from the pattern (§13, §50.1).
+
+4. **History is permanent; untracking is not removal.** Removing a file from the tip stops future commits
+   and nothing else — the blob stays in every earlier commit, on GitHub, for as long as the repo exists. A
+   fact or file that reached a public commit is **exposed**: the only removal is a history rewrite plus a
+   force-push, which is a §49.2 destructive-git operation the owner must name exactly. Reporting the
+   exposure honestly outranks the tidier story of "I removed it" (§13, §47.2, §50.4).
+
+5. **Verify by pattern, never by eye.** Before any push to a public repo, the staged set is checked for
+   personal-data paths, binary blobs and key shapes — `git ls-files` for what is tracked, `git diff
+   --cached --stat` for what is about to go, and `~/bin/secret-scan.sh --staged` for key material (§48).
+   A clean scan is the floor, not the whole check: the scanner catches keys, not a contacts database.
+
+6. **Applies to every public repo we push to** (§16) — this home repo, `ghost-machine`, and any project
+   whose GitHub repo is public. A private repo still follows §9 and §31; a public one adds this section.
+
+7. **Nothing else moves.** No model, route, provider order, rate, plan or allowance changes (§19.3, §22.4,
+   §26); no service, process, mount or config is changed to apply it. It is a rule about what may enter a
+   public repository, and nothing more.
+
+Verified at adoption, 2026-12-09: `api.github.com/repos/Deko38code/ghost-machine` → `"private": false`,
+`"visibility": "public"`; `git log --all -- '.local/share/evolution/addressbook/system/contacts.db'` lists
+**7** commits and `git ls-files | grep -cE 'contacts\.db|iphone6s-tools|_cacache'` now returns **0**;
+`/.local/share/evolution/addressbook/system/contacts.db`, `/iphone6s-tools/` and `/.npm/_cacache/` are
+present in `.gitignore` (lines 239–251, anchored) and `git check-ignore -v` matches all three; the three
+rulebook files were backed up and hash-verified identical (`sha256sum` returned 2 identical hashes per pair,
+byte counts unchanged at 188,388 B / 128,846 B / 129,163 B) before this append. The public history exposure
+itself is **reported, not removed** — a history rewrite is the owner's decision (§49.2).
