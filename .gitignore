@@ -260,3 +260,6 @@ phantom_TBD/
 /codex-cluster/secret
 /masterguard/support-bridge-staging/
 /mint-backup/
+# Symlink to haksterAi's node_modules — `node_modules/` (dir-only) never matches a
+# symlink, so it needs its own anchored rule or `git add -A` re-tracks it every backup.
+/tools-gateway/node_modules
