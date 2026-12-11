@@ -3,190 +3,205 @@
     "firefox": {
       "type": "security",
       "since": "2026.11.26",
-      "days": 6
+      "days": 7
     },
     "libsndfile": {
       "type": "security",
       "since": "2026.12.08",
-      "days": 4
+      "days": 5
     },
     "Exit@claudiux": {
       "type": "cinnamon",
       "since": "2026.12.08",
-      "days": 4
+      "days": 5
     },
     "SpiceSpy@claudiux": {
       "type": "cinnamon",
       "since": "2026.12.08",
-      "days": 4
+      "days": 5
     },
     "expat": {
       "type": "security",
       "since": "2026.12.09",
-      "days": 3
+      "days": 4
     },
     "harfbuzz": {
       "type": "security",
       "since": "2026.12.09",
-      "days": 3
+      "days": 4
     },
     "openjpeg2": {
       "type": "security",
       "since": "2026.12.09",
-      "days": 3
+      "days": 4
     },
     "app.zen_browser.zen": {
       "type": "flatpak",
       "since": "2026.12.09",
-      "days": 3
+      "days": 4
     },
     "com.viber.Viber": {
       "type": "flatpak",
       "since": "2026.12.09",
-      "days": 3
+      "days": 4
     },
     "one.ablaze.floorp": {
       "type": "flatpak",
       "since": "2026.12.09",
-      "days": 3
+      "days": 4
     },
     "org.freedesktop.Platform": {
       "type": "flatpak",
       "since": "2026.12.09",
-      "days": 3
+      "days": 4
     },
     "org.gnome.Platform": {
       "type": "flatpak",
       "since": "2026.12.09",
-      "days": 4
+      "days": 6
     },
     "org.gtk.Gtk3theme.Breeze": {
       "type": "flatpak",
       "since": "2026.12.09",
-      "days": 3
+      "days": 4
     },
     "org.telegram.desktop": {
       "type": "flatpak",
       "since": "2026.12.09",
-      "days": 3
+      "days": 4
     },
     "CinnVIIStarkMenu@NikoKrause": {
       "type": "cinnamon",
       "since": "2026.12.09",
-      "days": 3
+      "days": 4
     },
     "Cinnamenu@json": {
       "type": "cinnamon",
       "since": "2026.12.09",
-      "days": 3
+      "days": 4
     },
     "Sensors@claudiux": {
       "type": "cinnamon",
       "since": "2026.12.09",
-      "days": 3
+      "days": 4
     },
     "c-eyes@anaximeno": {
       "type": "cinnamon",
       "since": "2026.12.09",
-      "days": 3
+      "days": 4
     },
     "gmail@lauritsriple": {
       "type": "cinnamon",
       "since": "2026.12.09",
-      "days": 3
+      "days": 4
     },
     "multicore-sys-monitor@ccadeptic23": {
       "type": "cinnamon",
       "since": "2026.12.09",
-      "days": 3
+      "days": 4
     },
     "sound150@claudiux": {
       "type": "cinnamon",
       "since": "2026.12.09",
-      "days": 3
+      "days": 4
     },
     "cups": {
       "type": "security",
       "since": "2026.12.10",
-      "days": 2
+      "days": 3
     },
     "dbus": {
       "type": "security",
       "since": "2026.12.10",
-      "days": 2
+      "days": 3
     },
     "glibc": {
       "type": "security",
       "since": "2026.12.10",
-      "days": 2
+      "days": 3
     },
     "google-chrome-stable": {
       "type": "3rd-party",
       "since": "2026.12.10",
-      "days": 2
+      "days": 3
     },
     "gst-plugins-base1.0": {
       "type": "security",
       "since": "2026.12.10",
-      "days": 2
+      "days": 3
     },
     "libheif": {
       "type": "security",
       "since": "2026.12.10",
-      "days": 2
+      "days": 3
     },
     "popt": {
       "type": "security",
       "since": "2026.12.10",
-      "days": 2
+      "days": 3
     },
     "thunderbird": {
       "type": "security",
       "since": "2026.12.10",
-      "days": 2
+      "days": 3
     },
     "brave-browser": {
       "type": "3rd-party",
       "since": "2026.12.11",
-      "days": 1
+      "days": 2
     },
     "djvulibre": {
       "type": "security",
       "since": "2026.12.11",
-      "days": 1
+      "days": 2
     },
     "gnome-control-center": {
       "type": "package",
       "since": "2026.12.11",
-      "days": 1
+      "days": 2
     },
     "gst-plugins-good1.0": {
       "type": "package",
       "since": "2026.12.11",
-      "days": 1
+      "days": 2
     },
     "libxi": {
       "type": "security",
       "since": "2026.12.11",
-      "days": 1
+      "days": 2
     },
     "rsyslog": {
       "type": "security",
       "since": "2026.12.11",
-      "days": 1
+      "days": 2
     },
     "tar": {
       "type": "security",
       "since": "2026.12.11",
-      "days": 1
+      "days": 2
     },
     "screen-inhibit@mtwebster": {
       "type": "cinnamon",
       "since": "2026.12.11",
+      "days": 2
+    },
+    "apache2": {
+      "type": "security",
+      "since": "2026.12.12",
+      "days": 1
+    },
+    "patch": {
+      "type": "security",
+      "since": "2026.12.12",
+      "days": 1
+    },
+    "tmux": {
+      "type": "package",
+      "since": "2026.12.12",
       "days": 1
     }
   },
   "version": 1,
-  "checked": "2026.12.11",
+  "checked": "2026.12.12",
   "notified": "2026.10.06"
 }
