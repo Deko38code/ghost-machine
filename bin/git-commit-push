@@ -1,0 +1,132 @@
+#!/usr/bin/env bash
+# git-commit-push — commit and push as ONE safe operation (CLAUDE.md §70).
+#
+#   git-commit-push -m "message" <file> [file...]     commit those files, then push
+#   git-commit-push --push-only                       push existing local commits
+#   git-commit-push -m "msg" --no-push <files...>     commit, leave local (must say why)
+#
+# Safety bars, all refusal-not-repair:
+#   * files must be named — there is no -A/--all path, so unrelated dirt can never ride along
+#   * secrets are scanned on the staged set before the commit (§48); the pre-push hook re-scans (§48.1)
+#   * plain `git push` only: never --force, never --no-verify, never a new remote, never a new upstream
+#   * no configured upstream  -> the commit stays local and says so (the public home repo, §67)
+#   * rejected push (remote ahead) -> never forced; commit stays, reconciled only on the owner's word
+#   * success means verified: HEAD == origin/<branch> afterwards, printed as the reading
+# Exit: 0 committed+pushed · 2 usage · 3 committed, NOT pushed (reason printed) · 4 nothing done
+set -uo pipefail
+
+say() { printf '%s\n' "$*"; }
+die() { local c="$1"; shift; say "✗ $*"; exit "$c"; }
+
+MSG=""; PUSH=1; PUSH_ONLY=0; FILES=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -m|--message) [ $# -ge 2 ] || die 2 "-m needs a message"; MSG="$2"; shift 2 ;;
+    --no-push)    PUSH=0; shift ;;
+    --push-only)  PUSH_ONLY=1; shift ;;
+    -h|--help)    sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --)           shift; while [ $# -gt 0 ]; do FILES+=("$1"); shift; done ;;
+    -*)           die 2 "unknown flag: $1 (no -A/--all: name the files)" ;;
+    *)            FILES+=("$1"); shift ;;
+  esac
+done
+
+ROOT=$(git rev-parse --show-toplevel 2>/dev/null) || die 4 "not inside a git repository"
+cd "$ROOT" || die 4 "cannot enter $ROOT"
+BRANCH=$(git rev-parse --abbrev-ref HEAD) || die 4 "no branch"
+[ "$BRANCH" = "HEAD" ] && die 4 "detached HEAD — check out a branch first"
+REMOTE=$(git remote get-url origin 2>/dev/null) || REMOTE=""
+UPSTREAM=$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null) || UPSTREAM=""
+
+# ---------- push-only: publish commits already made ----------
+if [ "$PUSH_ONLY" = 1 ]; then
+  [ -n "$REMOTE" ] || die 4 "no origin remote in $ROOT — nothing to push to (report, do not invent one)"
+  [ -n "$UPSTREAM" ] || die 4 "no upstream for $BRANCH in $ROOT — push the branch once by hand (never auto-create)"
+  AHEAD=$(git rev-list --count "$UPSTREAM..HEAD" 2>/dev/null || echo 0)
+  [ "$AHEAD" -gt 0 ] || say "✓ nothing to push — $BRANCH is level with $UPSTREAM"
+  [ "$AHEAD" -gt 0 ] || exit 0
+  say "→ pushing $AHEAD commit(s) $BRANCH → $UPSTREAM (plain push, no force)"
+  PUSH_OUT=$(git push origin "$BRANCH" 2>&1); PUSH_RC=$?
+  printf '%s\n' "$PUSH_OUT" | sed 's/^/  /'
+  if [ "$PUSH_RC" -ne 0 ]; then
+    git fetch -q origin "$BRANCH" 2>/dev/null || true
+    if git merge-base --is-ancestor HEAD "origin/$BRANCH" 2>/dev/null; then
+      say "✓ published by another process (hook race) — origin/$BRANCH already carries $(git rev-parse --short HEAD)"
+      exit 0
+    fi
+    say "✗ push REJECTED — commits stay local on $BRANCH. Never forced."
+    say "  Reconcile on the owner's word: inspect 'git log --oneline $UPSTREAM..HEAD' vs origin, then decide."
+    exit 3
+  fi
+  git fetch -q origin "$BRANCH" 2>/dev/null || true
+  NEW=$(git rev-parse --short HEAD); REM=$(git rev-parse --short "origin/$BRANCH" 2>/dev/null || echo "?")
+  [ "$NEW" = "$REM" ] && say "✓ verified: HEAD $NEW == origin/$BRANCH $REM" || die 3 "push returned but HEAD $NEW != origin/$BRANCH $REM"
+  exit 0
+fi
+
+# ---------- commit (+ push) ----------
+[ -n "$MSG" ] || die 2 "a commit needs -m \"message\""
+[ "${#FILES[@]}" -gt 0 ] || die 2 "name the files to commit (by design there is no -A/--all)"
+
+# every named path must exist in the work tree or be a tracked deletion
+for f in "${FILES[@]}"; do
+  if [ ! -e "$f" ] && ! git ls-files --error-unmatch -- "$f" >/dev/null 2>&1; then
+    die 2 "not a tracked path or file: $f"
+  fi
+  git check-ignore -q -- "$f" 2>/dev/null && die 2 "refusing to commit ignored path (secrets/build): $f"
+done
+
+git add -- "${FILES[@]}" || die 4 "git add failed"
+if git diff --cached --quiet; then say "• nothing staged from those paths — no commit made"; exit 4; fi
+
+say "→ staged:"; git diff --cached --stat | sed 's/^/  /'
+
+SCAN="$HOME/bin/secret-scan.sh"
+if [ -x "$SCAN" ]; then
+  if ! "$SCAN" --staged; then
+    say "✗ secret scan found material in the staged set (§48) — commit stopped, nothing committed."
+    say "  Unstage it, move the value to ~/.secrets.env via ~/bin/secret-add, reference process.env.NAME, rescan."
+    git reset -q -- "${FILES[@]}" 2>/dev/null || true
+    exit 4
+  fi
+  say "✓ secret scan: clean"
+else
+  say "⚠ secret scanner missing at $SCAN — scan did not run (reported, not claimed)"
+fi
+
+git commit -m "$MSG" >/dev/null 2>&1 || die 4 "commit failed (hook refusal?) — inspect output with: git commit -m ... "
+SHA=$(git rev-parse --short HEAD)
+say "✓ committed $SHA on $BRANCH"
+
+if [ "$PUSH" = 0 ]; then
+  say "⏸ --no-push: $SHA stays local. Report it as local-only, with the reason."
+  exit 0
+fi
+
+if [ -z "$REMOTE" ]; then say "⏸ no origin remote — $SHA is local-only (not an error, reported as such)"; exit 3; fi
+if [ -z "$UPSTREAM" ]; then
+  say "⏸ no upstream for $BRANCH — $SHA is local-only."
+  say "  Never auto-created (a wrong upstream publishes to the wrong place, §67). Owner decides."
+  exit 3
+fi
+
+say "→ pushing $SHA → $UPSTREAM (plain push, no force)"
+PUSH_OUT=$(git push origin "$BRANCH" 2>&1); PUSH_RC=$?
+printf '%s\n' "$PUSH_OUT" | sed 's/^/  /'
+if [ "$PUSH_RC" -ne 0 ]; then
+  # A losing race is not a failed publish: another process (a post-commit hook) may have
+  # pushed the same commit microseconds earlier. Measure the destination, do not guess.
+  git fetch -q origin "$BRANCH" 2>/dev/null || true
+  if git merge-base --is-ancestor HEAD "origin/$BRANCH" 2>/dev/null; then
+    say "✓ published by another process (hook race) — origin/$BRANCH already carries $SHA"
+    exit 0
+  fi
+  say "✗ push REJECTED — $SHA is committed locally, NOT published. Never forced."
+  say "  The commit is safe and kept; reconcile on the owner's word. Never 'fix' it with --force."
+  exit 3
+fi
+git fetch -q origin "$BRANCH" 2>/dev/null || true
+REM=$(git rev-parse --short "origin/$BRANCH" 2>/dev/null || echo "?")
+if [ "$SHA" = "$REM" ]; then say "✓ verified: HEAD $SHA == origin/$BRANCH $REM"
+else say "✗ push returned but origin/$BRANCH reads $REM — verify by hand"; exit 3; fi
+exit 0

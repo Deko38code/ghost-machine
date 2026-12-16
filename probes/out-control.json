@@ -1,0 +1,87 @@
+{
+ "mode": "control",
+ "clicked": "btn-play:tt45368240",
+ "player": {
+  "rs": 4,
+  "ct": 7.4,
+  "w": 960,
+  "h": 720,
+  "buffered": 20,
+  "src": "blob:https://flixchill.link/e15ff4d1-e013-48a1-bb1",
+  "paused": false,
+  "err": 0
+ },
+ "blockedCount": 0,
+ "blockedSample": [],
+ "failedCount": 24,
+ "failedSample": [
+  {
+   "u": "https://flixchill.link/assets/macattack/intro.mp4",
+   "e": "net::ERR_ABORTED"
+  },
+  {
+   "u": "https://flixchill.link/assets/macattack/intro.mp4",
+   "e": "net::ERR_ABORTED"
+  },
+  {
+   "u": "https://flixchill.link/assets/macattack/intro.mp4",
+   "e": "net::ERR_ABORTED"
+  },
+  {
+   "u": "https://flixchill.link/assets/macattack/intro.mp4",
+   "e": "net::ERR_ABORTED"
+  },
+  {
+   "u": "https://flixchill.link/assets/macattack/intro.mp4",
+   "e": "net::ERR_ABORTED"
+  },
+  {
+   "u": "https://flixchill.link/api/movie-identity?tmdb=8909",
+   "e": "net::ERR_ABORTED"
+  }
+ ],
+ "badCount": 11,
+ "badSample": [
+  {
+   "s": 409,
+   "u": "https://flixchill.link/api/movie-identity?tmdb=102610&imdb=tt1464335"
+  },
+  {
+   "s": 409,
+   "u": "https://flixchill.link/api/movie-identity?tmdb=102610&imdb=tt1464335"
+  },
+  {
+   "s": 404,
+   "u": "https://flixchill.link/api/update/check"
+  },
+  {
+   "s": 404,
+   "u": "https://flixchill.link/api/optimizer/status"
+  },
+  {
+   "s": 404,
+   "u": "https://flixchill.link/api/deploy/status"
+  },
+  {
+   "s": 404,
+   "u": "https://flixchill.link/api/live-optimizer/status"
+  },
+  {
+   "s": 400,
+   "u": "https://flixchill.link/api/source-probe?t=L2FwaS9lbWJlZC1wcm94eT91cmw9aHR0cHMlM0ElMkYlMkZ3d3cuZW1iZWRyZXYuY29tJTJGbW92aWUlMkZ0dDQ1MzY4MjQw"
+  },
+  {
+   "s": 400,
+   "u": "https://flixchill.link/api/source-probe?t=L2FwaS9lbWJlZC1wcm94eT91cmw9aHR0cHMlM0ElMkYlMkZ3d3cuMmVtYmVkLmNjJTJGZW1iZWQlMkZpbWRiJTJGdHQ0NTM2OD"
+  }
+ ],
+ "errorCount": 12,
+ "errors": [
+  "console:Loading the stylesheet 'https://accounts.google.com/gsi/style' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline' 'unsa",
+  "console:Failed to load resource: the server responded with a status of 409 ()",
+  "console:Failed to load resource: the server responded with a status of 409 ()",
+  "console:Failed to load resource: the server responded with a status of 404 ()",
+  "console:Failed to load resource: the server responded with a status of 404 ()",
+  "console:Failed to load resource: the server responded with a status of 404 ()"
+ ]
+}

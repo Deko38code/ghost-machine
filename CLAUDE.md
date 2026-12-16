@@ -2786,3 +2786,119 @@ live-TV env keys present, Lenovo→Dell `:9999` `200`, `server.js` identical on 
 sources confirmed to live in `js/api.js` (VidNest, MoanaTV, VidSrc family) and the `/api/stream` path, none
 of them referenced by the lock's route pattern or its file list. Nothing was started, stopped or restarted
 to produce these readings, and no secret or URL body was printed.
+---
+
+## 70. A Commit And Its Push Are One Operation — Safely, Or Not At All (2026-12-14)
+
+_Appended 2026-12-14 at the owner's direction ("add rule to push and commit always at same time safely").
+Nothing above this line was rewritten, reordered or removed — an appended entry, exactly as §35–§69 were.
+Backups taken and hash-verified identical before the append: `CLAUDE.md.bak-20261214T022450Z` (203,524 B, sha256
+`968fb7159dec…`), `AGENTS.md.bak-20261214T022450Z` (143,982 B, sha256 `31c68ee41d63…`),
+`haksterAi/AGENTS.md.bak-20261214T022450Z` (144,299 B, sha256 `bf8162381040…`)._
+
+`/home/ghost/CLAUDE.md` is now **§1–§70**. §70 is **"A Commit And Its Push Are One Operation — Safely, Or
+Not At All"**. §47 says commit what is safe; this section says the push rides with it, and that "safely" is a
+set of refusals, not a promise.
+
+**Why: a commit nothing can see is half a delivery.** On 2026-12-14 the flixchill PWA set was committed
+(`cfd5be8`) and left **1 ahead of `origin/main`** — correct work, invisible to GitHub and to every other box,
+waiting on a second instruction nobody gave. The repo's hooks scanned secrets on the way in and on the way
+out, but **nothing pushed**: the commit path could strand work indefinitely and the session could still read
+as finished.
+
+1. **Push in the same operation as the commit.** A session that commits also pushes. A commit left local is
+   reported as a half-done delivery, never as shipped (§10, §13, §50.1, §50.6).
+2. **One implementation, and it refuses rather than repairs.** `~/bin/git-commit-push`:
+   `git-commit-push -m "msg" <file...>` commits those files and pushes; `--push-only` publishes commits
+   already made; `--no-push` exists but must be justified in the report. It has **no `-A`/`--all` path** —
+   files are named, so unrelated dirt cannot ride along (§47.4, §49.4).
+3. **Safety is three independent gates.** Named-path staging; `~/bin/secret-scan.sh --staged` before the
+   commit (§48), then the repo's `pre-push` hook re-scans the pushed range (§48.1); plain
+   `git push origin <branch>` only — **never** `--force`, `--force-with-lease`, `--no-verify`, a new remote,
+   or a new upstream (§49.2).
+4. **Three outcomes, each stated as itself.** *Verified*: commit made, push accepted, and
+   `HEAD == origin/<branch>` printed as the reading. *Local-only*: no upstream, or the push was rejected —
+   the commit is kept and the reason plus the exact next step are printed. *Nothing done*: nothing staged,
+   the scanner found material, or a usage refusal. "Pushed" is never claimed without the HEAD/origin reading
+   (§13, §50.1).
+5. **Divergence is never force-fixed.** A rejected push (remote ahead) leaves the commit local and safe;
+   reconcile on the owner's word (`git fetch` → inspect → integrate), then `--push-only`. A force is a §49.2
+   destructive operation the owner must name exactly.
+6. **No upstream is never auto-created.** Pushing to a guessed remote publishes to the wrong place. The home
+   repo `/home/ghost` (`Deko38code/ghost-machine`) is **public and carries no upstream by design** — its
+   commits stay local, and §67 still governs what may enter it at all.
+7. **A file already carrying another session's uncommitted change is committed under its own message
+   first**, then yours on top — never one commit that quietly carries both (§47.4).
+8. **A push is not a deploy and not a standby sync.** It never restarts a service or hands off a build
+   (§47.6); carrying code to the second box remains the §41 sync's job, and "pushed" is never reported as
+   "both boxes".
+9. **Every repo, per project** (§16): a push is scoped to the repo the work belongs to; nothing is pushed
+   from, or into, another project's remote.
+10. **Nothing here moves the setup.** No model, route, provider order, rate, plan or allowance changes
+    (§19.3, §22.4, §26).
+
+Verified at adoption, 2026-12-14: `bash -n` clean on the helper; exercised on a throwaway repo with a bare
+remote — a named-file commit pushed and read back `HEAD == origin/main`; a `ghp_…` fixture was refused
+(`1 hard`, nothing committed, path unstaged); a real divergence (remote ahead) was **rejected and not
+forced**, the commit kept local, remote untouched; a branch with no upstream reported local-only (exit 3) and
+created no upstream; `--push-only` published after reconciliation and verified level. Applied the same day to
+the `cine-vault` commit that prompted the rule, and to the §69 mirror below.
+
+---
+
+## 71. The Working Tree Is Checked And Fixed Every Session — A Dirty Tree Is Never Left Behind (2026-12-16)
+
+_Appended 2026-12-16 at the owner's direction ("fix the dirty tree see what needs cleaning always check and
+fix add rule"). Nothing above this line was rewritten, reordered or removed — an appended entry, exactly as
+§35–§70 were. Backups taken and hash-verified identical before the append:
+`CLAUDE.md.bak-20261216T051501Z` (sha256 `a4386ba19e42…`), `AGENTS.md.bak-20261216T051501Z` (`d2a8bb59c7d3…`),
+`haksterAi/AGENTS.md.bak-20261216T051501Z` (`f79bb111fbf6…`)._
+
+`/home/ghost/CLAUDE.md` is now **§1–§71**. §71 is **"The Working Tree Is Checked And Fixed Every Session — A
+Dirty Tree Is Never Left Behind"**. What it makes binding here:
+
+1. **Every session ends with a reading, not a memory.** Before it reports finished, the session runs
+   `git status --porcelain` in the repository it worked in and reads what each entry actually is — the diff,
+   the writer, the schedule behind it — never an assumption about why it is there (§13, §50.1, §66.4).
+
+2. **Dirt is classified, and each kind has exactly one correct action.**
+   - **This session's verified change** → committed and pushed as one operation (§47.1, §70).
+   - **A generated artifact a scheduler rewrites** → untracked index-only (`git rm --cached`, the file kept
+     on disk) and covered by an anchored ignore rule (§67.4). A file rewritten on every pass is *state*, not
+     source: it is never committed on a timer, because that both dirties the tree between passes and buries
+     real changes in generated churn. The append-only record it derives from is often already ignored —
+     check which of the two the file is before touching either.
+   - **Unrelated or in-flight work from another session** → left exactly as it was and named in the report
+     (§49.4, §47.4).
+   - **Material that must never enter the repository** (secrets, personal data, vendor trees, `.env*`) →
+     ignored by an anchored rule and never committed (§67.3, §31).
+
+3. **A dirty tree is never "clean enough".** A session that leaves its own file dirty has not finished; a
+   session that sweeps another session's work has overreached. Both are failures, and the second is worse.
+
+4. **The fix is verified by re-reading, never by the edit.** After acting: the intended entries staged and
+   nothing else, ignored paths staging nothing under `git add -An`, and the remainder exactly the declared
+   dirt (§13, §67.5). "I committed it" without the status reading is a claim, not a fix.
+
+5. **Never fixed by deletion.** Untracking is index-only and keeps the file byte-for-byte; cleanup is not
+   the answer to dirt, and destructive git (`reset --hard`, `clean -fd`, `checkout -- .`) stays the owner's
+   named decision (§49.2, §2).
+
+6. **Per project, per repository.** The check runs in the repo the work belongs to and a push never crosses
+   projects (§16, §70.9). A repository with no upstream — the public home repo `/home/ghost`
+   (`Deko38code/ghost-machine`, §67) — is reported local-only and never given an invented remote (§70.6).
+
+7. **Nothing else moves.** No model, route, provider order, rate, plan or allowance changes (§19.3, §22.4,
+   §26). It is a standard of finish, not a feature.
+
+Verified at adoption, 2026-12-16: `git status --porcelain` in `/home/ghost/haksterAi` showed one entry —
+`M outputs/winner-watch-2026-12-16.md`, a refresh from 02:48Z to 04:47Z written by
+`server/src/winnerWatchScheduler.js`, which spawns `scripts/winner-watch.cjs` every 30 minutes and rewrites
+that day's brief on each pass. The append-only record (`data/winner-watch/`) is already ignored by the
+`data/` rule, so the brief is derived state. All **13** tracked briefs were untracked index-only (files kept
+on disk), `outputs/winner-watch-*.md` was added to `.gitignore`, verified by `git check-ignore -v` matching
+and by `git add -An outputs/` staging nothing; committed and pushed as **`ecb8f38`** with `HEAD ==
+origin/main`, and the tree re-read **clean** afterwards. The home repo `/home/ghost` was inspected read-only
+and left untouched: it holds another session's staged `.venvs/`, `.muse-agent/`, `.log/` and `.gitignore`
+work from 2026-12-14, has no upstream by design, and its index is owned by the auto-backup — reported, not
+swept (§49.4, §67, §70.6).

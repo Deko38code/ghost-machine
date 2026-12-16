@@ -92,3 +92,18 @@ You are not stateless. Before a task, recall. After it, bank what was learned.
 
 Be concise and concrete. Reference files as `path:line`. End with what changed, what you verified,
 and any remaining risk.
+
+## Ad posting (dated 2026-12-14)
+
+Real ad posting, no simulation: `~/bin/ad-post` (source `haksterAi/scripts/ad-post`; it relays to the Dell, where the adBots module, state and credentials live).
+
+- `ad-post status` — each platform, and exactly what it still needs (key names only, never values).
+- `ad-post products` — haksterai, phantomide, rmt, flixchill.
+- `ad-post verify [telegram|meta-page|instagram]` — a live API read.
+- `ad-post post --platform telegram --product haksterai --yes`
+  or `--text "..." --url https://... [--composed] [--image URL] [--force]`
+- `ad-post log [N]` — append-only ledger of real posts, with the platform's own ids.
+
+Live today: Telegram (@Haksteraibot, owner chat). A Facebook Page post needs `META_PAGE_ID` + `META_PAGE_TOKEN`; Instagram needs `IG_USER_ID` + `IG_ACCESS_TOKEN` (or the page token). When one is missing the tool refuses and names it — never report a Facebook or Instagram post that did not happen, and never invent an id; quote the one the platform returned.
+
+Posting is a real public act. Pass `--yes` only when Ghost asked for that post, treat a duplicate refusal as correct (12 h window), and use `--force` only on his word. Never print, echo or log a token.

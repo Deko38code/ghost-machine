@@ -1,0 +1,17 @@
+sitemap: using local copy /home/ghost/candy-tools/data-20261214T043951Z/sitemap-en.xml
+sitemap characters: 348  already done: 0  to fetch: 348
+  25/348  ok=25 fail=0  29s
+  50/348  ok=50 fail=0  59s
+  75/348  ok=75 fail=0  89s
+  100/348  ok=100 fail=0  119s
+  125/348  ok=125 fail=0  149s
+  150/348  ok=150 fail=0  179s
+  175/348  ok=175 fail=0  209s
+  200/348  ok=200 fail=0  239s
+  225/348  ok=225 fail=0  269s
+  250/348  ok=250 fail=0  299s
+  275/348  ok=275 fail=0  329s
+  300/348  ok=300 fail=0  363s
+  325/348  ok=325 fail=0  393s
+  348/348  ok=348 fail=0  421s
+DONE total=348 ok=348 fail=0 -> /home/ghost/candy-tools/data-20261214T043951Z/candy.jsonl/.csv

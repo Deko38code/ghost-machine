@@ -1,0 +1,89 @@
+{
+ "mode": "ads",
+ "clicked": "btn-play:tt45368240",
+ "player": {
+  "rs": 4,
+  "ct": 6.7,
+  "w": 960,
+  "h": 720,
+  "buffered": 20,
+  "src": "blob:https://flixchill.link/853a4118-c321-4d93-b42",
+  "paused": false,
+  "err": 0
+ },
+ "blockedCount": 1,
+ "blockedSample": [
+  "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+ ],
+ "failedCount": 21,
+ "failedSample": [
+  {
+   "u": "https://flixchill.link/assets/macattack/intro.mp4",
+   "e": "net::ERR_ABORTED"
+  },
+  {
+   "u": "https://flixchill.link/assets/macattack/intro.mp4",
+   "e": "net::ERR_ABORTED"
+  },
+  {
+   "u": "https://flixchill.link/assets/macattack/intro.mp4",
+   "e": "net::ERR_ABORTED"
+  },
+  {
+   "u": "https://flixchill.link/assets/macattack/intro.mp4",
+   "e": "net::ERR_ABORTED"
+  },
+  {
+   "u": "https://flixchill.link/api/source-probe?t=aHR0cHM6Ly9wbGF5ZXIudmlkZWFzeS50by9tb3ZpZS90dDQ1MzY4MjQw",
+   "e": "net::ERR_ABORTED"
+  },
+  {
+   "u": "https://flixchill.link/api/source-probe?t=aHR0cHM6Ly92aWRzcmMuaW8vZW1iZWQvbW92aWUvdHQ0NTM2ODI0MA",
+   "e": "net::ERR_ABORTED"
+  }
+ ],
+ "badCount": 11,
+ "badSample": [
+  {
+   "s": 409,
+   "u": "https://flixchill.link/api/movie-identity?tmdb=102610&imdb=tt1464335"
+  },
+  {
+   "s": 409,
+   "u": "https://flixchill.link/api/movie-identity?tmdb=102610&imdb=tt1464335"
+  },
+  {
+   "s": 404,
+   "u": "https://flixchill.link/api/update/check"
+  },
+  {
+   "s": 404,
+   "u": "https://flixchill.link/api/optimizer/status"
+  },
+  {
+   "s": 404,
+   "u": "https://flixchill.link/api/deploy/status"
+  },
+  {
+   "s": 404,
+   "u": "https://flixchill.link/api/live-optimizer/status"
+  },
+  {
+   "s": 400,
+   "u": "https://flixchill.link/api/source-probe?t=L2FwaS9lbWJlZC1wcm94eT91cmw9aHR0cHMlM0ElMkYlMkYyZW1iZWQuc2tpbiUyRmVtYmVkJTJGbW92aWUlMkZ0dDQ1MzY4Mj"
+  },
+  {
+   "s": 400,
+   "u": "https://flixchill.link/api/source-probe?t=L2FwaS9lbWJlZC1wcm94eT91cmw9aHR0cHMlM0ElMkYlMkZ3d3cuZW1iZWRyZXYuY29tJTJGbW92aWUlMkZ0dDQ1MzY4MjQw"
+  }
+ ],
+ "errorCount": 13,
+ "errors": [
+  "console:Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+  "console:Loading the stylesheet 'https://accounts.google.com/gsi/style' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-inline' 'unsa",
+  "console:Failed to load resource: the server responded with a status of 409 ()",
+  "console:Failed to load resource: the server responded with a status of 409 ()",
+  "console:Failed to load resource: the server responded with a status of 404 ()",
+  "console:Failed to load resource: the server responded with a status of 404 ()"
+ ]
+}

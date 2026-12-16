@@ -243,24 +243,67 @@ async function handleRespond(req, res, payload) {
   }
 }
 
+// -- concurrency gate ---------------------------------------------------------
+// Each in-flight codex costs roughly 1 GB. Unbounded spawns on a 7.8 GB box are
+// what turned a burst into swap thrash, so cap them and queue the rest.
+const MAX_CLI = Math.max(1, Number(process.env.CLI_MAX_CONCURRENT || 2));
+const CLI_QUEUE_MS = Math.max(5000, Number(process.env.CLI_QUEUE_MS || 120000));
+let cliActive = 0;
+const cliQueue = [];
+
+function acquireCli(start) {
+  if (cliActive < MAX_CLI) { cliActive += 1; start(); }
+  else cliQueue.push(start);
+}
+
+function releaseCli() {
+  const next = cliQueue.shift();
+  if (next) next();            // hand the slot over, count unchanged
+  else cliActive = Math.max(0, cliActive - 1);
+}
+
 function handleCli(req, res, payload) {
+  if (!String((payload && payload.prompt) || '').trim()) return json(res, 400, { error: 'prompt required' });
+  const askedAt = Date.now();
+  const job = () => {
+    clearTimeout(expiry);
+    if (res.writableEnded || res.destroyed) return releaseCli();
+    if (Date.now() - askedAt > 50) log(`cli queued ${Date.now() - askedAt}ms`);
+    spawnCli(req, res, payload);
+  };
+  const expiry = setTimeout(() => {
+    const i = cliQueue.indexOf(job);
+    if (i !== -1) { cliQueue.splice(i, 1); if (!res.headersSent) json(res, 503, { error: 'cluster busy', box: BOX_ID }); }
+  }, CLI_QUEUE_MS);
+  acquireCli(job);
+}
+
+function spawnCli(req, res, payload) {
   const prompt = String(payload && payload.prompt || '');
   const model = String(payload && payload.model || '');
   if (!prompt.trim()) return json(res, 400, { error: 'prompt required' });
-  const args = ['exec', '--skip-git-repo-check', '-C', os.tmpdir(), '-s', 'read-only', '--json'];
+  // Chat/code lane: never boot the browser MCP servers here. With them on, every
+  // request spawned playwright-mcp -> npm exec -> Chromium (~1 GB extra plus a CPU
+  // burst), which is what drove this box into swap thrash under load.
+  const args = ['exec', '--skip-git-repo-check', '-C', os.tmpdir(), '-s', 'read-only', '--json',
+    '-c', 'mcp_servers.playwright.enabled=false',
+    '-c', 'mcp_servers.screenshot.enabled=false'];
   if (model && !model.includes(':')) args.push('-m', model);
   args.push('-');
   const started = Date.now();
   const child = spawn(CMD_CODE, args, { env: { ...process.env, HOME, CODEX_HOME, PATH: path.dirname(CMD_CODE) + ':' + (process.env.PATH || '') } });
   let stdout = '', stderr = '';
   const timer = setTimeout(() => { try { child.kill('SIGTERM'); } catch { /* gone */ } }, 180000);
+  let released = false;
+  const done = () => { if (released) return; released = true; releaseCli(); };
   child.stdin.on('error', () => {});
   child.stdin.write(prompt);
   child.stdin.end();
   child.stdout.on('data', (d) => { stdout += d.toString(); });
   child.stderr.on('data', (d) => { stderr += d.toString(); });
-  child.on('error', (e) => { clearTimeout(timer); json(res, 500, { error: `spawn failed: ${e.message}`, box: BOX_ID }); });
+  child.on('error', (e) => { done(); clearTimeout(timer); json(res, 500, { error: `spawn failed: ${e.message}`, box: BOX_ID }); });
   child.on('close', (code) => {
+    done();
     clearTimeout(timer);
     let content = '', usage = null;
     for (const line of stdout.split('\n')) {
