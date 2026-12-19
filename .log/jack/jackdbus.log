@@ -118,3 +118,45 @@ Mon Dec 14 10:20:05 2026: Loading settings from "/home/ghost/.config/jack/conf.x
 Mon Dec 14 10:20:05 2026: [1m[31mERROR: failed to stat "/home/ghost/.config/jack/conf.xml", error is 2 (No such file or directory)[0m
 Mon Dec 14 10:20:05 2026: [1m[31mERROR: open() failed to open conf filename.[0m
 Mon Dec 14 10:20:05 2026: Listening for D-Bus messages
+Sun Dec 20 00:11:12 2026: ------------------
+Sun Dec 20 00:11:12 2026: Controller activated. Version 1.9.21 ([]) built on Sat Apr  6 09:59:24 2024
+Sun Dec 20 00:11:16 2026: Loading settings from "/home/ghost/.config/jack/conf.xml" using expat_2.6.1 ...
+Sun Dec 20 00:11:16 2026: [1m[31mERROR: failed to stat "/home/ghost/.config/jack/conf.xml", error is 2 (No such file or directory)[0m
+Sun Dec 20 00:11:16 2026: [1m[31mERROR: open() failed to open conf filename.[0m
+Sun Dec 20 00:11:16 2026: Listening for D-Bus messages
+Sun Dec 20 02:54:11 2026: ------------------
+Sun Dec 20 02:54:11 2026: Controller activated. Version 1.9.21 ([]) built on Sat Apr  6 09:59:24 2024
+Sun Dec 20 02:54:15 2026: Loading settings from "/home/ghost/.config/jack/conf.xml" using expat_2.6.1 ...
+Sun Dec 20 02:54:15 2026: [1m[31mERROR: failed to stat "/home/ghost/.config/jack/conf.xml", error is 2 (No such file or directory)[0m
+Sun Dec 20 02:54:15 2026: [1m[31mERROR: open() failed to open conf filename.[0m
+Sun Dec 20 02:54:15 2026: Listening for D-Bus messages
+Sun Dec 20 03:17:02 2026: ------------------
+Sun Dec 20 03:17:02 2026: Controller activated. Version 1.9.21 ([]) built on Sat Apr  6 09:59:24 2024
+Sun Dec 20 03:17:03 2026: Loading settings from "/home/ghost/.config/jack/conf.xml" using expat_2.6.1 ...
+Sun Dec 20 03:17:03 2026: [1m[31mERROR: failed to stat "/home/ghost/.config/jack/conf.xml", error is 2 (No such file or directory)[0m
+Sun Dec 20 03:17:03 2026: [1m[31mERROR: open() failed to open conf filename.[0m
+Sun Dec 20 03:17:03 2026: Listening for D-Bus messages
+Sun Dec 20 03:21:46 2026: ------------------
+Sun Dec 20 03:21:46 2026: Controller activated. Version 1.9.21 ([]) built on Sat Apr  6 09:59:24 2024
+Sun Dec 20 03:21:46 2026: Loading settings from "/home/ghost/.config/jack/conf.xml" using expat_2.6.1 ...
+Sun Dec 20 03:21:46 2026: [1m[31mERROR: failed to stat "/home/ghost/.config/jack/conf.xml", error is 2 (No such file or directory)[0m
+Sun Dec 20 03:21:46 2026: [1m[31mERROR: open() failed to open conf filename.[0m
+Sun Dec 20 03:21:46 2026: Listening for D-Bus messages
+Sun Dec 20 03:28:26 2026: ------------------
+Sun Dec 20 03:28:26 2026: Controller activated. Version 1.9.21 ([]) built on Sat Apr  6 09:59:24 2024
+Sun Dec 20 03:28:28 2026: Loading settings from "/home/ghost/.config/jack/conf.xml" using expat_2.6.1 ...
+Sun Dec 20 03:28:28 2026: [1m[31mERROR: failed to stat "/home/ghost/.config/jack/conf.xml", error is 2 (No such file or directory)[0m
+Sun Dec 20 03:28:28 2026: [1m[31mERROR: open() failed to open conf filename.[0m
+Sun Dec 20 03:28:28 2026: Listening for D-Bus messages
+Sun Dec 20 03:40:39 2026: ------------------
+Sun Dec 20 03:40:39 2026: Controller activated. Version 1.9.21 ([]) built on Sat Apr  6 09:59:24 2024
+Sun Dec 20 03:40:40 2026: Loading settings from "/home/ghost/.config/jack/conf.xml" using expat_2.6.1 ...
+Sun Dec 20 03:40:40 2026: [1m[31mERROR: failed to stat "/home/ghost/.config/jack/conf.xml", error is 2 (No such file or directory)[0m
+Sun Dec 20 03:40:40 2026: [1m[31mERROR: open() failed to open conf filename.[0m
+Sun Dec 20 03:40:40 2026: Listening for D-Bus messages
+Sun Dec 20 04:05:52 2026: ------------------
+Sun Dec 20 04:05:52 2026: Controller activated. Version 1.9.21 ([]) built on Sat Apr  6 09:59:24 2024
+Sun Dec 20 04:05:54 2026: Loading settings from "/home/ghost/.config/jack/conf.xml" using expat_2.6.1 ...
+Sun Dec 20 04:05:54 2026: [1m[31mERROR: failed to stat "/home/ghost/.config/jack/conf.xml", error is 2 (No such file or directory)[0m
+Sun Dec 20 04:05:54 2026: [1m[31mERROR: open() failed to open conf filename.[0m
+Sun Dec 20 04:05:54 2026: Listening for D-Bus messages
