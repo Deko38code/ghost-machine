@@ -280,3 +280,10 @@ phantom_TBD/
 # existing backup coverage. They were the input that wedged secret-scan for 1h31m.
 /.arduino15/
 /.espressif/
+
+# Arduino IDE application + state — third-party binary (205 MB AppImage, over
+# GitHub's 100 MB file limit) and generated IDE state, never source (§67.3, §71.2).
+# All three are absent from HEAD, so ignoring them drops no backup coverage.
+/Applications/arduino-ide.AppImage
+/.arduinoIDE/
+/esp/
