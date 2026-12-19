@@ -273,3 +273,10 @@ phantom_TBD/
 /.gitignore.bak.*
 # Timestamped backups — generated copies, never source (CLAUDE.md §28.4, §67.3)
 *.bak.*
+
+# Arduino / ESP-IDF toolchain downloads — third-party vendor trees, never source
+# (CLAUDE.md §67.3, §71.2). Measured 2026-12-20: 92,393 + 9,033 = 101,426 paths,
+# 99.3 % of a 102,155-path index; both absent from HEAD, so ignoring them drops no
+# existing backup coverage. They were the input that wedged secret-scan for 1h31m.
+/.arduino15/
+/.espressif/
