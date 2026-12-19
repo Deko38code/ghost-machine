@@ -50,9 +50,18 @@ tar czf "/home/ghost/backups/configs-$STAMP.tar.gz" -C /home/ghost .cloudflared 
 ls -1t /home/ghost/backups/configs-*.tar.gz 2>/dev/null | tail -n +15 | xargs -r rm --
 # RMT database + uploads backup (not in git — .gitignore'd)
 if [ -d /home/ghost/rent-my-trailer/server ]; then
-  tar czf "/home/ghost/backups/rmt-data-$STAMP.tar.gz" -C /home/ghost/rent-my-trailer/server rentmytrailer.db uploads 2>/dev/null
-  ls -1t /home/ghost/backups/rmt-data-*.tar.gz 2>/dev/null | tail -n +15 | xargs -r rm --
-  echo "$LOG_TAG rmt-data: backed up"
+  # Write to a temp name and promote only after gzip verifies it, so an
+  # interrupted run can never leave a truncated file that looks like a backup.
+  RMT_TAR="/home/ghost/backups/rmt-data-$STAMP.tar.gz"
+  if tar czf "$RMT_TAR.tmp" -C /home/ghost/rent-my-trailer/server rentmytrailer.db uploads 2>/dev/null \
+     && gzip -t "$RMT_TAR.tmp" 2>/dev/null; then
+    mv -f "$RMT_TAR.tmp" "$RMT_TAR"
+    ls -1t /home/ghost/backups/rmt-data-*.tar.gz 2>/dev/null | tail -n +15 | xargs -r rm --
+    echo "$LOG_TAG rmt-data: backed up"
+  else
+    rm -f "$RMT_TAR.tmp"
+    echo "$LOG_TAG rmt-data: BACKUP FAILED (tar/gzip verify) - previous backup kept"
+  fi
   if node /home/ghost/rent-my-trailer/server/archive-network-ads.js >> /home/ghost/backups/network-ads-archive.log 2>&1; then
     echo "$LOG_TAG network-ads: archived to Dell"
   else
