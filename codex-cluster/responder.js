@@ -278,6 +278,19 @@ function handleCli(req, res, payload) {
   acquireCli(job);
 }
 
+// True when this box's config.toml actually declares the given table path.
+// `-c mcp_servers.x.enabled=false` CREATES that table when it is absent, and codex
+// then refuses the whole config with "invalid transport in mcp_servers.x" — which
+// is exactly what took the parrot lane down on 2026-12-20 (its config.toml has no
+// mcp_servers block at all). So an override is only passed where the server exists.
+function codexConfigDefines(tablePath) {
+  try {
+    const txt = fs.readFileSync(path.join(CODEX_HOME, 'config.toml'), 'utf8');
+    const lit = tablePath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('^\\s*\\[' + lit + '\\]', 'm').test(txt);
+  } catch { return false; }
+}
+
 function spawnCli(req, res, payload) {
   const prompt = String(payload && payload.prompt || '');
   const model = String(payload && payload.model || '');
@@ -285,26 +298,37 @@ function spawnCli(req, res, payload) {
   // Chat/code lane: never boot the browser MCP servers here. With them on, every
   // request spawned playwright-mcp -> npm exec -> Chromium (~1 GB extra plus a CPU
   // burst), which is what drove this box into swap thrash under load.
-  const args = ['exec', '--skip-git-repo-check', '-C', os.tmpdir(), '-s', 'read-only', '--json',
-    '-c', 'mcp_servers.playwright.enabled=false',
-    '-c', 'mcp_servers.screenshot.enabled=false'];
+  //
+  // Connector plugins (Notion, Stripe, …) try to OAuth on every turn and fail with
+  // rmcp AuthRequired, which the responder reports as "exit 1" and the lane counts
+  // as a failure. We run Codex Pro with no login, so nothing here needs them.
+  // Measured 2026-12-20 on a PONG turn: authErrors 1 -> 0, 6.06 s -> 5.34 s.
+  const flags = ['-c', 'features.plugins=false'];
+  for (const srv of ['playwright', 'screenshot']) {
+    if (codexConfigDefines('mcp_servers.' + srv)) flags.push('-c', `mcp_servers.${srv}.enabled=false`);
+  }
+  attemptCli(req, res, { prompt, model, flags, canRetry: true, started: Date.now() });
+}
+
+// One `codex exec` attempt. If a flag this box's codex build does not accept makes
+// it refuse the config, the turn is retried once with no `-c` overrides at all — a
+// hardening flag must never cost the lane a working turn. The concurrency slot is
+// held across the retry and released exactly once.
+function attemptCli(req, res, { prompt, model, flags, canRetry, started }) {
+  const args = ['exec', '--skip-git-repo-check', '-C', os.tmpdir(), '-s', 'read-only', '--json', ...flags];
   if (model && !model.includes(':')) args.push('-m', model);
   args.push('-');
-  const started = Date.now();
   const child = spawn(CMD_CODE, args, { env: { ...process.env, HOME, CODEX_HOME, PATH: path.dirname(CMD_CODE) + ':' + (process.env.PATH || '') } });
-  let stdout = '', stderr = '';
+  let stdout = '', stderr = '', settled = false;
   const timer = setTimeout(() => { try { child.kill('SIGTERM'); } catch { /* gone */ } }, 180000);
-  let released = false;
-  const done = () => { if (released) return; released = true; releaseCli(); };
+  const finish = (fn) => { if (settled) return; settled = true; clearTimeout(timer); fn(); };
   child.stdin.on('error', () => {});
   child.stdin.write(prompt);
   child.stdin.end();
   child.stdout.on('data', (d) => { stdout += d.toString(); });
   child.stderr.on('data', (d) => { stderr += d.toString(); });
-  child.on('error', (e) => { done(); clearTimeout(timer); json(res, 500, { error: `spawn failed: ${e.message}`, box: BOX_ID }); });
-  child.on('close', (code) => {
-    done();
-    clearTimeout(timer);
+  child.on('error', (e) => finish(() => { releaseCli(); json(res, 500, { error: `spawn failed: ${e.message}`, box: BOX_ID }); }));
+  child.on('close', (code) => finish(() => {
     let content = '', usage = null;
     for (const line of stdout.split('\n')) {
       const t = line.trim();
@@ -313,10 +337,19 @@ function spawnCli(req, res, payload) {
       if (evt.type === 'item.completed' && evt.item && evt.item.type === 'agent_message' && typeof evt.item.text === 'string') content = evt.item.text;
       else if (evt.type === 'turn.completed' && evt.usage) usage = evt.usage;
     }
-    if (!content.trim()) return json(res, code === 0 ? 502 : 500, { error: (stderr || `exit ${code}`).slice(0, 500), box: BOX_ID });
+    if (!content.trim()) {
+      const errText = stderr || `exit ${code}`;
+      if (canRetry && code !== 0 && /Error loading config\.toml|invalid transport/i.test(errText)) {
+        log(`cli retry without -c overrides: ${errText.replace(/\s+/g, ' ').slice(0, 140)}`);
+        return attemptCli(req, res, { prompt, model, flags: [], canRetry: false, started });
+      }
+      releaseCli();
+      return json(res, code === 0 ? 502 : 500, { error: errText.slice(0, 500), box: BOX_ID });
+    }
+    releaseCli();
     log(`cli ok ${Date.now() - started}ms`);
     json(res, 200, { content: content.trim(), usage, ms: Date.now() - started, box: BOX_ID });
-  });
+  }));
 }
 
 const server = http.createServer(async (req, res) => {
