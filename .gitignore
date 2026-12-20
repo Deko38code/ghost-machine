@@ -292,3 +292,8 @@ phantom_TBD/
 # user object, so it must never reach this PUBLIC repo (CLAUDE.md §67.3). Nothing here
 # is source; the work it produced is committed in the project it belongs to.
 /.tmp-patch/
+
+# Scam-lab case data — victim PII, scammer infrastructure, wallet clusters and
+# captured evidence live here. This tree is PUBLIC (ghost-machine), so the whole
+# lab stays out of it (CLAUDE.md §67.3). Nothing in it is source for this repo.
+/scamlab/
