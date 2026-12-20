@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; frame-src https://skiv.com https://*.skiv.com https://muse.ai; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Muse Harness — skiv.com / muse.ai video embeds</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0f0d'/%3E%3Cpath d='M8 22V10l8 7 8-7v12' fill='none' stroke='%2300ff41' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">◈</span>
+    <span class="brand-text">
+      <strong>MUSE HARNESS</strong>
+      <small>skiv.com &amp; muse.ai video embeds</small>
+    </span>
+  </div>
+  <div class="top-right">
+    <span class="chip" id="mode-chip" title="Where the list is stored">client mode</span>
+    <span class="chip" id="save-chip" title="Last save">ready</span>
+    <button class="btn ghost" id="btn-defaults" type="button">Defaults</button>
+    <button class="btn ghost" id="btn-import" type="button">Import</button>
+    <button class="btn ghost" id="btn-export" type="button">Export</button>
+    <input type="file" id="file-import" accept="application/json,.json" hidden>
+  </div>
+</header>
+
+<main>
+  <section class="addbar" aria-label="Add a video">
+    <form id="add-form" autocomplete="off">
+      <input id="add-input" type="text" inputmode="url" spellcheck="false"
+             placeholder="Paste a skiv.com / muse.ai URL, or a video ID" aria-label="Video URL or ID">
+      <select id="add-host" aria-label="Host">
+        <option value="auto">Auto host</option>
+        <option value="skiv.com">skiv.com</option>
+        <option value="muse.ai">muse.ai</option>
+      </select>
+      <button class="btn primary" type="submit">Add video</button>
+      <button class="btn ghost" id="bulk-toggle" type="button" aria-expanded="false">Bulk add</button>
+    </form>
+    <div id="bulk-wrap" hidden>
+      <textarea id="bulk-input" rows="4" spellcheck="false"
+        placeholder="One URL or ID per line"></textarea>
+      <div class="bulk-actions">
+        <button class="btn primary" id="bulk-add" type="button">Add all</button>
+        <span class="hint" id="bulk-hint"></span>
+      </div>
+    </div>
+    <p class="hint" id="add-hint">Accepts https://skiv.com/v/ID, https://skiv.com/embed/ID, https://muse.ai/embed/ID, or a bare ID.</p>
+  </section>
+
+  <section class="toolbar" aria-label="Filter videos">
+    <label class="search">
+      <span aria-hidden="true">⌕</span>
+      <input id="search" type="search" placeholder="Filter by title, group, host or ID (press /)" aria-label="Filter videos">
+    </label>
+    <div class="filters" role="group" aria-label="Host filter">
+      <button class="seg is-on" data-filter="all" type="button">All</button>
+      <button class="seg" data-filter="skiv.com" type="button">Skiv</button>
+      <button class="seg" data-filter="muse.ai" type="button">Muse</button>
+    </div>
+    <span class="count" id="count">0 videos</span>
+    <button class="btn danger-ghost" id="btn-clear" type="button">Clear list</button>
+  </section>
+
+  <details id="collection" class="collection">
+    <summary>
+      <span class="sum-text">Collection embed</span>
+      <small>embed-search.min.js &middot; global video collection &amp; playlist</small>
+    </summary>
+    <div class="coll-body">
+      <div class="coll-grid">
+        <label class="field coll-wide"><span>Collection ID or URL</span>
+          <input id="coll-id" type="text" spellcheck="false" placeholder="https://skiv.com/embed-collection/ID or just the ID"></label>
+        <label class="field"><span>View</span>
+          <select id="coll-view">
+            <option value="grid">grid</option>
+            <option value="tiles">tiles</option>
+            <option value="list">list</option>
+          </select></label>
+        <label class="field"><span>Size</span>
+          <select id="coll-size">
+            <option value="small">small</option>
+            <option value="medium">medium</option>
+            <option value="large">large</option>
+          </select></label>
+        <label class="field"><span>Style</span>
+          <select id="coll-style">
+            <option value="tiny">tiny</option>
+            <option value="small">small</option>
+            <option value="large">large</option>
+            <option value="detailed">detailed</option>
+          </select></label>
+        <label class="field"><span>Sort</span>
+          <select id="coll-sort">
+            <option value="-uploaded">newest first</option>
+            <option value="uploaded">oldest first</option>
+            <option value="title">title A&rarr;Z</option>
+            <option value="-title">title Z&rarr;A</option>
+            <option value="duration">shortest first</option>
+            <option value="-duration">longest first</option>
+          </select></label>
+      </div>
+
+      <div class="coll-flags">
+        <label class="opt"><input type="checkbox" id="coll-search"><span>search box</span></label>
+        <label class="opt"><input type="checkbox" id="coll-toolbar"><span>toolbar</span></label>
+        <label class="opt"><input type="checkbox" id="coll-autoplay"><span>autoplay results</span></label>
+      </div>
+
+      <div class="coll-actions">
+        <button class="btn tiny primary" id="coll-copy-script" type="button">Copy collection script</button>
+        <button class="btn tiny" id="coll-copy-iframe" type="button">Copy collection iframe</button>
+        <button class="btn tiny" id="coll-copy-playlist" type="button">Copy playlist</button>
+        <button class="btn tiny ghost" id="coll-open" type="button">Open live preview &nearr;</button>
+      </div>
+
+      <p class="hint" id="coll-playlist-count"></p>
+      <div id="coll-preview" class="coll-preview"></div>
+
+      <p class="hint">Script mode loads <code>embed-search.min.js</code>, which already contains the player &mdash; the player and search scripts must never be loaded on the same page. The frame above is the documented <code>/embed-collection/</code> player; the live <code>SkivCollection</code> runs on <code>collection-preview.html</code> under its own strict CSP.</p>
+    </div>
+  </details>
+
+  <section id="grid" class="grid" aria-live="polite"></section>
+
+  <section id="empty" class="empty" hidden>
+    <p class="empty-mark" aria-hidden="true">◈</p>
+    <h2>No videos yet</h2>
+    <p>Paste a Skiv or Muse URL above. Skiv embeds preview live in the iframe; Muse entries are kept as launch links because muse.ai refuses to be framed (<code>X-Frame-Options: SAMEORIGIN</code>).</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <span id="foot-mode">Client mode keeps the list in this browser (localStorage).</span>
+  <span class="dot" aria-hidden="true">·</span>
+  <span>No build step. No secrets. No tracking.</span>
+</footer>
+
+<div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="modal-title">Preview</h2>
+      <button class="btn ghost" id="modal-close" type="button" aria-label="Close">✕</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<pre id="diag" hidden></pre>
+
+<script src="app.js"></script>
+</body>
+</html>

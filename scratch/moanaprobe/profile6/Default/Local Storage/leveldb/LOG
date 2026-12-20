@@ -1,0 +1,5 @@
+2026/12/21-00:09:01.149 74688 Creating DB /home/ghost/scratch/moanaprobe/profile6/Default/Local Storage/leveldb since it was missing.
+2026/12/21-00:09:01.328 74688 Delete type=3 #1
+2026/12/21-00:09:33.881 74688 Level-0 table #5: started
+2026/12/21-00:09:33.911 74688 Level-0 table #5: 17936 bytes OK
+2026/12/21-00:09:33.919 74688 Delete type=0 #3

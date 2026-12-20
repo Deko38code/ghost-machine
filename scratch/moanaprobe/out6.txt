@@ -1,0 +1,50 @@
+TABS>> [{"src":"smashy","txt":"💥 Smashy","vis":false},{"src":"vidsrcsu","txt":"🔥 VidSrc Su","vis":false},{"src":"vidnest","txt":"🪹 VidNest","vis":false},{"src":"server","txt":"⚡ My Server","vis":false},{"src":"vidsrcpm","txt":"PM","vis":false},{"src":"vidsrc2","txt":"⚡ VidSrc","vis":false},{"src":"videasy","txt":"HD · Offline","vis":false},{"src":"moanatv","txt":"🌴 MoanaTV","vis":false},{"src":"vidrock","txt":"🪨 VidRock","vis":false},{"src":"vidfast","txt":"⚡ VidFast","vis":false},{"src":"vidup","txt":"🔼 VidUp","vis":false},{"src":"vidsrcfyi","txt":"🔬 VidSrc.fyi","vis":false},{"src":"anyembed","txt":"🌐 AnyEmbed","vis":false},{"src":"vidsrcio","txt":"🆕 IO","vis":false},{"src":"embed2","txt":"2️⃣ 2Embed","vis":false},{"src":"embedrev","txt":"🔁 Rev","vis":false},{"src":"multiembed","txt":"🔗 Multi","vis":false},{"src":"embed2skin","txt":"🎭 Skin","vis":false},{"src":"playmogo","txt":"🎬 Playmogo","vis":false},{"src":"direct","txt":"🔗 Direct URL","vis":false},{"src":"portal","txt":"💀 Portal","vis":false}]
+clicked moanatv tab
+AFTER MOANATV>> {
+ "vids": [
+  {
+   "src": "http://10.0.0.210:8081/assets/macattack/intro.mp4",
+   "rs": 4,
+   "dur": 15,
+   "t": 6
+  },
+  {
+   "src": "http://10.0.0.210:8081/assets/macattack/intro.mp4",
+   "rs": 4,
+   "dur": 15,
+   "t": 0
+  },
+  {
+   "src": "http://10.0.0.210:8081/assets/macattack/intro.mp4",
+   "rs": 4,
+   "dur": 15,
+   "t": 0
+  },
+  {
+   "src": "http://10.0.0.210:8081/assets/macattack/intro.mp4",
+   "rs": 4,
+   "dur": 15,
+   "t": 0
+  },
+  {
+   "src": "http://10.0.0.210:8081/assets/macattack/intro.mp4",
+   "rs": 0,
+   "dur": null,
+   "t": 0
+  },
+  {
+   "src": "http://10.0.0.210:8081/assets/macattack/intro.mp4",
+   "rs": 0,
+   "dur": null,
+   "t": 0
+  }
+ ],
+ "iframes": [
+  "https://moanatv.lfmx.app/movie/watch/X7Rbb5HT",
+  "https://accounts.google.com/gsi/button?type=standard&theme=outline&size=large&text=signin_with&shape=pill&logo_alignment=left&is_fedcm_supported=false&ux_mode=popup&fedcm_button=false&client_id=123781743512-63k1jsprgptp39549nh3q7av6ph6p0fn.apps.googleusercontent.com&iframe_id=gsi_244148_577257&cas=0s5G9HYy8%2B2SG5BR2%2B6nFM4M9IKqKZmB3zdJKrmy8YY"
+ ],
+ "active": [
+  "moanatv"
+ ]
+}
+DONE

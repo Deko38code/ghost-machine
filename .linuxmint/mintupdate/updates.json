@@ -1,12 +1,6 @@
 {
-  "updates": {
-    "mintupdate": {
-      "type": "package",
-      "since": "2026.12.20",
-      "days": 1
-    }
-  },
+  "updates": {},
   "version": 1,
-  "checked": "2026.12.20",
+  "checked": "2026.12.21",
   "notified": "2026.10.06"
 }

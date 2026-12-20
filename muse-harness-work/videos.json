@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "updatedAt": "2026-12-20T00:00:00.000Z",
+  "defaults": {
+    "autoplay": false,
+    "loop": false,
+    "muted": true,
+    "logo": true,
+    "search": true,
+    "title": true,
+    "controls": true,
+    "subtitles": false,
+    "share": false,
+    "resume": false,
+    "start": 0,
+    "width": "100%"
+  },
+  "collection": {
+    "id": "",
+    "view": "grid",
+    "size": "medium",
+    "style": "small",
+    "sort": "-uploaded",
+    "search": true,
+    "toolbar": true,
+    "resultAutoplay": false
+  },
+  "videos": []
+}

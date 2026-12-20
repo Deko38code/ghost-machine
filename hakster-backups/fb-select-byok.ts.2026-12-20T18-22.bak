@@ -1,0 +1,32 @@
+// Select a saved ChatGPT (Codex Pro) connection as freebuff's active provider,
+// using the CLI's own saveSettings so the file goes through loadSettings/
+// validateSettings (allowlist + revision check) exactly as the TUI would.
+import { createBunByokConnectionStore } from '/home/ghost/freebuff/sdk/src/byok.ts'
+import { saveSettings, loadSettings } from '/home/ghost/freebuff/cli/src/utils/settings.ts'
+
+const want = process.argv[2] || 'gpt-6-luna'
+const store = createBunByokConnectionStore()
+const all = await store.list()
+const pick = all.find((c) => c.model === want && c.provider === 'chatgpt')
+if (!pick) {
+  console.log('not found:', want, '| chatgpt models:', all.filter((c) => c.provider === 'chatgpt').map((c) => c.model).join(', '))
+  process.exit(1)
+}
+
+console.log('before:', JSON.stringify(loadSettings().byokConnection ?? null))
+saveSettings({
+  byokConnection: {
+    id: pick.id,
+    revision: pick.revision,
+    provider: pick.provider,
+    model: pick.model,
+  },
+})
+const after = loadSettings().byokConnection
+console.log('after :', JSON.stringify(after))
+console.log('match :', after?.id === pick.id && after?.revision === pick.revision)
+
+// Proof the selection resolves to a usable credential (key from OS keychain).
+const resolved = await store.resolve({ id: pick.id, revision: pick.revision })
+console.log('resolve:', pick.model, '| key len', resolved.apiKey ? resolved.apiKey.length : 0,
+  '| accessToken()', typeof resolved.accessToken === 'function' ? 'present' : 'absent')

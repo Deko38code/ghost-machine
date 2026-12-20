@@ -2902,3 +2902,160 @@ origin/main`, and the tree re-read **clean** afterwards. The home repo `/home/gh
 and left untouched: it holds another session's staged `.venvs/`, `.muse-agent/`, `.log/` and `.gitignore`
 work from 2026-12-14, has no upstream by design, and its index is owned by the auto-backup — reported, not
 swept (§49.4, §67, §70.6).
+
+---
+
+## 72. Every Commit Reaches The Installed App — The Worker Version Is The Build, Never A Literal (2026-12-21)
+
+_Appended 2026-12-21 at the owner's direction ("its the pwa install make sure they get updates cinevauilt";
+"and make sure pwa always gets updates when we push and commit add rule"). Nothing above this line was
+rewritten, reordered or removed — an appended entry, exactly as §35–§71 were. Backups taken and
+hash-verified identical before the append: `CLAUDE.md.bak-20261220T164816Z` (212,433 B, sha256
+`405bcacfa06d…`), `AGENTS.md.bak-20261220T164816Z` (152,891 B, sha256 `cf00f09d02a5…`),
+`haksterAi/AGENTS.md.bak-20261220T164816Z` (153,208 B, sha256 `bff0b78f777c…`). The backup stamp is the
+box's UTC reading; the section date is its local date (2026-12-21, UTC+08:45)._
+
+**Why: an installed app is a separate delivery target, and it silently stopped being one.** On 2026-12-21
+an installed CineVault PWA had received none of the changes made since 2026-12-14. `sw.js` carried a
+literal `const VERSION = 'cv-pwa-v1'` while the page and every bundle moved on, so the worker's bytes never
+changed, `install` never re-ran, the install-day caches were never rotated, and nothing on the client asked
+for a new worker after first launch. The browser was told, correctly, that there was nothing new. A commit
+that reaches GitHub and the origin's disk has still reached nobody's installed app unless the worker moves.
+
+1. **The worker's version IS the build.** `/sw.js` is served by `server.js`, never as a static file. The
+   route (`server.js`, added 2026-12-21) reads the same composite stamp `cvBustIndexHtml()` renders the
+   page's `?v=` tags from — index.html's mtime/size plus every referenced asset's — hashes it together with
+   `sw.js`'s own mtime and size, and injects `const VERSION = 'cv-<10 hex>';` into the body. The page's asset
+   tag and the worker's version therefore come from one source and cannot disagree. There is no literal
+   version to forget, no manual bump, and no second release step.
+
+2. **Never cached, anywhere on the path.** The worker answers `Cache-Control: no-cache, no-store,
+   must-revalidate`, `Pragma: no-cache`, `Service-Worker-Allowed: /` and `X-CV-Build: cv-…`. Cloudflare is
+   not allowed to pin it (`cf-cache-status: BYPASS`). The static `sw.js` on disk is a template; the bytes a
+   browser receives are the stamped ones.
+
+3. **The client asks by itself, with no user step.** The page registers `/sw.js` with
+   `updateViaCache: 'none'` and re-checks with `reg.update()` at launch, every 30 minutes, and on every
+   return to the foreground (`visibilitychange`). An installed app left open for days without a navigation
+   still checks; there is no "click to update".
+
+4. **It lands without hurting the viewer.** A changed controller reloads the page — except while a picture
+   is playing, where the update is held and a chip is offered, and it lands when the film or episode
+   **ends** or is **paused**. The first install is never treated as an update (`cvSwHadController`), so a
+   first-time visitor is never reloaded under.
+
+5. **An installed copy rotates its caches.** A new version re-runs `install`, the install-day shell and
+   asset caches are deleted, and the newest navigation is kept as the offline shell. An offline copy is the
+   last version it actually installed — never the install-day snapshot.
+
+6. **A commit is not delivered until the origin serves the new bytes.** The Lenovo (`10.0.0.210`,
+   `/home/ghost/cine-vault-live-20261129`) is the origin `flixchill.link` serves from; the Dell is the source
+   (§68.1). Delivering therefore means: the changed served files are on the origin, `/` references the new
+   bundle, and `/sw.js` answers a **different** `VERSION` than it did before the change. Pushed to GitHub
+   and absent from the origin's disk has reached nobody's app (§50.2, §50.3).
+
+7. **A server-only change does not rotate the worker, and that is correct.** The stamp covers the served
+   page and its referenced assets; a commit touching only `server.js` — a route, a resolver, a proxy rule —
+   alters no client bytes, so there is nothing for an installed app to install. The report says which of
+   the two happened; it never claims a client update that did not occur (§10, §13, §50.1).
+
+8. **One restart to introduce the stamping route; none after that.** Served assets are read from disk per
+   request, so an asset change lands immediately. The `/sw.js` route lives in `server.js`, so the build that
+   introduced it reached clients on the origin's next idle-guarded restart (§57); from then on the version
+   rotates with the files and needs no bounce.
+
+9. **Pinned by a probe, not by a comment.** `node scripts/pwa-update-probe.mjs [--live]` proves all three
+   layers (§66): `server.js` stamps the worker and never caches it; `sw.js` is stampable, accepts
+   `SKIP_WAITING` and never serves its own URL from a cache; the page registers, checks on a timer and on
+   foreground, reloads on `controllerchange`, ignores the first install, holds under playback and lands on
+   `ended`; the derivation yields the same version for the same build and a new one for a changed asset
+   **or** a changed worker; and with `--live` the public door answers `200`, stamped, with `VERSION` equal
+   to `X-CV-Build` and uncached. A change to this path is done only when the probe passes (§13, §50.1).
+
+10. **Nothing else moves.** No model, route, provider order, rate, plan or allowance changes (§19.3, §22.4,
+    §26). Live TV's locked configuration is untouched (§68, §69) and no restart happens outside the idle
+    guard (§57). Nothing is written into Junkalot, PhantomIDE or HaksterAI (§16). This section governs one
+    thing: how a CineVault commit reaches an app that is already installed.
+
+Verified at adoption, 2026-12-20T16:48Z (box local 2026-12-21T01:33): `node --check` clean on the probe;
+`node scripts/pwa-update-probe.mjs --live` **25/25** pass; the live door `https://flixchill.link/sw.js`
+answered `200` with `x-cv-build: cv-817d1f5fd2`, `cache-control: no-cache, no-store, must-revalidate`,
+`service-worker-allowed: /`, `cf-cache-status: BYPASS`, and the served body carrying
+`const VERSION = 'cv-817d1f5fd2'`; the served page carried the update logic (register + `reg.update()` +
+`visibilitychange` + `controllerchange`, 5 matches) and referenced `js/app-760.js?v=90789e83c3`, which
+answers `200` from the door. The three rulebooks were backed up and hash-verified identical before this
+append (`sha256sum` returned two equal hashes per pair; 212,433 B / 152,891 B / 153,208 B unchanged at backup
+time).
+
+---
+
+## 73. Every Copy Stays In Sync — One Checker Says So (2026-12-21)
+
+_Appended 2026-12-21 at the owner's direction ("always keep all copies in sync"). Nothing above this line
+was rewritten, reordered or removed — an appended entry, exactly as §35–§72 were. Backups taken and
+hash-verified identical before the append: `CLAUDE.md.bak-20261220T165722Z` (219,092 B, sha256
+`9a26b1feb76206ae…`), `AGENTS.md.bak-20261220T165722Z` (159,550 B, sha256 `f777970411b7886b…`),
+`haksterAi/AGENTS.md.bak-20261220T165722Z` (159,867 B, sha256 `ab8c6c8f5b3243d5…`). The backup stamp is the
+box's UTC reading; the section date is its local date (2026-12-21, UTC+08:45)._
+
+**Why: a copy that is "probably current" is the same as a copy that is stale.** On 2026-12-21 the
+CineVault served set was already byte-identical on both boxes, but the haksterAi standby had been **HELD
+for 33 hours** on a false gate — the router's process-lifetime `failovers` counter had reset on a restart
+(112 vs a 2680 baseline) while `logs/failover-sync.dbfp` was **0 bytes**, which disabled the script's own
+"the standby's database is unchanged … nothing to lose, continuing" path. Both standby slots were running
+as peers, so the idle slot refused the database swap. None of that was visible without measuring.
+
+`/home/ghost/CLAUDE.md` is now **§1–§73**. §73 is **"Every Copy Stays In Sync — One Checker Says So"**.
+
+1. **The copy pairs, and each one's owner.** CineVault: the Dell source `/home/ghost/cine-vault-live` ↔
+   the Lenovo origin `/home/ghost/cine-vault-live-20261129` (the served set — html, `js/`, `css/`, `lib/`,
+   root manifest/icon — never a `.bak`, never a per-box `.env` / `ecosystem.config.js`). HaksterAI: the
+   primary HEAD ↔ the standby slot the door serves. Memory banks: primary ↔ standby, **content-keyed**
+   (§53). Rulebooks: `CLAUDE.md` / `/home/ghost/AGENTS.md` / `haksterAi/AGENTS.md` — every numbered section
+   identical. Git: HEAD ↔ `origin/main` on every repo that has an upstream (§70).
+
+2. **One read-only checker answers all of it.** `scripts/all-copies-sync-check.sh` measures seven items —
+   CineVault served set, CineVault git, HaksterAI git, HaksterAI served commit, memory banks, rulebook
+   parity, and whether the standby holds any row the primary lacks — and reports **OK / DRIFT** per item,
+   exit `1` on any drift, `2` on usage. It never starts, stops, restarts, copies or edits anything. A
+   session that claims copies are in sync runs it and shows its output (§13, §50.1, §66.4).
+
+3. **Sync through the sanctioned tool, never a hand copy.** Slots, database and banks move by
+   `scripts/failover-sync.sh` (blue-green: install into the idle slot, boot, switch, then stop the old —
+   §41.4); the rulebook mirror and the CineVault served set move by their own §41 / §68 paths. A manual
+   `cp`/`rsync` across boxes is not a sync — it skips the DB snapshot API, the `--prev` rollback and the
+   bank union, and it is how a copy silently stops matching.
+
+4. **A hold is resolved only on evidence, never to make a number look better.** The false hold above was
+   cleared after proving, read-only, that **no table on either standby slot holds more rows than the
+   primary** (all 46 tables; standby 8,040 / 8,030 vs primary 8,497). The baselines
+   (`logs/failover-sync.state`, `logs/failover-sync.dbfp`) were then written from that measured state and
+   the sync was re-run. Where the standby *does* hold a row the primary lacks, the sync still holds and the
+   owner decides which copy wins (§41.5, §15) — the checker's item 7 is what makes that visible in one line.
+
+5. **A stale idle slot is stopped through the control script, never a raw kill.** `hakster-standby-ctl.sh
+   stop <port>` is the tool that frees an idle slot for an install; a slot that is *serving* is never
+   stopped (§0, §37, §45, §49.6). Measured this session: the active slot and the door answered `200`
+   throughout the switch.
+
+6. **Verified on the surface the user meets.** A copy is in sync when the surface reads current — the
+   public door `200` with the expected `X-CV-Build` / version, the standby `/api/version` carrying the
+   primary's commit (`4e8015b`), the banks reporting `EQUAL local 906 / peer 906`, the rulebook section
+   hash equal across the three files. "I copied it" without that reading is not a sync (§10, §13).
+
+7. **Lenovo work is still saved to the SSD, secrets excluded (§65).** A session that changes the standby
+   leaves its artifacts on `/media/ghost/ssd`; a copy of the primary snapshot and any credential-derived
+   material (key hashes, sealed client keys) stays off the exfat drive and the exclusion is stated.
+
+8. **Nothing else moves.** No model, route, provider order, rate, plan or allowance changes (§19.3, §22.4,
+   §26); live TV's locked config is untouched (§68, §69); no service is bounced for a display (§37, §45).
+   HaksterAI, CineVault and the rulebooks each stay within their own project (§16).
+
+Verified at adoption, 2026-12-21: `scripts/all-copies-sync-check.sh` **7/7 OK**, exit 0 — CineVault
+served set **44/44** identical, cine-vault git `LEVEL 3625160`, haksterAi git `LEVEL 4e8015b`, standby door
+carries `4e8015b`, banks `EQUAL local 906 / peer 906`, §72 identical across 3 files, no standby table
+exceeds the primary. `failover-sync.sh` completed blue-green (DB `87093b72…` installed, router switched to
+3592, old slot 3591 stopped, door `200`); `stuck-check.sh` clean; Lenovo artifacts saved to
+`/media/ghost/ssd/haksterai-backup-copies-sync-20261220T165701Z`. The only failure in the session was the
+first sync attempt, which correctly refused the DB swap while the idle slot was live — reported, then
+cleared by stopping that slot through the ctl, never a second attempt at the same command (§50.3).

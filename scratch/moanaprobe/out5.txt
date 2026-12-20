@@ -1,0 +1,61 @@
+SEARCH>> {"childCount":27,"kids":[{"tag":"DIV","id":"tt0133093","cls":"movie-card","txt":"▶ Play ℹ️ Info ☆ 👍 👎 The Matrix ⭐ —"},{"tag":"DIV","id":"603","cls":"movie-card","txt":"▶ Play ℹ️ Info ☆ 👍 👎 The Matrix 1999 ⭐"},{"tag":"DIV","id":"624860","cls":"movie-card","txt":"▶ Play ℹ️ Info ☆ 👍 👎 The Matrix Resurr"},{"tag":"DIV","id":"604","cls":"movie-card","txt":"▶ Play ℹ️ Info ☆ 👍 👎 The Matrix Reload"},{"tag":"DIV","id":"605","cls":"movie-card","txt":"▶ Play ℹ️ Info ☆ 👍 👎 The Matrix Revolu"}]}
+CLICK>> {"ok":true,"id":"tt0133093","txt":"\n      \n      \n        ▶ Play\n        ℹ️"}
+STATE>> {"modalOpen":false,"playerOpen":true,"playerTitle":"The Matrix","buttons":["hero-play","modal-close","modal-trailer","modal-watchlist","player-close","player-tv-picker-close","player-prev-btn","player-tv-picker-toggle","player-back-btn","player-play-btn","player-forward-btn","player-next-btn"]}
+PLAYBTN>> {"ok":false,"seen":["🔍","‹","›","☀️","▶ Watch Now","ℹ️ More Info","＋ Watchlist","‹","›","↻ Refresh picks","Start with verified email","Try 1 month — $1.99","Unlock full CLI — $40/mo","View terminal dashboard","Buy hour pack"]}
+PLAYER>> {
+ "vids": [
+  {
+   "src": "",
+   "rs": 0,
+   "dur": null,
+   "t": 0
+  },
+  {
+   "src": "blob:http://10.0.0.210:8081/4d420f4f-8c39-4701-9feb-66ca7e0edefe",
+   "rs": 4,
+   "dur": 8178,
+   "t": 10
+  },
+  {
+   "src": "http://10.0.0.210:8081/assets/macattack/intro.mp4",
+   "rs": 4,
+   "dur": 15,
+   "t": 12
+  },
+  {
+   "src": "http://10.0.0.210:8081/assets/macattack/intro.mp4",
+   "rs": 4,
+   "dur": 15,
+   "t": 0
+  },
+  {
+   "src": "http://10.0.0.210:8081/assets/macattack/intro.mp4",
+   "rs": 4,
+   "dur": 15,
+   "t": 0
+  },
+  {
+   "src": "http://10.0.0.210:8081/assets/macattack/intro.mp4",
+   "rs": 4,
+   "dur": 15,
+   "t": 0
+  },
+  {
+   "src": "http://10.0.0.210:8081/assets/macattack/intro.mp4",
+   "rs": 0,
+   "dur": null,
+   "t": 0
+  },
+  {
+   "src": "http://10.0.0.210:8081/assets/macattack/intro.mp4",
+   "rs": 0,
+   "dur": null,
+   "t": 0
+  }
+ ],
+ "iframes": [
+  "https://accounts.google.com/gsi/button?type=standard&theme=outline&size=large&text=signin_"
+ ],
+ "srcLabel": ""
+}
+DONE

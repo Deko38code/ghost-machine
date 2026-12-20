@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://skiv.com; style-src 'self' 'unsafe-inline'; img-src https: data:; frame-src https://skiv.com https://*.skiv.com; media-src https: blob:; connect-src https://skiv.com https://*.skiv.com; base-uri 'none'; form-action 'none'">
+<title>Collection preview — skiv.com</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0f0d'/%3E%3Cpath d='M8 22V10l8 7 8-7v12' fill='none' stroke='%2300ff41' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; padding: 0; background: #0b0f0d; color: #d8ffe6; }
+  body {
+    font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    padding: 14px;
+  }
+  h1 {
+    font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+    color: #00ff41; margin: 0 0 4px; font-weight: 700;
+  }
+  p.lead { margin: 0 0 14px; color: #7fa892; font-size: 12px; }
+  code { color: #b9ffd4; }
+  #coll-shell { display: grid; gap: 12px; }
+  #skiv-search { max-width: 520px; }
+  #skiv-player { min-height: 120px; }
+  #skiv-results { min-height: 60px; }
+  .err {
+    display: none; margin: 0 0 14px; padding: 10px 12px;
+    border: 1px solid #ff415a55; border-radius: 8px;
+    background: #ff415a12; color: #ffb3bf; font-size: 12px;
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .err.on { display: block; }
+</style>
+</head>
+<body>
+
+<h1>Collection preview</h1>
+<p class="lead">Runs <code>SkivCollection</code> from <code>embed-search.min.js</code>. The player is bundled inside that script, so this page never loads <code>embed-player.min.js</code>.</p>
+
+<div id="err" class="err" role="alert"></div>
+
+<div id="coll-shell">
+  <div id="skiv-search"></div>
+  <div id="skiv-player"></div>
+  <div id="skiv-results"></div>
+</div>
+
+<script src="https://skiv.com/static/js/embed-search.min.js"></script>
+<script src="collection-preview.js"></script>
+</body>
+</html>
