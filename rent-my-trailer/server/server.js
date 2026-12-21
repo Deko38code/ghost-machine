@@ -2939,7 +2939,12 @@ app.delete("/api/community/posts/:id", auth(true), (req, res) => {
 });
 
 /* Shared Dell-hosted campaign source. The widget feed is public and contains only active creatives. */
-const NETWORK_AD_IMAGE_HOSTS = new Set(["phantomide.com", "haksterai.com", "rmt.haksterai.com"]);
+// Amazon Associates creatives (SiteStripe) live on these fixed CDNs; allowlisted so the
+// public image proxy can serve them and the archiver can keep a local copy.
+const NETWORK_AD_IMAGE_HOSTS = new Set([
+  "phantomide.com", "haksterai.com", "rmt.haksterai.com",
+  "m.media-amazon.com", "ws-na.amazon-adsystem.com", "images-na.ssl-images-amazon.com",
+]);
 // Parrot LAN host feeding the template assets (http on :4000) — allowed so the
 // public image proxy can serve them; internet sites never touch it directly.
 const NETWORK_AD_LAN_IMAGE = { protocol: "http:", hostname: "10.0.0.251", port: "4000" };

@@ -5,7 +5,10 @@ import crypto from "node:crypto";
 const ARCHIVE_ROOT = "/home/ghost/backups/network-ads";
 const ASSET_ROOT = path.join(ARCHIVE_ROOT, "assets");
 const CAMPAIGN_ROOT = path.join(ARCHIVE_ROOT, "campaigns");
-const IMAGE_HOSTS = new Set(["phantomide.com", "haksterai.com", "rmt.haksterai.com"]);
+const IMAGE_HOSTS = new Set([
+  "phantomide.com", "haksterai.com", "rmt.haksterai.com",
+  "m.media-amazon.com", "ws-na.amazon-adsystem.com", "images-na.ssl-images-amazon.com",
+]);
 const MAX_IMAGE_BYTES = 15 * 1024 * 1024;
 const checkedAt = new Map();
 

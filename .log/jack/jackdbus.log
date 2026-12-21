@@ -166,3 +166,15 @@ Mon Dec 21 01:08:19 2026: Loading settings from "/home/ghost/.config/jack/conf.x
 Mon Dec 21 01:08:19 2026: [1m[31mERROR: failed to stat "/home/ghost/.config/jack/conf.xml", error is 2 (No such file or directory)[0m
 Mon Dec 21 01:08:19 2026: [1m[31mERROR: open() failed to open conf filename.[0m
 Mon Dec 21 01:08:19 2026: Listening for D-Bus messages
+Mon Dec 21 07:21:27 2026: ------------------
+Mon Dec 21 07:21:27 2026: Controller activated. Version 1.9.21 ([]) built on Sat Apr  6 09:59:24 2024
+Mon Dec 21 07:21:33 2026: Loading settings from "/home/ghost/.config/jack/conf.xml" using expat_2.6.1 ...
+Mon Dec 21 07:21:33 2026: [1m[31mERROR: failed to stat "/home/ghost/.config/jack/conf.xml", error is 2 (No such file or directory)[0m
+Mon Dec 21 07:21:33 2026: [1m[31mERROR: open() failed to open conf filename.[0m
+Mon Dec 21 07:21:33 2026: Listening for D-Bus messages
+Mon Dec 21 10:27:39 2026: ------------------
+Mon Dec 21 10:27:40 2026: Controller activated. Version 1.9.21 ([]) built on Sat Apr  6 09:59:24 2024
+Mon Dec 21 10:27:40 2026: Loading settings from "/home/ghost/.config/jack/conf.xml" using expat_2.6.1 ...
+Mon Dec 21 10:27:40 2026: [1m[31mERROR: failed to stat "/home/ghost/.config/jack/conf.xml", error is 2 (No such file or directory)[0m
+Mon Dec 21 10:27:40 2026: [1m[31mERROR: open() failed to open conf filename.[0m
+Mon Dec 21 10:27:40 2026: Listening for D-Bus messages

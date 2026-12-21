@@ -1,4 +1,6 @@
 # HSTS 1.0 Known Hosts database for GNU Wget.
 # Edit at your own risk.
 # <hostname>	<port>	<incl. subdomains>	<created>	<max-age>
+bitcoincore.org	0	1	1797820967	63072000
+raw.githubusercontent.com	0	0	1797821406	31536000
 picsum.photos	0	0	1795364206	15552000
