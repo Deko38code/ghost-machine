@@ -1,42 +1,6 @@
 {
-  "updates": {
-    "chromium": {
-      "type": "security",
-      "since": "2026.12.23",
-      "days": 1
-    },
-    "firefox": {
-      "type": "security",
-      "since": "2026.12.23",
-      "days": 1
-    },
-    "libcaca": {
-      "type": "security",
-      "since": "2026.12.23",
-      "days": 1
-    },
-    "liberror-perl": {
-      "type": "security",
-      "since": "2026.12.23",
-      "days": 1
-    },
-    "linux": {
-      "type": "kernel",
-      "since": "2026.12.23",
-      "days": 1
-    },
-    "linux-meta-hwe-7.0": {
-      "type": "kernel",
-      "since": "2026.12.23",
-      "days": 1
-    },
-    "xreader": {
-      "type": "package",
-      "since": "2026.12.23",
-      "days": 1
-    }
-  },
+  "updates": {},
   "version": 1,
-  "checked": "2026.12.23",
+  "checked": "2026.12.24",
   "notified": "2026.10.06"
 }
