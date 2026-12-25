@@ -3130,3 +3130,46 @@ in-session call remains (grep, bundle line 9902 now reads the read-only reader);
 probe read `stageNeedsInstall` → `false` for an unchanged dependency set and `true` for a changed one with
 `pending.json` and `ui-fb.mjs` byte-untouched. The §41 post-commit sync fired at 21:34:22Z and is reported
 from its log once it completes.
+
+## 75. Two Lanes At Junkalot — The Owner Runs The Platform, The Client Runs The Truck (2026-12-25)
+
+_Appended 2026-12-25 at the owner's direction ("add directive"), after a Junkalot audit he corrected with
+one line: "i do all of it emails ads ai servers i host". Nothing above this section was rewritten._
+
+**Why: the advice was aimed at someone who does not exist.** The audit closed with a list telling the client
+to chase realtors and collect Google reviews — work Deke already owns and runs. A recommendation addressed to
+the wrong lane is not advice; it is noise that hides the real work. This section fixes the lane for every
+future Junkalot session.
+
+1. **The platform is the owner's lane.** Email, follow-up and nudge automation, ads, the AI coach/terminal,
+   hosting, the servers, DNS and tunnels, the site build, and the databases are Deke's. Never write a
+   recommendation, checklist or "she should…" item that hands any of them to the client.
+
+2. **The truck is the client's lane.** Quoting, scheduling, doing the jobs, dump fees, crew, pricing and
+   reviews. That is the only work advice to the Junk-A-Lot client may name.
+
+3. **Every recommendation names its lane.** Unlabelled means Deke's, and it must arrive as something he can be
+   handed — a build, a route, a cron, an email flow, a data fix — never a chore for her.
+
+4. **The client's book is evidence, never a scratchpad.** No bulk status writes to `bookings.db` or
+   `client-invoices.db`: seven real leads (June–September inquiries) were flipped to `cancelled` in a single
+   second at `2026-11-03 06:51:16` by a bulk `UPDATE` that no code path performs, on a day with zero admin-UI
+   traffic. Status changes go row by row, through the app, and are logged.
+
+5. **A job that is not logged did not happen.** Revenue is what the books can prove. Cash jobs are entered
+   like any other, and a client's verbal revenue figure is never restated as verified — her books read
+   **$1,600 billed / $1,400 marked paid across 7 invoices**, with an average ticket of **$233** and zero
+   invoices linked to a booking.
+
+6. **Nothing else moves.** No model, route, provider order, rate, plan or allowance changes (§19.3, §22.4,
+   §26), and nothing is written into Junkalot, PhantomIDE or another project's tree (§16).
+
+Verified at adoption, 2026-12-25T02:02Z: timestamped backups taken and hash-verified **before** the append —
+`CLAUDE.md.bak-20261225T020206Z` (230,165 B, sha256 `0b4edf22a843…`), `AGENTS.md.bak-20261225T020206Z`
+(170,623 B, `e00fa27aa560…`), `haksterAi/AGENTS.md.bak-20261225T020206Z` (170,940 B, `e9590aaa6cd3…`), and all
+three files' full pre-append byte prefixes re-hashed identical afterwards, so nothing above this section was
+rewritten. The lane split is the owner's own statement ("i do all of it emails ads ai servers i host"). The
+book figures are read from the client's own `client-invoices.db` and `bookings.db` on Parrot through a
+throwaway copy with the WAL included — 31 bookings, 7 invoices, $1,600 billed / $1,400 marked paid, $233
+average ticket, 0 invoices linked to a booking, and the seven-row `cancelled` flip at `2026-11-03 06:51:16`.
+`CLAUDE.md` is now **§1–§75**.

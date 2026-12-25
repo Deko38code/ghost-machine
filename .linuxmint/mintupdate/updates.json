@@ -1,37 +1,6 @@
 {
-  "updates": {
-    "glibc": {
-      "type": "security",
-      "since": "2026.12.25",
-      "days": 1
-    },
-    "libheif": {
-      "type": "security",
-      "since": "2026.12.25",
-      "days": 1
-    },
-    "Sensors@claudiux": {
-      "type": "cinnamon",
-      "since": "2026.12.25",
-      "days": 1
-    },
-    "cpufreq@mtwebster": {
-      "type": "cinnamon",
-      "since": "2026.12.25",
-      "days": 1
-    },
-    "multicore-sys-monitor@ccadeptic23": {
-      "type": "cinnamon",
-      "since": "2026.12.25",
-      "days": 1
-    },
-    "sound150@claudiux": {
-      "type": "cinnamon",
-      "since": "2026.12.25",
-      "days": 1
-    }
-  },
+  "updates": {},
   "version": 1,
-  "checked": "2026.12.25",
+  "checked": "2026.12.26",
   "notified": "2026.10.06"
 }
