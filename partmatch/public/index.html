@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>PartMatch — fit parts to your exact board</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1210'/%3E%3Cpath d='M8 11h16M8 16h10M8 21h13' stroke='%2334d399' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#080c0b; --panel:#101715; --panel2:#16201d; --line:#223029;
+  --ink:#e6f1ec; --dim:#8ea39b; --faint:#5c6f68;
+  --acc:#34d399; --acc-dim:#0f3d2c;
+  --ok:#34d399; --tight:#fbbf24; --unk:#60a5fa; --bad:#f87171;
+  --r:10px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:70px;overflow-x:hidden}
+a{color:var(--acc);text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+
+header{position:sticky;top:0;z-index:20;background:rgba(8,12,11,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 12px 0}
+.brand{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.logo{width:26px;height:26px;border-radius:7px;background:linear-gradient(140deg,#34d399,#0e7490);
+  display:grid;place-items:center;font-weight:800;font-size:13px;color:#04110c;flex:0 0 auto}
+.brand h1{font-size:16px;margin:0;letter-spacing:-.02em;font-weight:700}
+.brand .tag{font-size:10px;color:var(--faint);margin-left:auto;text-align:right;line-height:1.2}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding-bottom:0}
+nav::-webkit-scrollbar{display:none}
+nav button{padding:9px 11px;font-size:12.5px;font-weight:600;color:var(--dim);
+  border-bottom:2px solid transparent;white-space:nowrap;transition:.15s}
+nav button.on{color:var(--acc);border-bottom-color:var(--acc)}
+nav button:hover{color:var(--ink)}
+
+main{padding:12px;max-width:1100px;margin:0 auto}
+section{display:none}
+section.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-bottom:10px}
+.card h2{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--faint);
+  margin:0 0 9px;font-weight:700;display:flex;align-items:center;gap:6px}
+.card h2 .count{margin-left:auto;font-weight:600;letter-spacing:0;text-transform:none;color:var(--dim)}
+label.f{display:block;font-size:11px;color:var(--dim);margin:0 0 4px;font-weight:600}
+input[type=text],input[type=number],input[type=url],select,textarea{
+  width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:8px;
+  padding:10px;font-size:15px;outline:none;transition:.15s}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(52,211,153,.12)}
+textarea{resize:vertical;min-height:70px}
+.row{display:flex;gap:8px}
+.row>*{flex:1;min-width:0}
+.field{margin-bottom:9px}
+.btn{background:var(--acc);color:#04110c;font-weight:700;padding:12px;border-radius:9px;
+  width:100%;font-size:15px;transition:.15s;display:flex;align-items:center;justify-content:center;gap:7px}
+.btn:active{transform:scale(.985)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.btn.ghost{background:var(--panel2);color:var(--dim);border:1px solid var(--line);font-weight:600;font-size:13px;padding:9px}
+.btn.ghost:hover{color:var(--ink);border-color:var(--faint)}
+
+.sug{position:relative}
+.sug ul{position:absolute;top:100%;left:0;right:0;z-index:30;list-style:none;margin:3px 0 0;padding:0;
+  background:var(--panel2);border:1px solid var(--line);border-radius:9px;overflow:hidden;
+  max-height:260px;overflow-y:auto;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+.sug ul:empty{display:none}
+.sug li{padding:10px;border-bottom:1px solid var(--line);font-size:13.5px;cursor:pointer}
+.sug li:last-child{border-bottom:0}
+.sug li:hover,.sug li.hl{background:var(--acc-dim)}
+.sug li small{display:block;color:var(--faint);font-size:11px;margin-top:2px}
+
+.board-info{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pill{font-size:11px;padding:4px 8px;border-radius:20px;background:var(--panel2);
+  border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.pill.acc{color:var(--acc);border-color:var(--acc-dim);background:var(--acc-dim)}
+
+.verdict{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;
+  padding:3px 8px;border-radius:6px;letter-spacing:.02em;white-space:nowrap}
+.v-FIT_VERIFIED{background:rgba(52,211,153,.15);color:var(--ok);border:1px solid rgba(52,211,153,.35)}
+.v-FIT_TIGHT{background:rgba(251,191,36,.14);color:var(--tight);border:1px solid rgba(251,191,36,.35)}
+.v-UNKNOWN{background:rgba(96,165,250,.14);color:var(--unk);border:1px solid rgba(96,165,250,.35)}
+.v-NO_FIT{background:rgba(248,113,113,.14);color:var(--bad);border:1px solid rgba(248,113,113,.35)}
+
+.result{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  margin-bottom:8px;overflow:hidden;transition:.15s}
+.result.best{border-color:var(--acc-dim);box-shadow:0 0 0 1px rgba(52,211,153,.25)}
+.result .top{padding:11px 12px;display:flex;flex-direction:column;gap:6px;cursor:pointer}
+.result .name{font-weight:700;font-size:14.5px;line-height:1.25;display:flex;gap:7px;align-items:baseline;flex-wrap:wrap}
+.result .name span.m{color:var(--faint);font-weight:500;font-size:12px}
+.result .why{font-size:12.5px;color:var(--dim);line-height:1.4}
+.result .meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.result .body{display:none;padding:0 12px 12px;border-top:1px solid var(--line);margin-top:2px}
+.result.open .body{display:block}
+.chk{display:flex;gap:7px;padding:6px 0;border-bottom:1px dotted var(--line);font-size:12px;align-items:flex-start}
+.chk:last-child{border-bottom:0}
+.chk .ico{flex:0 0 14px;margin-top:1px;font-size:11px}
+.chk .lbl{font-weight:600;color:var(--ink);white-space:nowrap}
+.chk .det{color:var(--faint);font-size:11.5px;line-height:1.35}
+.i-pass{color:var(--ok)} .i-fail{color:var(--bad)} .i-warn{color:var(--tight)}
+.i-unknown{color:var(--unk)} .i-info{color:var(--faint)}
+
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin-top:10px}
+.links a{background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:8px 4px;
+  text-align:center;font-size:11.5px;color:var(--dim);transition:.15s}
+.links a:hover{border-color:var(--acc);color:var(--acc)}
+
+.specgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+.spec{background:var(--panel2);border-radius:7px;padding:7px 9px}
+.spec b{display:block;font-size:9.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.spec span{font-size:13px;font-weight:600}
+
+.empty{text-align:center;color:var(--faint);padding:26px 12px;font-size:13px;line-height:1.6}
+.spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(4,17,12,.3);
+  border-top-color:#04110c;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+#trace{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;line-height:1.5;
+  background:#070a09;border:1px solid var(--line);border-radius:8px;padding:10px;
+  max-height:230px;overflow-y:auto;white-space:pre-wrap;word-break:break-word;color:var(--dim)}
+#trace .t{color:var(--acc)} #trace .ms{color:var(--faint)}
+
+.stat{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.stat:last-child{border-bottom:0}
+.stat b{font-variant-numeric:tabular-nums;color:var(--acc)}
+.status{display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding:8px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.status:last-child{border-bottom:0}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px}
+.dot.on{background:var(--ok);box-shadow:0 0 6px var(--ok)} .dot.off{background:var(--faint)}
+.hint{font-size:11.5px;color:var(--faint);line-height:1.5;margin-top:8px}
+code{background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:11.5px;color:var(--acc)}
+.catrow{padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;display:flex;gap:8px;align-items:baseline}
+.catrow:last-child{border-bottom:0}
+.catrow .n{font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.catrow .s{font-size:11px;color:var(--faint);white-space:nowrap}
+.seg{display:flex;gap:4px;background:var(--panel2);padding:3px;border-radius:8px;margin-bottom:9px}
+.seg button{flex:1;padding:7px 4px;font-size:12px;border-radius:6px;color:var(--dim);font-weight:600}
+.seg button.on{background:var(--panel);color:var(--acc);box-shadow:0 1px 3px rgba(0,0,0,.4)}
+@media(max-width:340px){
+  main{padding:9px} .card{padding:10px} .brand .tag{display:none}
+  nav button{padding:9px 8px;font-size:12px}
+  .specgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">PM</div>
+    <h1>PartMatch</h1>
+    <div class="tag" id="hdrstat">…</div>
+  </div>
+  <nav id="nav">
+    <button data-tab="match" class="on">Match</button>
+    <button data-tab="agent">Agent</button>
+    <button data-tab="catalog">Catalog</button>
+    <button data-tab="deals">Deals</button>
+    <button data-tab="data">Data</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ================================================= MATCH -->
+  <section id="tab-match" class="on">
+    <div class="card">
+      <h2>1 · Your motherboard</h2>
+      <div class="field sug">
+        <label class="f" for="boardq">Search the catalog or type a model</label>
+        <input id="boardq" type="text" placeholder="B550 EAGLE WIFI6, B550M DS3H…" autocomplete="off">
+        <ul id="boardsug"></ul>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label class="f" for="ff">…or pick the form factor</label>
+          <select id="ff">
+            <option value="">— none —</option>
+            <option value="ATX">ATX (305×244)</option>
+            <option value="MICRO_ATX">Micro-ATX (244×244)</option>
+            <option value="MINI_ITX">Mini-ITX (170×170)</option>
+            <option value="E_ATX">E-ATX</option>
+          </select>
+        </div>
+      </div>
+      <div id="boardinfo" class="board-info"></div>
+    </div>
+
+    <div class="card">
+      <h2>2 · What goes in it <span class="count">optional</span></h2>
+      <div class="field">
+        <label class="f" for="gpu">Graphics card</label>
+        <select id="gpu"><option value="">— none / integrated —</option></select>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label class="f" for="gpulen">or GPU length (mm)</label>
+          <input id="gpulen" type="number" inputmode="numeric" placeholder="e.g. 267">
+        </div>
+        <div class="field">
+          <label class="f" for="cooler">Cooler</label>
+          <select id="cooler"><option value="">— none —</option></select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label class="f" for="coolerh">or cooler height (mm)</label>
+          <input id="coolerh" type="number" inputmode="numeric" placeholder="e.g. 160">
+        </div>
+        <div class="field">
+          <label class="f" for="psu">PSU</label>
+          <select id="psu"><option value="">— none —</option></select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label class="f" for="rad">Front radiator</label>
+          <select id="rad">
+            <option value="">— none —</option>
+            <option>120</option><option>240</option><option>280</option><option>360</option><option>420</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="f" for="budget">Budget (USD)</label>
+          <input id="budget" type="number" inputmode="numeric" placeholder="any">
+        </div>
+      </div>
+      <button class="btn" id="findBtn">Find matching cases</button>
+    </div>
+
+    <div class="card" id="resultsCard" style="display:none">
+      <h2>Results <span class="count" id="rescount"></span></h2>
+      <div id="results"></div>
+    </div>
+  </section>
+
+  <!-- ================================================= AGENT -->
+  <section id="tab-agent">
+    <div class="card">
+      <h2>Agent autoflow</h2>
+      <div class="field">
+        <label class="f" for="aboard">Motherboard</label>
+        <input id="aboard" type="text" placeholder="B550 EAGLE WIFI6" autocomplete="off">
+      </div>
+      <div class="field">
+        <label class="f" for="abuild">Build, in plain text</label>
+        <textarea id="abuild" placeholder="rtx 3060, 240mm aio, 750w psu, budget 120"></textarea>
+      </div>
+      <div class="row" style="margin-bottom:9px">
+        <div class="field" style="margin:0">
+          <label class="f" for="aregion">Region</label>
+          <select id="aregion"><option>US</option><option>UK</option><option>EU</option><option>CA</option><option>AU</option></select>
+        </div>
+        <div class="field" style="margin:0">
+          <label class="f" for="alive">Live prices</label>
+          <select id="alive"><option value="0">links only</option><option value="1">fetch live</option></select>
+        </div>
+      </div>
+      <button class="btn" id="agentBtn">Run the agent</button>
+      <div class="hint">The agent resolves the board, filters the catalog, runs every clearance check, ranks the survivors and attaches retailer links. Each step streams below.</div>
+    </div>
+    <div class="card">
+      <h2>Trace</h2>
+      <div id="trace">waiting…</div>
+    </div>
+    <div id="agentResults"></div>
+  </section>
+
+  <!-- ================================================= CATALOG -->
+  <section id="tab-catalog">
+    <div class="card">
+      <h2>Catalog</h2>
+      <div class="seg" id="catseg">
+        <button data-cat="cases" class="on">Cases</button>
+        <button data-cat="boards">Boards</button>
+        <button data-cat="gpus">GPUs</button>
+        <button data-cat="coolers">Coolers</button>
+        <button data-cat="psus">PSUs</button>
+      </div>
+      <input id="catq" type="text" placeholder="Filter…" autocomplete="off">
+      <div id="catlist" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <h2>Add by spec URL</h2>
+      <div class="field">
+        <label class="f" for="hurl">Manufacturer product page</label>
+        <input id="hurl" type="url" placeholder="https://www.fractal-design.com/products/…">
+      </div>
+      <button class="btn ghost" id="hbtn">Harvest specs</button>
+      <div id="hout" class="hint"></div>
+      <div class="hint">Reads the vendor's own spec table. Amazon, Newegg, B&amp;H and Micro Center return 403 to direct fetches — for those use the Deals tab.</div>
+    </div>
+  </section>
+
+  <!-- ================================================= DEALS -->
+  <section id="tab-deals">
+    <div class="card">
+      <h2>Find it anywhere</h2>
+      <div class="field">
+        <label class="f" for="dq">Product</label>
+        <input id="dq" type="text" placeholder="Fractal Pop 2 Air" autocomplete="off">
+      </div>
+      <div class="field">
+        <label class="f" for="dregion">Region</label>
+        <select id="dregion"><option value="US">US</option><option value="UK">UK</option><option value="EU">EU</option><option value="CA">CA</option><option value="AU">AU</option><option value="">All</option></select>
+      </div>
+      <button class="btn" id="dbtn">Search every retailer</button>
+      <div id="dlive" style="margin-top:10px"></div>
+      <div id="dlinks" class="links"></div>
+    </div>
+    <div class="card">
+      <h2>Live price adapters</h2>
+      <div id="adapters"></div>
+    </div>
+  </section>
+
+  <!-- ================================================= DATA -->
+  <section id="tab-data">
+    <div class="card">
+      <h2>Inventory</h2>
+      <div id="stats"></div>
+    </div>
+    <div class="card">
+      <h2>Confidence</h2>
+      <div id="conf"></div>
+      <div class="hint">Only <b>verified</b> rows came off a vendor spec page this session and carry a source URL. A check that cannot be made from published data reports <b>UNKNOWN</b> — the engine never guesses a fit.</div>
+    </div>
+    <div class="card">
+      <h2>Export</h2>
+      <a class="btn ghost" href="/api/export" download="partmatch-data.json">Download catalog JSON</a>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+async function api(path, opts) {
+  const res = await fetch(path, opts);
+  const text = await res.text();
+  let body = null;
+  try { body = JSON.parse(text); } catch { body = { raw: text }; }
+  if (!res.ok) throw new Error((body && body.error) || `HTTP ${res.status}`);
+  return body;
+}
+
+// ------------------------------------------------------------------ nav
+$('#nav').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-tab]');
+  if (!b) return;
+  $$('#nav button').forEach((x) => x.classList.toggle('on', x === b));
+  $$('main section').forEach((s) => s.classList.toggle('on', s.id === `tab-${b.dataset.tab}`));
+  if (b.dataset.tab === 'data') loadData();
+  if (b.dataset.tab === 'catalog') loadCatalog();
+  if (b.dataset.tab === 'deals') loadAdapters();
+  window.scrollTo(0, 0);
+});
+
+// ------------------------------------------------------------------ state
+const state = { board: null, boards: [], cases: [] };
+
+// ------------------------------------------------------------------ board pick
+const boardq = $('#boardq'), sug = $('#boardsug');
+
+async function loadBoards() {
+  const out = await api('/api/boards');
+  state.boards = out.boards;
+}
+loadBoards();
+
+function renderSug(list) {
+  sug.innerHTML = list.slice(0, 8).map((b, i) => {
+    const meta = b.formFactor || '?';
+    const dims = b.rearEdgeMm ? `${b.rearEdgeMm}×${b.depthMm} mm` : '';
+    return `<li data-i="${i}"><b>${esc(b.brand)} ${esc(b.model)}</b>
+      <small>${esc(meta)} · ${dims} · ${esc(b.confidence || '')}${b.wifi ? ' · WiFi' : ''}</small></li>`;
+  }).join('');
+  sug._list = list.slice(0, 8);
+}
+
+boardq.addEventListener('input', () => {
+  const q = boardq.value.trim().toLowerCase();
+  state.board = null;
+  renderBoardInfo();
+  if (q.length < 2) return renderSug([]);
+  const hits = state.boards
+    .map((b) => ({ b, s: score(`${b.brand} ${b.model}`.toLowerCase(), q) }))
+    .filter((x) => x.s > 0.25)
+    .sort((a, z) => z.s - a.s)
+    .map((x) => x.b);
+  renderSug(hits);
+});
+
+function score(a, b) {
+  if (a === b) return 1;
+  if (a.includes(b)) return 0.95;
+  const at = new Set(a.split(/\s+/)), bt = new Set(b.split(/\s+/).filter(Boolean));
+  let i = 0; for (const t of bt) if (at.has(t)) i++;
+  return bt.size ? i / bt.size : 0;
+}
+
+sug.addEventListener('click', (e) => {
+  const li = e.target.closest('li');
+  if (!li) return;
+  const b = sug._list[+li.dataset.i];
+  state.board = b;
+  boardq.value = `${b.brand} ${b.model}`;
+  sug.innerHTML = '';
+  renderBoardInfo();
+});
+
+$('#ff').addEventListener('change', () => { state.board = null; renderBoardInfo(); });
+
+function renderBoardInfo() {
+  const el = $('#boardinfo');
+  const ff = $('#ff').value;
+  if (state.board) {
+    const b = state.board;
+    const dims = b.rearEdgeMm ? `${b.rearEdgeMm}×${b.depthMm} mm` : 'dims unknown';
+    el.innerHTML = `
+      <span class="pill acc">${esc(b.formFactor || '?')}</span>
+      <span class="pill">${esc(dims)}</span>
+      <span class="pill">${b.antennaJacks ? b.antennaJacks + ' antenna jack' : 'no antenna'}</span>
+      <span class="pill">${esc(b.confidence || '')}</span>
+      ${b.sourceUrl ? `<a class="pill" href="${esc(b.sourceUrl)}" target="_blank" rel="noopener">source ↗</a>` : ''}`;
+    return;
+  }
+  if (ff) {
+    const d = { ATX: '305×244 · 9 holes', MICRO_ATX: '244×244 · 8 holes', MINI_ITX: '170×170 · 4 holes', E_ATX: 'varies by vendor' }[ff];
+    el.innerHTML = `<span class="pill acc">${esc(ff)}</span><span class="pill">${esc(d)}</span>`;
+    return;
+  }
+  el.innerHTML = '';
+}
+
+// ------------------------------------------------------------------ parts
+async function loadParts() {
+  const [g, c, p] = await Promise.all([
+    api('/api/parts/gpus'), api('/api/parts/coolers'), api('/api/parts/psus'),
+  ]);
+  fill('#gpu', g.items, (x) => `${x.brand} ${x.model} — ${x.lengthMm}mm`);
+  fill('#cooler', c.items, (x) => `${x.brand} ${x.model} — ${x.heightMm}mm`);
+  fill('#psu', p.items, (x) => `${x.brand} ${x.model} — ${x.watts}W ${x.lengthMm}mm`);
+  state.parts = { gpus: g.items, coolers: c.items, psus: p.items };
+}
+function fill(sel, items, label) {
+  const el = $(sel);
+  for (const it of items) {
+    const o = document.createElement('option');
+    o.value = it.id; o.textContent = label(it);
+    el.appendChild(o);
+  }
+}
+loadParts();
+
+function buildPayload() {
+  const build = {};
+  const gpuId = $('#gpu').value;
+  const gpuLen = $('#gpulen').value;
+  if (gpuId) build.gpu = { id: gpuId };
+  else if (gpuLen) build.gpu = { lengthMm: Number(gpuLen) };
+
+  const coolerId = $('#cooler').value;
+  const coolerH = $('#coolerh').value;
+  if (coolerId) build.cooler = { id: coolerId };
+  else if (coolerH) build.cooler = { heightMm: Number(coolerH) };
+
+  const psuId = $('#psu').value;
+  if (psuId) build.psu = { id: psuId };
+
+  const rad = $('#rad').value;
+  if (rad) build.radiator = { frontMm: Number(rad) };
+
+  const board = state.board
+    ? { id: state.board.id, model: state.board.model, formFactor: state.board.formFactor }
+    : ($('#ff').value ? { formFactor: $('#ff').value } : null);
+
+  return {
+    board,
+    build,
+    budgetUsd: $('#budget').value ? Number($('#budget').value) : undefined,
+    limit: 12,
+  };
+}
+
+// ------------------------------------------------------------------ match
+$('#findBtn').addEventListener('click', async () => {
+  const btn = $('#findBtn');
+  const payload = buildPayload();
+  if (!payload.board) {
+    $('#resultsCard').style.display = 'block';
+    $('#results').innerHTML = '<div class="empty">Pick a motherboard above first — the mounting answer comes from its form factor.</div>';
+    return;
+  }
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span> Checking clearances…';
+  try {
+    const out = await api('/api/match', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    renderResults(out);
+  } catch (err) {
+    $('#resultsCard').style.display = 'block';
+    $('#results').innerHTML = `<div class="empty">${esc(err.message)}</div>`;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Find matching cases';
+  }
+});
+
+function renderResults(out, mount) {
+  const listEl = mount ? mount.list : $('#results');
+  const countEl = mount ? mount.count : $('#rescount');
+  if (!mount) $('#resultsCard').style.display = 'block';
+  const list = out.results || [];
+  countEl.textContent = `${list.length} shown · ${out.summary.verified} verified of ${out.summary.mountable} mountable`;
+  if (!list.length) {
+    const rej = (out.rejected || []).slice(0, 4)
+      .map((r) => `<div class="catrow"><span class="n">${esc(r.brand)} ${esc(r.model)}</span><span class="s">${esc(r.reason.slice(0, 60))}</span></div>`).join('');
+    listEl.innerHTML = `<div class="empty">No case in the catalog passes.${rej ? `<div style="margin-top:14px;text-align:left">${rej}</div>` : ''}</div>`;
+    return;
+  }
+  listEl.innerHTML = list.map((r, i) => resultCard(r, i === 0)).join('');
+  $$('.result', listEl).forEach((el) => {
+    el.querySelector('.top').addEventListener('click', () => el.classList.toggle('open'));
+  });
+}
+
+function resultCard(r, isBest) {
+  const dims = r.specs.dimensions.filter(Boolean).join('×');
+  const priceTxt = r.priceUsd ? `$${r.priceUsd}` : 'price: check link';
+  const checksHtml = r.checks.map((c) => {
+    const ico = { pass: '✓', fail: '✕', warn: '!', unknown: '?', info: 'i' }[c.status] || '·';
+    return `<div class="chk"><span class="ico i-${c.status}">${ico}</span>
+      <span><span class="lbl">${esc(c.label)}</span><br><span class="det">${esc(c.detail)}</span></span></div>`;
+  }).join('');
+  const links = ((r.deal && r.deal.links) || []).slice(0, 8)
+    .map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener nofollow">${esc(l.name)}</a>`).join('');
+  const best = (r.deal && r.deal.bestOffer)
+    ? `<div class="pill acc">live: ${esc(r.deal.bestOffer.currency)} ${r.deal.bestOffer.price} @ ${esc(r.deal.bestOffer.source)}</div>` : '';
+
+  return `<div class="result ${isBest ? 'best' : ''}">
+    <div class="top">
+      <div class="name">${esc(r.brand)} ${esc(r.model)} ${isBest ? '<span class="pill acc">best</span>' : ''}</div>
+      <div class="meta">
+        <span class="verdict v-${r.verdict}">${esc(r.verdictLabel)}</span>
+        <span class="pill">${esc(r.confidence)}</span>
+        <span class="pill">${esc(priceTxt)}</span>
+        ${r.budget === 'over' ? '<span class="pill" style="color:#f87171;border-color:rgba(248,113,113,.35)">over budget</span>' : ''}
+        ${r.budget === 'within' ? '<span class="pill acc">within budget</span>' : ''}
+        ${best}
+      </div>
+      <div class="why">${esc(r.reason)}</div>
+    </div>
+    <div class="body">
+      <div class="specgrid">
+        <div class="spec"><b>Max GPU</b><span>${r.specs.maxGpuLengthMm ? r.specs.maxGpuLengthMm + ' mm' : '—'}</span></div>
+        <div class="spec"><b>Max cooler</b><span>${r.specs.maxCpuCoolerHeightMm ? r.specs.maxCpuCoolerHeightMm + ' mm' : '—'}</span></div>
+        <div class="spec"><b>Radiators</b><span>${(r.specs.radiatorSupport || []).join('/') || '—'}</span></div>
+        <div class="spec"><b>Case dims</b><span>${dims || '—'}</span></div>
+      </div>
+      ${checksHtml}
+      <div class="links">${links}</div>
+      ${r.sourceUrl ? `<div class="hint"><a href="${esc(r.sourceUrl)}" target="_blank" rel="noopener">vendor spec page ↗</a></div>` : ''}
+    </div>
+  </div>`;
+}
+
+// ------------------------------------------------------------------ agent
+$('#agentBtn').addEventListener('click', () => {
+  const btn = $('#agentBtn');
+  const trace = $('#trace');
+  const region = $('#aregion').value;
+  trace.textContent = '';
+  $('#agentResults').innerHTML = '';
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span> Running…';
+
+  const qs = new URLSearchParams({
+    board: $('#aboard').value || $('#boardq').value || '',
+    build: $('#abuild').value || '',
+    regions: region,
+    liveDeals: $('#alive').value,
+    limit: '10',
+  });
+
+  const es = new EventSource(`/api/agent/stream?${qs}`);
+  es.addEventListener('step', (e) => {
+    const t = JSON.parse(e.data);
+    trace.innerHTML += `<span class="ms">${String(t.at).padStart(4)}ms</span>  <span class="t">${esc(t.step)}</span>  ${esc(t.detail)}\n`;
+    trace.scrollTop = trace.scrollHeight;
+  });
+  es.addEventListener('result', (e) => {
+    const out = JSON.parse(e.data);
+    if (out.ok) {
+      $('#agentResults').innerHTML = '<div class="card"><h2>Results <span class="count" id="agcount"></span></h2><div id="agresults"></div></div>';
+      renderResults(out, { list: document.querySelector('#agresults'), count: document.querySelector('#agcount') });
+    } else {
+      $('#agentResults').innerHTML = `<div class="card"><div class="empty">${esc(out.error)}${out.hint ? '<br><br>' + esc(out.hint) : ''}</div></div>`;
+    }
+  });
+  es.addEventListener('error', (e) => {
+    let msg = 'stream error';
+    try { msg = JSON.parse(e.data).error; } catch {}
+    trace.innerHTML += `<span style="color:#f87171">${esc(msg)}</span>\n`;
+  });
+  es.addEventListener('done', () => { es.close(); btn.disabled = false; btn.textContent = 'Run the agent'; });
+  es.onerror = () => { es.close(); btn.disabled = false; btn.textContent = 'Run the agent'; };
+});
+
+// ------------------------------------------------------------------ catalog
+let catKind = 'cases';
+$('#catseg').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-cat]');
+  if (!b) return;
+  catKind = b.dataset.cat;
+  $$('#catseg button').forEach((x) => x.classList.toggle('on', x === b));
+  loadCatalog();
+});
+$('#catq').addEventListener('input', loadCatalog);
+
+async function loadCatalog() {
+  const el = $('#catlist');
+  el.innerHTML = '<div class="empty">loading…</div>';
+  try {
+    const q = $('#catq').value.trim();
+    let rows = [];
+    if (catKind === 'cases' || catKind === 'boards') {
+      const out = await api(`/api/${catKind}?q=${encodeURIComponent(q)}&limit=300`);
+      rows = catKind === 'cases' ? out.cases : out.boards;
+    } else {
+      const out = await api(`/api/parts/${catKind}`);
+      rows = out.items.filter((r) => !q || `${r.brand} ${r.model}`.toLowerCase().includes(q.toLowerCase()));
+    }
+    if (!rows.length) { el.innerHTML = '<div class="empty">nothing matches</div>'; return; }
+    el.innerHTML = rows.map((r) => {
+      const spec = catKind === 'cases'
+        ? `gpu ${r.maxGpuLengthMm || '?'} · cool ${r.maxCpuCoolerHeightMm || '?'} · ${(r.supportedFormFactors || []).map((f) => f.replace('MICRO_ATX', 'mATX').replace('MINI_ITX', 'ITX')).join('/') || '?'}`
+        : catKind === 'boards'
+          ? `${r.formFactor || '?'} · ${r.rearEdgeMm || '?'}×${r.depthMm || '?'} · ${r.confidence || ''}`
+          : catKind === 'gpus' ? `${r.lengthMm}mm · ${r.slots || '?'} slot`
+          : catKind === 'coolers' ? `${r.heightMm}mm · ${r.type || ''}`
+          : `${r.watts}W · ${r.lengthMm}mm`;
+      return `<div class="catrow"><span class="n">${esc(r.brand)} ${esc(r.model)}</span><span class="s">${esc(spec)}</span></div>`;
+    }).join('');
+  } catch (err) {
+    el.innerHTML = `<div class="empty">${esc(err.message)}</div>`;
+  }
+}
+
+$('#hbtn').addEventListener('click', async () => {
+  const url = $('#hurl').value.trim();
+  const out = $('#hout');
+  if (!url) return;
+  out.textContent = 'harvesting…';
+  try {
+    const r = await api('/api/harvest', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url, save: true }),
+    });
+    out.innerHTML = `read <b>${esc(r.model)}</b> via ${esc(r.method)} — ${r.specFieldsFound} spec fields`
+      + (r.record.validationIssues ? `<br><span style="color:#fbbf24">${esc(r.record.validationIssues.join('; '))}</span>` : '')
+      + `<br>saved to ${esc(r.saved.bucket)}`;
+    loadCatalog();
+  } catch (err) {
+    out.innerHTML = `<span style="color:#f87171">${esc(err.message)}</span>`;
+  }
+});
+
+// ------------------------------------------------------------------ deals
+$('#dbtn').addEventListener('click', async () => {
+  const q = $('#dq').value.trim();
+  if (!q) return;
+  const region = $('#dregion').value;
+  $('#dlinks').innerHTML = '<div class="empty">searching…</div>';
+  $('#dlive').innerHTML = '';
+  try {
+    const qs = new URLSearchParams({ q });
+    if (region) qs.set('regions', region);
+    const out = await api(`/api/deals/links?${qs}`);
+    $('#dlinks').innerHTML = out.links
+      .map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener nofollow">${esc(l.name)}<br><small style="color:#5c6f68">${esc(l.currency)}</small></a>`)
+      .join('');
+    const live = await api(`/api/deals/live?q=${encodeURIComponent(q)}`);
+    const liveRows = live.offers.slice(0, 6).map((o) =>
+      `<div class="catrow"><span class="n">${esc(o.title.slice(0, 60))}</span>
+        <span class="s">${o.price != null ? esc(o.currency + ' ' + o.price) : '—'} ${esc(o.source)}</span></div>`).join('');
+    $('#dlive').innerHTML = live.live
+      ? `<div class="card" style="margin:0"><h2>Live prices</h2>${liveRows}</div>`
+      : `<div class="hint">No live price adapter configured — the links above are the reliable path. `
+        + `Add <code>SERPAPI_KEY</code>, <code>RAINFOREST_API_KEY</code>, <code>EBAY_CLIENT_ID</code>+<code>EBAY_CLIENT_SECRET</code> or <code>BESTBUY_API_KEY</code> to turn on live pricing.</div>`;
+  } catch (err) {
+    $('#dlinks').innerHTML = `<div class="empty">${esc(err.message)}</div>`;
+  }
+});
+
+async function loadAdapters() {
+  try {
+    const out = await api('/api/deals/adapters');
+    $('#adapters').innerHTML = Object.entries(out.adapters).map(([k, a]) =>
+      `<div class="status"><span><span class="dot ${a.configured ? 'on' : 'off'}"></span>${esc(k)}</span>
+        <span style="color:${a.configured ? '#34d399' : '#5c6f68'}">${a.configured ? 'live' : esc(a.needs.join(', '))}</span></div>`
+    ).join('');
+  } catch (err) { $('#adapters').innerHTML = `<div class="empty">${esc(err.message)}</div>`; }
+}
+
+// ------------------------------------------------------------------ data
+async function loadData() {
+  try {
+    const s = await api('/api/stats');
+    $('#stats').innerHTML = Object.entries(s.counts).map(([k, v]) =>
+      `<div class="stat"><span>${esc(k)}</span><b>${v}</b></div>`).join('')
+      + `<div class="stat"><span>retailers wired</span><b>${s.retailers}</b></div>`;
+    $('#conf').innerHTML = Object.entries(s.casesByConfidence).map(([k, v]) =>
+      `<div class="stat"><span>${esc(k)}</span><b>${v}</b></div>`).join('');
+    $('#hdrstat').innerHTML = `${s.counts.cases} cases · ${s.counts.boards} boards`;
+  } catch (err) { $('#stats').innerHTML = `<div class="empty">${esc(err.message)}</div>`; }
+}
+
+// boot
+loadData().catch(() => {});
+renderBoardInfo();
+</script>
+</body>
+</html>

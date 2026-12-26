@@ -1,6 +1,12 @@
 {
-  "updates": {},
+  "updates": {
+    "sound150@claudiux": {
+      "type": "cinnamon",
+      "since": "2026.12.27",
+      "days": 1
+    }
+  },
   "version": 1,
-  "checked": "2026.12.26",
+  "checked": "2026.12.27",
   "notified": "2026.10.06"
 }

@@ -1,0 +1,119 @@
+[
+  {
+    "id": "nvidia-rtx-4090-fe",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 4090 (Founders)",
+    "lengthMm": 304,
+    "slots": 3,
+    "recommendedPsuW": 850,
+    "confidence": "listed"
+  },
+  {
+    "id": "nvidia-rtx-4080-super-fe",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 4080 SUPER (Founders)",
+    "lengthMm": 310,
+    "slots": 3,
+    "recommendedPsuW": 750,
+    "confidence": "listed"
+  },
+  {
+    "id": "nvidia-rtx-4070-ti-super",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 4070 Ti SUPER",
+    "lengthMm": 305,
+    "slots": 3,
+    "recommendedPsuW": 700,
+    "confidence": "listed"
+  },
+  {
+    "id": "nvidia-rtx-4070-super-fe",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 4070 SUPER (Founders)",
+    "lengthMm": 244,
+    "slots": 2,
+    "recommendedPsuW": 650,
+    "confidence": "listed"
+  },
+  {
+    "id": "nvidia-rtx-4070-fe",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 4070 (Founders)",
+    "lengthMm": 244,
+    "slots": 2,
+    "recommendedPsuW": 650,
+    "confidence": "listed"
+  },
+  {
+    "id": "nvidia-rtx-3080-fe",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 3080 (Founders)",
+    "lengthMm": 285,
+    "slots": 2,
+    "recommendedPsuW": 750,
+    "confidence": "listed"
+  },
+  {
+    "id": "nvidia-rtx-3070-fe",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 3070 (Founders)",
+    "lengthMm": 242,
+    "slots": 2,
+    "recommendedPsuW": 650,
+    "confidence": "listed"
+  },
+  {
+    "id": "nvidia-rtx-3060-ti-fe",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 3060 Ti (Founders)",
+    "lengthMm": 242,
+    "slots": 2,
+    "recommendedPsuW": 600,
+    "confidence": "listed"
+  },
+  {
+    "id": "nvidia-rtx-3060-12gb",
+    "brand": "NVIDIA",
+    "model": "GeForce RTX 3060 12GB",
+    "lengthMm": 242,
+    "slots": 2,
+    "recommendedPsuW": 550,
+    "confidence": "listed"
+  },
+  {
+    "id": "amd-rx-7900-xtx",
+    "brand": "AMD",
+    "model": "Radeon RX 7900 XTX",
+    "lengthMm": 287,
+    "slots": 3,
+    "recommendedPsuW": 800,
+    "confidence": "listed"
+  },
+  {
+    "id": "amd-rx-7800-xt",
+    "brand": "AMD",
+    "model": "Radeon RX 7800 XT",
+    "lengthMm": 267,
+    "slots": 2,
+    "recommendedPsuW": 700,
+    "confidence": "listed"
+  },
+  {
+    "id": "amd-rx-6700-xt",
+    "brand": "AMD",
+    "model": "Radeon RX 6700 XT",
+    "lengthMm": 267,
+    "slots": 2,
+    "recommendedPsuW": 650,
+    "confidence": "listed"
+  },
+  {
+    "id": "amd-rx-6600",
+    "brand": "AMD",
+    "model": "Radeon RX 6600",
+    "lengthMm": 200,
+    "slots": 2,
+    "recommendedPsuW": 450,
+    "confidence": "listed"
+  }
+]

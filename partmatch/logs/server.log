@@ -1,0 +1,3 @@
+[partmatch] v1.0.0 listening on http://127.0.0.1:4177
+[partmatch] data: /home/ghost/partmatch/data {"cases":21,"boards":27,"gpus":13,"coolers":8,"psus":6,"offers":0,"harvestLog":0}
+[partmatch] live price adapters: none configured (link-out only)

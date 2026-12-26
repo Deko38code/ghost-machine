@@ -1,0 +1,56 @@
+[
+  {
+    "id": "corsair-rm850e",
+    "brand": "Corsair",
+    "model": "RM850e",
+    "watts": 850,
+    "lengthMm": 140,
+    "formFactor": "ATX",
+    "confidence": "listed"
+  },
+  {
+    "id": "corsair-rm1000e",
+    "brand": "Corsair",
+    "model": "RM1000e",
+    "watts": 1000,
+    "lengthMm": 140,
+    "formFactor": "ATX",
+    "confidence": "listed"
+  },
+  {
+    "id": "seasonic-focus-gx-750",
+    "brand": "Seasonic",
+    "model": "Focus GX-750",
+    "watts": 750,
+    "lengthMm": 140,
+    "formFactor": "ATX",
+    "confidence": "listed"
+  },
+  {
+    "id": "bequiet-pure-power-12m-700",
+    "brand": "be quiet!",
+    "model": "Pure Power 12 M 700W",
+    "watts": 700,
+    "lengthMm": 160,
+    "formFactor": "ATX",
+    "confidence": "listed"
+  },
+  {
+    "id": "evga-supernova-750-g6",
+    "brand": "EVGA",
+    "model": "SuperNOVA 750 G6",
+    "watts": 750,
+    "lengthMm": 150,
+    "formFactor": "ATX",
+    "confidence": "listed"
+  },
+  {
+    "id": "corsair-sf750",
+    "brand": "Corsair",
+    "model": "SF750",
+    "watts": 750,
+    "lengthMm": 100,
+    "formFactor": "SFX",
+    "confidence": "listed"
+  }
+]

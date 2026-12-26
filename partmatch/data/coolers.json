@@ -1,0 +1,74 @@
+[
+  {
+    "id": "amd-wraith-stealth",
+    "brand": "AMD",
+    "model": "Wraith Stealth (stock, 65W)",
+    "heightMm": 54,
+    "type": "air",
+    "tdpW": 65,
+    "confidence": "listed"
+  },
+  {
+    "id": "noctua-nh-d15",
+    "brand": "Noctua",
+    "model": "NH-D15",
+    "heightMm": 165,
+    "type": "air",
+    "tdpW": 220,
+    "confidence": "listed"
+  },
+  {
+    "id": "noctua-nh-u12s",
+    "brand": "Noctua",
+    "model": "NH-U12S",
+    "heightMm": 158,
+    "type": "air",
+    "tdpW": 180,
+    "confidence": "listed"
+  },
+  {
+    "id": "cm-hyper-212",
+    "brand": "Cooler Master",
+    "model": "Hyper 212",
+    "heightMm": 159,
+    "type": "air",
+    "tdpW": 150,
+    "confidence": "listed"
+  },
+  {
+    "id": "tr-peerless-assassin",
+    "brand": "Thermalright",
+    "model": "Peerless Assassin 120 SE",
+    "heightMm": 155,
+    "type": "air",
+    "tdpW": 245,
+    "confidence": "listed"
+  },
+  {
+    "id": "tr-assassin-king",
+    "brand": "Thermalright",
+    "model": "Assassin King 120 SE",
+    "heightMm": 154,
+    "type": "air",
+    "tdpW": 180,
+    "confidence": "listed"
+  },
+  {
+    "id": "arctic-lf3-240",
+    "brand": "Arctic",
+    "model": "Liquid Freezer III 240",
+    "heightMm": 63,
+    "type": "aio",
+    "tdpW": 250,
+    "confidence": "listed"
+  },
+  {
+    "id": "arctic-lf3-360",
+    "brand": "Arctic",
+    "model": "Liquid Freezer III 360",
+    "heightMm": 63,
+    "type": "aio",
+    "tdpW": 300,
+    "confidence": "listed"
+  }
+]
