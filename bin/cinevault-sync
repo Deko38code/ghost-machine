@@ -1,0 +1,144 @@
+#!/bin/bash
+# cinevault-sync — keep the box that actually serves flixchill.link on the master code.
+#
+# Owner, 2026-12-28: "both always get updated all copies master etc".
+#
+# Master is the Dell's /home/ghost/cine-vault-live (see MASTER_COPY.md in that
+# repo: "Never overwrite the master from an older workspace snapshot"). The box
+# mint (10.0.0.210) is what the public door flixchill.link resolves to, and it
+# serves /home/ghost/cine-vault-live-20261129. When that copy drifts, users run
+# code nobody tested — which is exactly how a 20 s VidNest stall stayed live for
+# days while the fix sat on the Dell.
+#
+# What this does, every run:
+#   1. refuses to clobber mint if mint's own copy is AHEAD of master (someone
+#      edited the server directly) — that needs an owner decision, not a sync
+#   2. pushes master code/assets to the served copy, additive only (no --delete,
+#      never touches .env, databases, data/, logs, backups, node_modules)
+#   3. restarts mint's pm2 cinevault ONLY when server-side code changed, with a
+#      cooldown so a burst of edits cannot restart-loop a live site
+#   4. verifies health and reports any remaining drift of the key files
+#
+# Never: deletes files, edits config, touches a tunnel, restarts the Dell.
+set -uo pipefail
+PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+export PATH
+
+SRC=/home/ghost/cine-vault-live
+DST_HOST=ghost@10.0.0.210
+DST=/home/ghost/cine-vault-live-20261129
+APP=cinevault
+PORT=8081
+SSH="ssh -o BatchMode=yes -o ConnectTimeout=10 -o StrictHostKeyChecking=no"
+LOG=/home/ghost/backups/cinevault-sync.log
+STATE=/home/ghost/backups/.cinevault-sync.state
+LOCK=/tmp/cinevault-sync.lock
+COOLDOWN=${COOLDOWN:-240}     # seconds between server-code restarts
+QUIET_IF_CLEAN=${QUIET_IF_CLEAN:-1}
+
+mkdir -p "$(dirname "$LOG")"
+log() { printf '%s %s\n' "$(date -Is)" "$*" >>"$LOG"; }
+
+# one run at a time; a hung ssh must never stack up
+exec 9>"$LOCK" || exit 0
+flock -n 9 || exit 0
+
+# bounded log
+if [ -f "$LOG" ] && [ "$(stat -c%s "$LOG")" -gt 2000000 ]; then
+  tail -n 2000 "$LOG" >"$LOG.tmp" && mv "$LOG.tmp" "$LOG"
+fi
+
+cd "$SRC" 2>/dev/null || { log "ERROR cannot enter $SRC"; exit 1; }
+
+# ── 1. mint must not be ahead of master ──────────────────────────────────────
+REMOTE_MTIME=$($SSH "$DST_HOST" "stat -c %Y $DST/server.js 2>/dev/null" 2>/dev/null)
+LOCAL_MTIME=$(stat -c %Y "$SRC/server.js" 2>/dev/null)
+if [ -n "${REMOTE_MTIME:-}" ] && [ -n "${LOCAL_MTIME:-}" ]; then
+  if [ "$REMOTE_MTIME" -gt $((LOCAL_MTIME + 120)) ]; then
+    log "HOLD mint/server.js is newer than master (mint=$REMOTE_MTIME master=$LOCAL_MTIME) — owner decision needed, nothing touched"
+    exit 0
+  fi
+fi
+
+# ── 2. push code ─────────────────────────────────────────────────────────────
+OUT=$(rsync -a --checksum --itemize-changes \
+  --exclude='.git/' --exclude='node_modules/' --exclude='.env*' \
+  --exclude='*.db' --exclude='*.db-*' --exclude='*.sqlite*' \
+  --exclude='logs/' --exclude='backups/' --exclude='data/' --exclude='*.log' \
+  --exclude='*.bak.*' --exclude='*.bak-*' --exclude='*.bak' \
+  --exclude='tmp/' --exclude='.playwright*' --exclude='.cache/' \
+  --exclude='ecosystem.config.js' --exclude='.claude/' --exclude='outputs/' \
+  ./ "$DST_HOST:$DST/" 2>&1)
+RS=$?
+if [ $RS -ne 0 ]; then
+  log "ERROR rsync exit=$RS: $(printf '%s' "$OUT" | tail -2 | tr '\n' ' ')"
+  exit 1
+fi
+
+CHANGED=$(printf '%s\n' "$OUT" | grep -cE '^[<>]f')
+[ -z "${CHANGED:-}" ] && CHANGED=0
+
+# server-side code forces a restart; client assets are picked up by the browser
+SERVER_TOUCHED=0
+if printf '%s\n' "$OUT" | grep -qE '^[<>]f[^ ]* (server\.js|package\.json|package-lock\.json|[^/]*\.cjs|lib/.*)$'; then
+  SERVER_TOUCHED=1
+fi
+
+if [ "$CHANGED" -gt 0 ]; then
+  log "synced $CHANGED file(s) to $DST_HOST:$DST$( [ "$SERVER_TOUCHED" -eq 1 ] && echo ' (server code changed)')"
+  printf '%s\n' "$OUT" | grep -E '^[<>]f' | awk '{print "   " $2}' | head -20 >>"$LOG"
+elif [ "$QUIET_IF_CLEAN" = "1" ]; then
+  : # nothing to say
+fi
+
+# ── 3. restart mint only when its server code is stale ───────────────────────
+REMOTE_MD5=$($SSH "$DST_HOST" "md5sum $DST/server.js 2>/dev/null" 2>/dev/null | awk '{print $1}')
+APPLIED_MD5=$(awk 'NR==1{print $1}' "$STATE" 2>/dev/null)
+LAST_RESTART=$(awk 'NR==1{print $2}' "$STATE" 2>/dev/null)
+NOW=$(date +%s)
+
+if [ -n "${REMOTE_MD5:-}" ] && [ "$REMOTE_MD5" != "${APPLIED_MD5:-}" ]; then
+  # A restart promotes whatever server.js now sits on mint into a live process.
+  # Never promote a file that does not even parse: a half-written or broken
+  # server.js would take flixchill.link down until someone noticed.
+  if ! node --check "$SRC/server.js" >/dev/null 2>&1; then
+    log "SKIP restart: master/server.js fails node --check — mint keeps running its last good build"
+    exit 0
+  fi
+  if [ $((NOW - ${LAST_RESTART:-0})) -ge "$COOLDOWN" ]; then
+    $SSH "$DST_HOST" "pm2 restart $APP" >/dev/null 2>&1
+    # CineVault's boot is heavy (full catalogue + cover art), measured at 30-40 s
+    # on mint — a short check reports a false outage and, worse, skips recording
+    # the md5, so the next run would restart the live site a second time.
+    T0=$(date +%s)
+    CODE=$(curl -sS --connect-timeout 5 --max-time 100 \
+      --retry 30 --retry-connrefused --retry-delay 3 \
+      -o /dev/null -w '%{http_code}' "http://10.0.0.210:$PORT/api/health" 2>/dev/null)
+    BOOT=$(( $(date +%s) - T0 ))
+    if [ "$CODE" = "200" ]; then
+      printf '%s %s\n' "$REMOTE_MD5" "$(date +%s)" >"$STATE"
+      log "restarted $APP on $DST_HOST (health 200 after ${BOOT}s)"
+    else
+      log "WARN restart of $APP left health=$CODE after ${BOOT}s — will retry next run"
+    fi
+  else
+    log "restart deferred ($((COOLDOWN - (NOW - LAST_RESTART)))s of cooldown left)"
+  fi
+fi
+
+# ── 4. drift check on the files that decide what users load ──────────────────
+DRIFT=0
+for f in index.html js/app.js server.js; do
+  [ -f "$SRC/$f" ] || continue
+  a=$(md5sum "$SRC/$f" | awk '{print $1}')
+  b=$($SSH "$DST_HOST" "md5sum $DST/$f 2>/dev/null" 2>/dev/null | awk '{print $1}')
+  [ "$a" = "$b" ] || { log "DRIFT $f dell=$a mint=${b:-missing}"; DRIFT=$((DRIFT + 1)); }
+done
+BUNDLE=$(ls -1t "$SRC"/js/app-[0-9]*.js 2>/dev/null | head -1 | xargs -r basename)
+if [ -n "${BUNDLE:-}" ]; then
+  a=$(md5sum "$SRC/js/$BUNDLE" | awk '{print $1}')
+  b=$($SSH "$DST_HOST" "md5sum $DST/js/$BUNDLE 2>/dev/null" 2>/dev/null | awk '{print $1}')
+  [ "$a" = "$b" ] || { log "DRIFT js/$BUNDLE dell=$a mint=${b:-missing}"; DRIFT=$((DRIFT + 1)); }
+fi
+[ "$DRIFT" -eq 0 ] && [ "$CHANGED" -gt 0 ] && log "verified: served copy byte-identical to master ($BUNDLE, index.html, server.js)"
+exit 0
