@@ -3333,18 +3333,72 @@ app.post("/api/resend/webhook", (req, res) => {
   console.log(`[resend] ${type} — ${email}`);
   res.json({ ok: true });
 });
+/* IDE reverse-proxy fetches (Parrot box over LAN) are cached for a short TTL
+   and coalesced, so a bot or a burst of viewers cannot turn one staged page
+   into one full LAN round-trip each. Bounded by per-entry size and total
+   bytes; a browser may force a fresh copy with Cache-Control: no-cache. */
+const IDE_ORIGIN = "http://10.0.0.251:4000";
+const IDE_TTL_MS = 10_000;
+const IDE_MAX_BYTES = 32 * 1024 * 1024;
+const IDE_MAX_ENTRY = 4 * 1024 * 1024;
+const ideCache = new Map();
+const ideInflight = new Map();
+let ideCacheBytes = 0;
+function ideCacheGet(key) {
+  const hit = ideCache.get(key);
+  if (!hit) return null;
+  if (Date.now() - hit.at > IDE_TTL_MS) {
+    ideCache.delete(key);
+    ideCacheBytes -= hit.body.length;
+    return null;
+  }
+  ideCache.delete(key);
+  ideCache.set(key, hit); /* LRU refresh */
+  return hit;
+}
+function ideCachePut(key, entry) {
+  if (entry.body.length > IDE_MAX_ENTRY) return;
+  const prev = ideCache.get(key);
+  if (prev) { ideCache.delete(key); ideCacheBytes -= prev.body.length; }
+  ideCache.set(key, entry);
+  ideCacheBytes += entry.body.length;
+  while (ideCacheBytes > IDE_MAX_BYTES && ideCache.size > 1) {
+    const oldest = ideCache.keys().next().value;
+    const gone = ideCache.get(oldest);
+    ideCache.delete(oldest);
+    ideCacheBytes -= gone.body.length;
+  }
+}
+function ideFetch(key, req) {
+  const fresh = String(req?.headers?.["cache-control"] || "").toLowerCase().includes("no-cache");
+  if (!fresh) {
+    const hit = ideCacheGet(key);
+    if (hit) return Promise.resolve(hit);
+    const pending = ideInflight.get(key);
+    if (pending) return pending;
+  }
+  const job = (async () => {
+    const up = await fetch(IDE_ORIGIN + key, { cache: "no-store", signal: AbortSignal.timeout(15000) });
+    const body = Buffer.from(await up.arrayBuffer());
+    const entry = { at: Date.now(), status: up.status, type: up.headers.get("content-type") || "text/html; charset=utf-8", body };
+    if (up.status >= 200 && up.status < 300) ideCachePut(key, entry);
+    return entry;
+  })().finally(() => ideInflight.delete(key));
+  ideInflight.set(key, job);
+  return job;
+}
 /* Legacy IDE paths (/ads, /house-ads) — reverse-proxied from the Parrot IDE
    server over LAN so the old phantomide.com ad links resolve on the live,
    un-challenged rmt.haksterai.com origin. */
 app.use(["/ads", "/house-ads"], async (req, res, next) => {
   if (req.method !== "GET") return next();
   try {
-    const up = await fetch("http://10.0.0.251:4000" + req.originalUrl, { cache: "no-store", signal: AbortSignal.timeout(15000) });
-    if (!up.ok) { res.status(up.status).json({ error: "not available" }); return; }
+    const up = await ideFetch(req.originalUrl, req);
+    if (up.status < 200 || up.status >= 300) { res.status(up.status).json({ error: "not available" }); return; }
     res.status(up.status)
-      .set("Content-Type", up.headers.get("content-type") || "text/html; charset=utf-8")
+      .set("Content-Type", up.type)
       .set("Cache-Control", "no-store")
-      .send(Buffer.from(await up.arrayBuffer()));
+      .send(up.body);
   } catch (e) {
     if (!res.headersSent) res.status(502).json({ error: "staged origin unreachable" });
   }
@@ -3371,20 +3425,16 @@ app.use("/apps/sites", async (req, res, next) => {
   if (req.method !== "GET") return next();
   if (req.path.endsWith("__selftest")) { res.status(200).send("SELFTEST OK"); return; }
   const stagedPath = req.publishedSitePath || req.originalUrl;
-  console.log(`[staged-site] enter headersSent=${res.headersSent} ${stagedPath}`);
   try {
-    console.log(`[staged-site] proxying ${stagedPath}`);
-    const up = await fetch("http://10.0.0.251:4000" + stagedPath, { cache: "no-store", signal: AbortSignal.timeout(15000) });
-    const body = Buffer.from(await up.arrayBuffer());
-    console.log(`[staged-site] upstream ${up.status} ${stagedPath} (${body.length}B)`);
-    if (!up.ok) { res.status(up.status).json({ error: "staged site not available" }); return; }
+    const up = await ideFetch(stagedPath, req);
+    if (up.status < 200 || up.status >= 300) { res.status(up.status).json({ error: "staged site not available" }); return; }
     // Pure express response calls — raw res.writeHead() flips headersSent and
     // then express res.send() throws ERR_HTTP_HEADERS_SENT, which hung the
     // client forever (the guard then skipped the fallback response).
     res.status(up.status)
-      .set("Content-Type", up.headers.get("content-type") || "text/html; charset=utf-8")
+      .set("Content-Type", up.type)
       .set("Cache-Control", "no-store")
-      .send(body);
+      .send(up.body);
   } catch (e) {
     console.warn(`[staged-site] error ${stagedPath}: ${e.message}`);
     if (!res.headersSent) res.status(502).json({ error: "staged site origin unreachable" });
